@@ -1,0 +1,667 @@
+o processo 0 testou o processo 1 correto no tempo   2.0
+o processo 0 testou o processo 2 correto no tempo   2.0
+	vetor state[4] do processo 0 nesse tempo: 0, 0, 0, -1
+o processo 1 testou o processo 0 correto no tempo   2.0
+o processo 1 testou o processo 3 correto no tempo   2.0
+	vetor state[4] do processo 1 nesse tempo: 0, 0, 0, 0
+o processo 2 testou o processo 3 correto no tempo   2.0
+o processo 2 testou o processo 0 correto no tempo   2.0
+	vetor state[4] do processo 2 nesse tempo: 0, 0, 0, 0
+o processo 3 testou o processo 2 correto no tempo   2.0
+o processo 3 testou o processo 1 correto no tempo   2.0
+	vetor state[4] do processo 3 nesse tempo: 0, 0, 0, 0
+o processo 0 testou o processo 1 correto no tempo   4.0
+o processo 0 testou o processo 2 correto no tempo   4.0
+	vetor state[4] do processo 0 nesse tempo: 0, 0, 0, 0
+o processo 1 testou o processo 0 correto no tempo   4.0
+o processo 1 testou o processo 3 correto no tempo   4.0
+	vetor state[4] do processo 1 nesse tempo: 0, 0, 0, 0
+o processo 2 testou o processo 3 correto no tempo   4.0
+o processo 2 testou o processo 0 correto no tempo   4.0
+	vetor state[4] do processo 2 nesse tempo: 0, 0, 0, 0
+o processo 3 testou o processo 2 correto no tempo   4.0
+o processo 3 testou o processo 1 correto no tempo   4.0
+	vetor state[4] do processo 3 nesse tempo: 0, 0, 0, 0
+o processo 0 testou o processo 1 correto no tempo   6.0
+o processo 0 testou o processo 2 correto no tempo   6.0
+	vetor state[4] do processo 0 nesse tempo: 0, 0, 0, 0
+o processo 1 testou o processo 0 correto no tempo   6.0
+o processo 1 testou o processo 3 correto no tempo   6.0
+	vetor state[4] do processo 1 nesse tempo: 0, 0, 0, 0
+o processo 2 testou o processo 3 correto no tempo   6.0
+o processo 2 testou o processo 0 correto no tempo   6.0
+	vetor state[4] do processo 2 nesse tempo: 0, 0, 0, 0
+o processo 3 testou o processo 2 correto no tempo   6.0
+o processo 3 testou o processo 1 correto no tempo   6.0
+	vetor state[4] do processo 3 nesse tempo: 0, 0, 0, 0
+o processo 0 testou o processo 1 correto no tempo   8.0
+o processo 0 testou o processo 2 correto no tempo   8.0
+	vetor state[4] do processo 0 nesse tempo: 0, 0, 0, 0
+o processo 1 testou o processo 0 correto no tempo   8.0
+o processo 1 testou o processo 3 correto no tempo   8.0
+	vetor state[4] do processo 1 nesse tempo: 0, 0, 0, 0
+o processo 2 testou o processo 3 correto no tempo   8.0
+o processo 2 testou o processo 0 correto no tempo   8.0
+	vetor state[4] do processo 2 nesse tempo: 0, 0, 0, 0
+o processo 3 testou o processo 2 correto no tempo   8.0
+o processo 3 testou o processo 1 correto no tempo   8.0
+	vetor state[4] do processo 3 nesse tempo: 0, 0, 0, 0
+o processo 0 testou o processo 1 correto no tempo  10.0
+o processo 0 testou o processo 2 correto no tempo  10.0
+	vetor state[4] do processo 0 nesse tempo: 0, 0, 0, 0
+o processo 1 testou o processo 0 correto no tempo  10.0
+o processo 1 testou o processo 3 correto no tempo  10.0
+	vetor state[4] do processo 1 nesse tempo: 0, 0, 0, 0
+o processo 2 testou o processo 3 correto no tempo  10.0
+o processo 2 testou o processo 0 correto no tempo  10.0
+	vetor state[4] do processo 2 nesse tempo: 0, 0, 0, 0
+o processo 3 testou o processo 2 correto no tempo  10.0
+o processo 3 testou o processo 1 correto no tempo  10.0
+	vetor state[4] do processo 3 nesse tempo: 0, 0, 0, 0
+o processo 0 testou o processo 1 correto no tempo  12.0
+o processo 0 testou o processo 2 correto no tempo  12.0
+	vetor state[4] do processo 0 nesse tempo: 0, 0, 0, 0
+o processo 1 testou o processo 0 correto no tempo  12.0
+o processo 1 testou o processo 3 correto no tempo  12.0
+	vetor state[4] do processo 1 nesse tempo: 0, 0, 0, 0
+o processo 2 testou o processo 3 correto no tempo  12.0
+o processo 2 testou o processo 0 correto no tempo  12.0
+	vetor state[4] do processo 2 nesse tempo: 0, 0, 0, 0
+o processo 3 testou o processo 2 correto no tempo  12.0
+o processo 3 testou o processo 1 correto no tempo  12.0
+	vetor state[4] do processo 3 nesse tempo: 0, 0, 0, 0
+o processo 0 testou o processo 1 correto no tempo  14.0
+o processo 0 testou o processo 2 correto no tempo  14.0
+	vetor state[4] do processo 0 nesse tempo: 0, 0, 0, 0
+o processo 1 testou o processo 0 correto no tempo  14.0
+o processo 1 testou o processo 3 correto no tempo  14.0
+	vetor state[4] do processo 1 nesse tempo: 0, 0, 0, 0
+o processo 2 testou o processo 3 correto no tempo  14.0
+o processo 2 testou o processo 0 correto no tempo  14.0
+	vetor state[4] do processo 2 nesse tempo: 0, 0, 0, 0
+o processo 3 testou o processo 2 correto no tempo  14.0
+o processo 3 testou o processo 1 correto no tempo  14.0
+	vetor state[4] do processo 3 nesse tempo: 0, 0, 0, 0
+o processo 0 testou o processo 1 correto no tempo  16.0
+o processo 0 testou o processo 2 correto no tempo  16.0
+	vetor state[4] do processo 0 nesse tempo: 0, 0, 0, 0
+o processo 1 testou o processo 0 correto no tempo  16.0
+o processo 1 testou o processo 3 correto no tempo  16.0
+	vetor state[4] do processo 1 nesse tempo: 0, 0, 0, 0
+o processo 2 testou o processo 3 correto no tempo  16.0
+o processo 2 testou o processo 0 correto no tempo  16.0
+	vetor state[4] do processo 2 nesse tempo: 0, 0, 0, 0
+o processo 3 testou o processo 2 correto no tempo  16.0
+o processo 3 testou o processo 1 correto no tempo  16.0
+	vetor state[4] do processo 3 nesse tempo: 0, 0, 0, 0
+o processo 0 testou o processo 1 correto no tempo  18.0
+o processo 0 testou o processo 2 correto no tempo  18.0
+	vetor state[4] do processo 0 nesse tempo: 0, 0, 0, 0
+o processo 1 testou o processo 0 correto no tempo  18.0
+o processo 1 testou o processo 3 correto no tempo  18.0
+	vetor state[4] do processo 1 nesse tempo: 0, 0, 0, 0
+o processo 2 testou o processo 3 correto no tempo  18.0
+o processo 2 testou o processo 0 correto no tempo  18.0
+	vetor state[4] do processo 2 nesse tempo: 0, 0, 0, 0
+o processo 3 testou o processo 2 correto no tempo  18.0
+o processo 3 testou o processo 1 correto no tempo  18.0
+	vetor state[4] do processo 3 nesse tempo: 0, 0, 0, 0
+Evento 1: o processo 3 falhou no tempo  20.0
+o processo 0 testou o processo 1 correto no tempo  20.0
+o processo 0 testou o processo 2 correto no tempo  20.0
+	vetor state[4] do processo 0 nesse tempo: 0, 0, 0, 0
+o processo 1 testou o processo 0 correto no tempo  20.0
+o processo 1 testou o processo 3 falho no tempo  20.0
+	vetor state[4] do processo 1 nesse tempo: 0, 0, 0, 1
+o processo 2 testou o processo 3 falho no tempo  20.0
+o processo 2 testou o processo 0 correto no tempo  20.0
+o processo 2 testou o processo 1 correto no tempo  20.0
+	vetor state[4] do processo 2 nesse tempo: 0, 0, 0, 1
+o processo 0 testou o processo 1 correto no tempo  22.0
+o processo 0 testou o processo 2 correto no tempo  22.0
+	vetor state[4] do processo 0 nesse tempo: 0, 0, 0, 1
+o processo 1 testou o processo 0 correto no tempo  22.0
+o processo 1 testou o processo 3 falho no tempo  22.0
+	vetor state[4] do processo 1 nesse tempo: 0, 0, 0, 1
+o processo 2 testou o processo 3 falho no tempo  22.0
+o processo 2 testou o processo 0 correto no tempo  22.0
+o processo 2 testou o processo 1 correto no tempo  22.0
+	vetor state[4] do processo 2 nesse tempo: 0, 0, 0, 1
+o processo 0 testou o processo 1 correto no tempo  24.0
+o processo 0 testou o processo 2 correto no tempo  24.0
+	vetor state[4] do processo 0 nesse tempo: 0, 0, 0, 1
+o processo 1 testou o processo 0 correto no tempo  24.0
+o processo 1 testou o processo 3 falho no tempo  24.0
+	vetor state[4] do processo 1 nesse tempo: 0, 0, 0, 1
+o processo 2 testou o processo 3 falho no tempo  24.0
+o processo 2 testou o processo 0 correto no tempo  24.0
+o processo 2 testou o processo 1 correto no tempo  24.0
+	vetor state[4] do processo 2 nesse tempo: 0, 0, 0, 1
+o processo 0 testou o processo 1 correto no tempo  26.0
+o processo 0 testou o processo 2 correto no tempo  26.0
+	vetor state[4] do processo 0 nesse tempo: 0, 0, 0, 1
+o processo 1 testou o processo 0 correto no tempo  26.0
+o processo 1 testou o processo 3 falho no tempo  26.0
+	vetor state[4] do processo 1 nesse tempo: 0, 0, 0, 1
+o processo 2 testou o processo 3 falho no tempo  26.0
+o processo 2 testou o processo 0 correto no tempo  26.0
+o processo 2 testou o processo 1 correto no tempo  26.0
+	vetor state[4] do processo 2 nesse tempo: 0, 0, 0, 1
+o processo 0 testou o processo 1 correto no tempo  28.0
+o processo 0 testou o processo 2 correto no tempo  28.0
+	vetor state[4] do processo 0 nesse tempo: 0, 0, 0, 1
+o processo 1 testou o processo 0 correto no tempo  28.0
+o processo 1 testou o processo 3 falho no tempo  28.0
+	vetor state[4] do processo 1 nesse tempo: 0, 0, 0, 1
+o processo 2 testou o processo 3 falho no tempo  28.0
+o processo 2 testou o processo 0 correto no tempo  28.0
+o processo 2 testou o processo 1 correto no tempo  28.0
+	vetor state[4] do processo 2 nesse tempo: 0, 0, 0, 1
+Resultado evento 1!! 
+	 quantidade de testes executados: 8 
+	 latencia: 2
+
+Evento 2: o processo 3 recuperou no tempo  30.0
+o processo 0 testou o processo 1 correto no tempo  30.0
+o processo 0 testou o processo 2 correto no tempo  30.0
+	vetor state[4] do processo 0 nesse tempo: 0, 0, 0, 1
+o processo 1 testou o processo 0 correto no tempo  30.0
+o processo 1 testou o processo 3 correto no tempo  30.0
+	vetor state[4] do processo 1 nesse tempo: 0, 0, 0, 2
+o processo 2 testou o processo 3 correto no tempo  30.0
+o processo 2 testou o processo 0 correto no tempo  30.0
+	vetor state[4] do processo 2 nesse tempo: 0, 0, 0, 2
+o processo 3 testou o processo 2 correto no tempo  31.0
+o processo 3 testou o processo 1 correto no tempo  31.0
+	vetor state[4] do processo 3 nesse tempo: 0, 0, 0, 2
+o processo 0 testou o processo 1 correto no tempo  32.0
+o processo 0 testou o processo 2 correto no tempo  32.0
+	vetor state[4] do processo 0 nesse tempo: 0, 0, 0, 2
+o processo 1 testou o processo 0 correto no tempo  32.0
+o processo 1 testou o processo 3 correto no tempo  32.0
+	vetor state[4] do processo 1 nesse tempo: 0, 0, 0, 2
+o processo 2 testou o processo 3 correto no tempo  32.0
+o processo 2 testou o processo 0 correto no tempo  32.0
+	vetor state[4] do processo 2 nesse tempo: 0, 0, 0, 2
+o processo 3 testou o processo 2 correto no tempo  33.0
+o processo 3 testou o processo 1 correto no tempo  33.0
+	vetor state[4] do processo 3 nesse tempo: 0, 0, 0, 2
+o processo 0 testou o processo 1 correto no tempo  34.0
+o processo 0 testou o processo 2 correto no tempo  34.0
+	vetor state[4] do processo 0 nesse tempo: 0, 0, 0, 2
+o processo 1 testou o processo 0 correto no tempo  34.0
+o processo 1 testou o processo 3 correto no tempo  34.0
+	vetor state[4] do processo 1 nesse tempo: 0, 0, 0, 2
+o processo 2 testou o processo 3 correto no tempo  34.0
+o processo 2 testou o processo 0 correto no tempo  34.0
+	vetor state[4] do processo 2 nesse tempo: 0, 0, 0, 2
+o processo 3 testou o processo 2 correto no tempo  35.0
+o processo 3 testou o processo 1 correto no tempo  35.0
+	vetor state[4] do processo 3 nesse tempo: 0, 0, 0, 2
+o processo 0 testou o processo 1 correto no tempo  36.0
+o processo 0 testou o processo 2 correto no tempo  36.0
+	vetor state[4] do processo 0 nesse tempo: 0, 0, 0, 2
+o processo 1 testou o processo 0 correto no tempo  36.0
+o processo 1 testou o processo 3 correto no tempo  36.0
+	vetor state[4] do processo 1 nesse tempo: 0, 0, 0, 2
+o processo 2 testou o processo 3 correto no tempo  36.0
+o processo 2 testou o processo 0 correto no tempo  36.0
+	vetor state[4] do processo 2 nesse tempo: 0, 0, 0, 2
+o processo 3 testou o processo 2 correto no tempo  37.0
+o processo 3 testou o processo 1 correto no tempo  37.0
+	vetor state[4] do processo 3 nesse tempo: 0, 0, 0, 2
+o processo 0 testou o processo 1 correto no tempo  38.0
+o processo 0 testou o processo 2 correto no tempo  38.0
+	vetor state[4] do processo 0 nesse tempo: 0, 0, 0, 2
+o processo 1 testou o processo 0 correto no tempo  38.0
+o processo 1 testou o processo 3 correto no tempo  38.0
+	vetor state[4] do processo 1 nesse tempo: 0, 0, 0, 2
+o processo 2 testou o processo 3 correto no tempo  38.0
+o processo 2 testou o processo 0 correto no tempo  38.0
+	vetor state[4] do processo 2 nesse tempo: 0, 0, 0, 2
+o processo 3 testou o processo 2 correto no tempo  39.0
+o processo 3 testou o processo 1 correto no tempo  39.0
+	vetor state[4] do processo 3 nesse tempo: 0, 0, 0, 2
+Resultado evento 2!! 
+	 quantidade de testes executados: 9 
+	 latencia: 2
+
+Evento 3: o processo 0 falhou no tempo  40.0
+o processo 1 testou o processo 0 falho no tempo  40.0
+o processo 1 testou o processo 3 correto no tempo  40.0
+o processo 1 testou o processo 2 correto no tempo  40.0
+	vetor state[4] do processo 1 nesse tempo: 1, 0, 0, 2
+o processo 2 testou o processo 3 correto no tempo  40.0
+o processo 2 testou o processo 0 falho no tempo  40.0
+	vetor state[4] do processo 2 nesse tempo: 1, 0, 0, 2
+o processo 3 testou o processo 2 correto no tempo  41.0
+o processo 3 testou o processo 1 correto no tempo  41.0
+	vetor state[4] do processo 3 nesse tempo: 1, 0, 0, 2
+o processo 1 testou o processo 0 falho no tempo  42.0
+o processo 1 testou o processo 3 correto no tempo  42.0
+o processo 1 testou o processo 2 correto no tempo  42.0
+	vetor state[4] do processo 1 nesse tempo: 1, 0, 0, 2
+o processo 2 testou o processo 3 correto no tempo  42.0
+o processo 2 testou o processo 0 falho no tempo  42.0
+	vetor state[4] do processo 2 nesse tempo: 1, 0, 0, 2
+o processo 3 testou o processo 2 correto no tempo  43.0
+o processo 3 testou o processo 1 correto no tempo  43.0
+	vetor state[4] do processo 3 nesse tempo: 1, 0, 0, 2
+o processo 1 testou o processo 0 falho no tempo  44.0
+o processo 1 testou o processo 3 correto no tempo  44.0
+o processo 1 testou o processo 2 correto no tempo  44.0
+	vetor state[4] do processo 1 nesse tempo: 1, 0, 0, 2
+o processo 2 testou o processo 3 correto no tempo  44.0
+o processo 2 testou o processo 0 falho no tempo  44.0
+	vetor state[4] do processo 2 nesse tempo: 1, 0, 0, 2
+o processo 3 testou o processo 2 correto no tempo  45.0
+o processo 3 testou o processo 1 correto no tempo  45.0
+	vetor state[4] do processo 3 nesse tempo: 1, 0, 0, 2
+o processo 1 testou o processo 0 falho no tempo  46.0
+o processo 1 testou o processo 3 correto no tempo  46.0
+o processo 1 testou o processo 2 correto no tempo  46.0
+	vetor state[4] do processo 1 nesse tempo: 1, 0, 0, 2
+o processo 2 testou o processo 3 correto no tempo  46.0
+o processo 2 testou o processo 0 falho no tempo  46.0
+	vetor state[4] do processo 2 nesse tempo: 1, 0, 0, 2
+o processo 3 testou o processo 2 correto no tempo  47.0
+o processo 3 testou o processo 1 correto no tempo  47.0
+	vetor state[4] do processo 3 nesse tempo: 1, 0, 0, 2
+o processo 1 testou o processo 0 falho no tempo  48.0
+o processo 1 testou o processo 3 correto no tempo  48.0
+o processo 1 testou o processo 2 correto no tempo  48.0
+	vetor state[4] do processo 1 nesse tempo: 1, 0, 0, 2
+o processo 2 testou o processo 3 correto no tempo  48.0
+o processo 2 testou o processo 0 falho no tempo  48.0
+	vetor state[4] do processo 2 nesse tempo: 1, 0, 0, 2
+o processo 3 testou o processo 2 correto no tempo  49.0
+o processo 3 testou o processo 1 correto no tempo  49.0
+	vetor state[4] do processo 3 nesse tempo: 1, 0, 0, 2
+Resultado evento 3!! 
+	 quantidade de testes executados: 6 
+	 latencia: 1
+
+Evento 4: o processo 0 recuperou no tempo  50.0
+o processo 1 testou o processo 0 correto no tempo  50.0
+o processo 1 testou o processo 3 correto no tempo  50.0
+	vetor state[4] do processo 1 nesse tempo: 2, 0, 0, 2
+o processo 2 testou o processo 3 correto no tempo  50.0
+o processo 2 testou o processo 0 correto no tempo  50.0
+	vetor state[4] do processo 2 nesse tempo: 2, 0, 0, 2
+o processo 3 testou o processo 2 correto no tempo  51.0
+o processo 3 testou o processo 1 correto no tempo  51.0
+	vetor state[4] do processo 3 nesse tempo: 2, 0, 0, 2
+o processo 0 testou o processo 1 correto no tempo  51.0
+o processo 0 testou o processo 2 correto no tempo  51.0
+	vetor state[4] do processo 0 nesse tempo: 2, 0, 0, 2
+o processo 1 testou o processo 0 correto no tempo  52.0
+o processo 1 testou o processo 3 correto no tempo  52.0
+	vetor state[4] do processo 1 nesse tempo: 2, 0, 0, 2
+o processo 2 testou o processo 3 correto no tempo  52.0
+o processo 2 testou o processo 0 correto no tempo  52.0
+	vetor state[4] do processo 2 nesse tempo: 2, 0, 0, 2
+o processo 3 testou o processo 2 correto no tempo  53.0
+o processo 3 testou o processo 1 correto no tempo  53.0
+	vetor state[4] do processo 3 nesse tempo: 2, 0, 0, 2
+o processo 0 testou o processo 1 correto no tempo  53.0
+o processo 0 testou o processo 2 correto no tempo  53.0
+	vetor state[4] do processo 0 nesse tempo: 2, 0, 0, 2
+o processo 1 testou o processo 0 correto no tempo  54.0
+o processo 1 testou o processo 3 correto no tempo  54.0
+	vetor state[4] do processo 1 nesse tempo: 2, 0, 0, 2
+o processo 2 testou o processo 3 correto no tempo  54.0
+o processo 2 testou o processo 0 correto no tempo  54.0
+	vetor state[4] do processo 2 nesse tempo: 2, 0, 0, 2
+o processo 3 testou o processo 2 correto no tempo  55.0
+o processo 3 testou o processo 1 correto no tempo  55.0
+	vetor state[4] do processo 3 nesse tempo: 2, 0, 0, 2
+o processo 0 testou o processo 1 correto no tempo  55.0
+o processo 0 testou o processo 2 correto no tempo  55.0
+	vetor state[4] do processo 0 nesse tempo: 2, 0, 0, 2
+o processo 1 testou o processo 0 correto no tempo  56.0
+o processo 1 testou o processo 3 correto no tempo  56.0
+	vetor state[4] do processo 1 nesse tempo: 2, 0, 0, 2
+o processo 2 testou o processo 3 correto no tempo  56.0
+o processo 2 testou o processo 0 correto no tempo  56.0
+	vetor state[4] do processo 2 nesse tempo: 2, 0, 0, 2
+o processo 3 testou o processo 2 correto no tempo  57.0
+o processo 3 testou o processo 1 correto no tempo  57.0
+	vetor state[4] do processo 3 nesse tempo: 2, 0, 0, 2
+o processo 0 testou o processo 1 correto no tempo  57.0
+o processo 0 testou o processo 2 correto no tempo  57.0
+	vetor state[4] do processo 0 nesse tempo: 2, 0, 0, 2
+o processo 1 testou o processo 0 correto no tempo  58.0
+o processo 1 testou o processo 3 correto no tempo  58.0
+	vetor state[4] do processo 1 nesse tempo: 2, 0, 0, 2
+o processo 2 testou o processo 3 correto no tempo  58.0
+o processo 2 testou o processo 0 correto no tempo  58.0
+	vetor state[4] do processo 2 nesse tempo: 2, 0, 0, 2
+o processo 3 testou o processo 2 correto no tempo  59.0
+o processo 3 testou o processo 1 correto no tempo  59.0
+	vetor state[4] do processo 3 nesse tempo: 2, 0, 0, 2
+o processo 0 testou o processo 1 correto no tempo  59.0
+o processo 0 testou o processo 2 correto no tempo  59.0
+	vetor state[4] do processo 0 nesse tempo: 2, 0, 0, 2
+Resultado evento 4!! 
+	 quantidade de testes executados: 7 
+	 latencia: 1
+
+Evento 5: o processo 2 falhou no tempo  60.0
+o processo 1 testou o processo 0 correto no tempo  60.0
+o processo 1 testou o processo 3 correto no tempo  60.0
+	vetor state[4] do processo 1 nesse tempo: 2, 0, 0, 2
+o processo 3 testou o processo 2 falho no tempo  61.0
+o processo 3 testou o processo 1 correto no tempo  61.0
+o processo 3 testou o processo 0 correto no tempo  61.0
+	vetor state[4] do processo 3 nesse tempo: 2, 0, 1, 2
+o processo 0 testou o processo 1 correto no tempo  61.0
+o processo 0 testou o processo 2 falho no tempo  61.0
+	vetor state[4] do processo 0 nesse tempo: 2, 0, 1, 2
+o processo 1 testou o processo 0 correto no tempo  62.0
+o processo 1 testou o processo 3 correto no tempo  62.0
+	vetor state[4] do processo 1 nesse tempo: 2, 0, 1, 2
+o processo 3 testou o processo 2 falho no tempo  63.0
+o processo 3 testou o processo 1 correto no tempo  63.0
+o processo 3 testou o processo 0 correto no tempo  63.0
+	vetor state[4] do processo 3 nesse tempo: 2, 0, 1, 2
+o processo 0 testou o processo 1 correto no tempo  63.0
+o processo 0 testou o processo 2 falho no tempo  63.0
+	vetor state[4] do processo 0 nesse tempo: 2, 0, 1, 2
+o processo 1 testou o processo 0 correto no tempo  64.0
+o processo 1 testou o processo 3 correto no tempo  64.0
+	vetor state[4] do processo 1 nesse tempo: 2, 0, 1, 2
+o processo 3 testou o processo 2 falho no tempo  65.0
+o processo 3 testou o processo 1 correto no tempo  65.0
+o processo 3 testou o processo 0 correto no tempo  65.0
+	vetor state[4] do processo 3 nesse tempo: 2, 0, 1, 2
+o processo 0 testou o processo 1 correto no tempo  65.0
+o processo 0 testou o processo 2 falho no tempo  65.0
+	vetor state[4] do processo 0 nesse tempo: 2, 0, 1, 2
+o processo 1 testou o processo 0 correto no tempo  66.0
+o processo 1 testou o processo 3 correto no tempo  66.0
+	vetor state[4] do processo 1 nesse tempo: 2, 0, 1, 2
+o processo 3 testou o processo 2 falho no tempo  67.0
+o processo 3 testou o processo 1 correto no tempo  67.0
+o processo 3 testou o processo 0 correto no tempo  67.0
+	vetor state[4] do processo 3 nesse tempo: 2, 0, 1, 2
+o processo 0 testou o processo 1 correto no tempo  67.0
+o processo 0 testou o processo 2 falho no tempo  67.0
+	vetor state[4] do processo 0 nesse tempo: 2, 0, 1, 2
+o processo 1 testou o processo 0 correto no tempo  68.0
+o processo 1 testou o processo 3 correto no tempo  68.0
+	vetor state[4] do processo 1 nesse tempo: 2, 0, 1, 2
+o processo 3 testou o processo 2 falho no tempo  69.0
+o processo 3 testou o processo 1 correto no tempo  69.0
+o processo 3 testou o processo 0 correto no tempo  69.0
+	vetor state[4] do processo 3 nesse tempo: 2, 0, 1, 2
+o processo 0 testou o processo 1 correto no tempo  69.0
+o processo 0 testou o processo 2 falho no tempo  69.0
+	vetor state[4] do processo 0 nesse tempo: 2, 0, 1, 2
+Resultado evento 5!! 
+	 quantidade de testes executados: 8 
+	 latencia: 2
+
+Evento 6: o processo 2 recuperou no tempo  70.0
+o processo 1 testou o processo 0 correto no tempo  70.0
+o processo 1 testou o processo 3 correto no tempo  70.0
+	vetor state[4] do processo 1 nesse tempo: 2, 0, 1, 2
+o processo 3 testou o processo 2 correto no tempo  71.0
+o processo 3 testou o processo 1 correto no tempo  71.0
+	vetor state[4] do processo 3 nesse tempo: 2, 0, 2, 2
+o processo 0 testou o processo 1 correto no tempo  71.0
+o processo 0 testou o processo 2 correto no tempo  71.0
+	vetor state[4] do processo 0 nesse tempo: 2, 0, 2, 2
+o processo 2 testou o processo 3 correto no tempo  71.0
+o processo 2 testou o processo 0 correto no tempo  71.0
+	vetor state[4] do processo 2 nesse tempo: 2, 0, 2, 2
+o processo 1 testou o processo 0 correto no tempo  72.0
+o processo 1 testou o processo 3 correto no tempo  72.0
+	vetor state[4] do processo 1 nesse tempo: 2, 0, 2, 2
+o processo 3 testou o processo 2 correto no tempo  73.0
+o processo 3 testou o processo 1 correto no tempo  73.0
+	vetor state[4] do processo 3 nesse tempo: 2, 0, 2, 2
+o processo 0 testou o processo 1 correto no tempo  73.0
+o processo 0 testou o processo 2 correto no tempo  73.0
+	vetor state[4] do processo 0 nesse tempo: 2, 0, 2, 2
+o processo 2 testou o processo 3 correto no tempo  73.0
+o processo 2 testou o processo 0 correto no tempo  73.0
+	vetor state[4] do processo 2 nesse tempo: 2, 0, 2, 2
+o processo 1 testou o processo 0 correto no tempo  74.0
+o processo 1 testou o processo 3 correto no tempo  74.0
+	vetor state[4] do processo 1 nesse tempo: 2, 0, 2, 2
+o processo 3 testou o processo 2 correto no tempo  75.0
+o processo 3 testou o processo 1 correto no tempo  75.0
+	vetor state[4] do processo 3 nesse tempo: 2, 0, 2, 2
+o processo 0 testou o processo 1 correto no tempo  75.0
+o processo 0 testou o processo 2 correto no tempo  75.0
+	vetor state[4] do processo 0 nesse tempo: 2, 0, 2, 2
+o processo 2 testou o processo 3 correto no tempo  75.0
+o processo 2 testou o processo 0 correto no tempo  75.0
+	vetor state[4] do processo 2 nesse tempo: 2, 0, 2, 2
+o processo 1 testou o processo 0 correto no tempo  76.0
+o processo 1 testou o processo 3 correto no tempo  76.0
+	vetor state[4] do processo 1 nesse tempo: 2, 0, 2, 2
+o processo 3 testou o processo 2 correto no tempo  77.0
+o processo 3 testou o processo 1 correto no tempo  77.0
+	vetor state[4] do processo 3 nesse tempo: 2, 0, 2, 2
+o processo 0 testou o processo 1 correto no tempo  77.0
+o processo 0 testou o processo 2 correto no tempo  77.0
+	vetor state[4] do processo 0 nesse tempo: 2, 0, 2, 2
+o processo 2 testou o processo 3 correto no tempo  77.0
+o processo 2 testou o processo 0 correto no tempo  77.0
+	vetor state[4] do processo 2 nesse tempo: 2, 0, 2, 2
+o processo 1 testou o processo 0 correto no tempo  78.0
+o processo 1 testou o processo 3 correto no tempo  78.0
+	vetor state[4] do processo 1 nesse tempo: 2, 0, 2, 2
+o processo 3 testou o processo 2 correto no tempo  79.0
+o processo 3 testou o processo 1 correto no tempo  79.0
+	vetor state[4] do processo 3 nesse tempo: 2, 0, 2, 2
+o processo 0 testou o processo 1 correto no tempo  79.0
+o processo 0 testou o processo 2 correto no tempo  79.0
+	vetor state[4] do processo 0 nesse tempo: 2, 0, 2, 2
+o processo 2 testou o processo 3 correto no tempo  79.0
+o processo 2 testou o processo 0 correto no tempo  79.0
+	vetor state[4] do processo 2 nesse tempo: 2, 0, 2, 2
+Resultado evento 6!! 
+	 quantidade de testes executados: 9 
+	 latencia: 2
+
+Evento 7: o processo 3 falhou no tempo  80.0
+o processo 1 testou o processo 0 correto no tempo  80.0
+o processo 1 testou o processo 3 falho no tempo  80.0
+	vetor state[4] do processo 1 nesse tempo: 2, 0, 2, 3
+o processo 0 testou o processo 1 correto no tempo  81.0
+o processo 0 testou o processo 2 correto no tempo  81.0
+	vetor state[4] do processo 0 nesse tempo: 2, 0, 2, 3
+o processo 2 testou o processo 3 falho no tempo  81.0
+o processo 2 testou o processo 0 correto no tempo  81.0
+o processo 2 testou o processo 1 correto no tempo  81.0
+	vetor state[4] do processo 2 nesse tempo: 2, 0, 2, 3
+o processo 1 testou o processo 0 correto no tempo  82.0
+o processo 1 testou o processo 3 falho no tempo  82.0
+	vetor state[4] do processo 1 nesse tempo: 2, 0, 2, 3
+o processo 0 testou o processo 1 correto no tempo  83.0
+o processo 0 testou o processo 2 correto no tempo  83.0
+	vetor state[4] do processo 0 nesse tempo: 2, 0, 2, 3
+o processo 2 testou o processo 3 falho no tempo  83.0
+o processo 2 testou o processo 0 correto no tempo  83.0
+o processo 2 testou o processo 1 correto no tempo  83.0
+	vetor state[4] do processo 2 nesse tempo: 2, 0, 2, 3
+o processo 1 testou o processo 0 correto no tempo  84.0
+o processo 1 testou o processo 3 falho no tempo  84.0
+	vetor state[4] do processo 1 nesse tempo: 2, 0, 2, 3
+o processo 0 testou o processo 1 correto no tempo  85.0
+o processo 0 testou o processo 2 correto no tempo  85.0
+	vetor state[4] do processo 0 nesse tempo: 2, 0, 2, 3
+o processo 2 testou o processo 3 falho no tempo  85.0
+o processo 2 testou o processo 0 correto no tempo  85.0
+o processo 2 testou o processo 1 correto no tempo  85.0
+	vetor state[4] do processo 2 nesse tempo: 2, 0, 2, 3
+o processo 1 testou o processo 0 correto no tempo  86.0
+o processo 1 testou o processo 3 falho no tempo  86.0
+	vetor state[4] do processo 1 nesse tempo: 2, 0, 2, 3
+o processo 0 testou o processo 1 correto no tempo  87.0
+o processo 0 testou o processo 2 correto no tempo  87.0
+	vetor state[4] do processo 0 nesse tempo: 2, 0, 2, 3
+o processo 2 testou o processo 3 falho no tempo  87.0
+o processo 2 testou o processo 0 correto no tempo  87.0
+o processo 2 testou o processo 1 correto no tempo  87.0
+	vetor state[4] do processo 2 nesse tempo: 2, 0, 2, 3
+o processo 1 testou o processo 0 correto no tempo  88.0
+o processo 1 testou o processo 3 falho no tempo  88.0
+	vetor state[4] do processo 1 nesse tempo: 2, 0, 2, 3
+o processo 0 testou o processo 1 correto no tempo  89.0
+o processo 0 testou o processo 2 correto no tempo  89.0
+	vetor state[4] do processo 0 nesse tempo: 2, 0, 2, 3
+o processo 2 testou o processo 3 falho no tempo  89.0
+o processo 2 testou o processo 0 correto no tempo  89.0
+o processo 2 testou o processo 1 correto no tempo  89.0
+	vetor state[4] do processo 2 nesse tempo: 2, 0, 2, 3
+Resultado evento 7!! 
+	 quantidade de testes executados: 5 
+	 latencia: 1
+
+Evento 8: o processo 0 falhou no tempo  90.0
+o processo 1 testou o processo 0 falho no tempo  90.0
+o processo 1 testou o processo 3 falho no tempo  90.0
+o processo 1 testou o processo 2 correto no tempo  90.0
+	vetor state[4] do processo 1 nesse tempo: 3, 0, 2, 3
+o processo 2 testou o processo 3 falho no tempo  91.0
+o processo 2 testou o processo 0 falho no tempo  91.0
+o processo 2 testou o processo 1 correto no tempo  91.0
+	vetor state[4] do processo 2 nesse tempo: 3, 0, 2, 3
+o processo 1 testou o processo 0 falho no tempo  92.0
+o processo 1 testou o processo 3 falho no tempo  92.0
+o processo 1 testou o processo 2 correto no tempo  92.0
+	vetor state[4] do processo 1 nesse tempo: 3, 0, 2, 3
+o processo 2 testou o processo 3 falho no tempo  93.0
+o processo 2 testou o processo 0 falho no tempo  93.0
+o processo 2 testou o processo 1 correto no tempo  93.0
+	vetor state[4] do processo 2 nesse tempo: 3, 0, 2, 3
+o processo 1 testou o processo 0 falho no tempo  94.0
+o processo 1 testou o processo 3 falho no tempo  94.0
+o processo 1 testou o processo 2 correto no tempo  94.0
+	vetor state[4] do processo 1 nesse tempo: 3, 0, 2, 3
+o processo 2 testou o processo 3 falho no tempo  95.0
+o processo 2 testou o processo 0 falho no tempo  95.0
+o processo 2 testou o processo 1 correto no tempo  95.0
+	vetor state[4] do processo 2 nesse tempo: 3, 0, 2, 3
+o processo 1 testou o processo 0 falho no tempo  96.0
+o processo 1 testou o processo 3 falho no tempo  96.0
+o processo 1 testou o processo 2 correto no tempo  96.0
+	vetor state[4] do processo 1 nesse tempo: 3, 0, 2, 3
+o processo 2 testou o processo 3 falho no tempo  97.0
+o processo 2 testou o processo 0 falho no tempo  97.0
+o processo 2 testou o processo 1 correto no tempo  97.0
+	vetor state[4] do processo 2 nesse tempo: 3, 0, 2, 3
+o processo 1 testou o processo 0 falho no tempo  98.0
+o processo 1 testou o processo 3 falho no tempo  98.0
+o processo 1 testou o processo 2 correto no tempo  98.0
+	vetor state[4] do processo 1 nesse tempo: 3, 0, 2, 3
+o processo 2 testou o processo 3 falho no tempo  99.0
+o processo 2 testou o processo 0 falho no tempo  99.0
+o processo 2 testou o processo 1 correto no tempo  99.0
+	vetor state[4] do processo 2 nesse tempo: 3, 0, 2, 3
+Resultado evento 8!! 
+	 quantidade de testes executados: 5 
+	 latencia: 1
+
+Evento 9: o processo 2 falhou no tempo 100.0
+o processo 1 testou o processo 0 falho no tempo 100.0
+o processo 1 testou o processo 3 falho no tempo 100.0
+o processo 1 testou o processo 2 falho no tempo 100.0
+	vetor state[4] do processo 1 nesse tempo: 3, 0, 3, 3
+o processo 1 testou o processo 0 falho no tempo 102.0
+o processo 1 testou o processo 3 falho no tempo 102.0
+o processo 1 testou o processo 2 falho no tempo 102.0
+	vetor state[4] do processo 1 nesse tempo: 3, 0, 3, 3
+o processo 1 testou o processo 0 falho no tempo 104.0
+o processo 1 testou o processo 3 falho no tempo 104.0
+o processo 1 testou o processo 2 falho no tempo 104.0
+	vetor state[4] do processo 1 nesse tempo: 3, 0, 3, 3
+o processo 1 testou o processo 0 falho no tempo 106.0
+o processo 1 testou o processo 3 falho no tempo 106.0
+o processo 1 testou o processo 2 falho no tempo 106.0
+	vetor state[4] do processo 1 nesse tempo: 3, 0, 3, 3
+o processo 1 testou o processo 0 falho no tempo 108.0
+o processo 1 testou o processo 3 falho no tempo 108.0
+o processo 1 testou o processo 2 falho no tempo 108.0
+	vetor state[4] do processo 1 nesse tempo: 3, 0, 3, 3
+Resultado evento 9!! 
+	 quantidade de testes executados: 3 
+	 latencia: 1
+
+Evento 10: o processo 1 falhou no tempo 110.0
+Evento 11: o processo 0 recuperou no tempo 120.0
+o processo 0 testou o processo 1 falho no tempo 121.0
+o processo 0 testou o processo 2 falho no tempo 121.0
+o processo 0 testou o processo 3 falho no tempo 121.0
+	vetor state[4] do processo 0 nesse tempo: 2, 1, 3, 3
+o processo 0 testou o processo 1 falho no tempo 123.0
+o processo 0 testou o processo 2 falho no tempo 123.0
+o processo 0 testou o processo 3 falho no tempo 123.0
+	vetor state[4] do processo 0 nesse tempo: 2, 1, 3, 3
+o processo 0 testou o processo 1 falho no tempo 125.0
+o processo 0 testou o processo 2 falho no tempo 125.0
+o processo 0 testou o processo 3 falho no tempo 125.0
+	vetor state[4] do processo 0 nesse tempo: 2, 1, 3, 3
+o processo 0 testou o processo 1 falho no tempo 127.0
+o processo 0 testou o processo 2 falho no tempo 127.0
+o processo 0 testou o processo 3 falho no tempo 127.0
+	vetor state[4] do processo 0 nesse tempo: 2, 1, 3, 3
+o processo 0 testou o processo 1 falho no tempo 129.0
+o processo 0 testou o processo 2 falho no tempo 129.0
+o processo 0 testou o processo 3 falho no tempo 129.0
+	vetor state[4] do processo 0 nesse tempo: 2, 1, 3, 3
+Aguardando evento atual terminar para gerar outro...tempo 130.0
+o processo 0 testou o processo 1 falho no tempo 131.0
+o processo 0 testou o processo 2 falho no tempo 131.0
+o processo 0 testou o processo 3 falho no tempo 131.0
+	vetor state[4] do processo 0 nesse tempo: 2, 1, 3, 3
+o processo 0 testou o processo 1 falho no tempo 133.0
+o processo 0 testou o processo 2 falho no tempo 133.0
+o processo 0 testou o processo 3 falho no tempo 133.0
+	vetor state[4] do processo 0 nesse tempo: 2, 1, 3, 3
+Aguardando evento atual terminar para gerar outro...tempo 135.0
+o processo 0 testou o processo 1 falho no tempo 135.0
+o processo 0 testou o processo 2 falho no tempo 135.0
+o processo 0 testou o processo 3 falho no tempo 135.0
+	vetor state[4] do processo 0 nesse tempo: 2, 1, 3, 3
+o processo 0 testou o processo 1 falho no tempo 137.0
+o processo 0 testou o processo 2 falho no tempo 137.0
+o processo 0 testou o processo 3 falho no tempo 137.0
+	vetor state[4] do processo 0 nesse tempo: 2, 1, 3, 3
+o processo 0 testou o processo 1 falho no tempo 139.0
+o processo 0 testou o processo 2 falho no tempo 139.0
+o processo 0 testou o processo 3 falho no tempo 139.0
+	vetor state[4] do processo 0 nesse tempo: 2, 1, 3, 3
+Aguardando evento atual terminar para gerar outro...tempo 140.0
+o processo 0 testou o processo 1 falho no tempo 141.0
+o processo 0 testou o processo 2 falho no tempo 141.0
+o processo 0 testou o processo 3 falho no tempo 141.0
+	vetor state[4] do processo 0 nesse tempo: 2, 1, 3, 3
+o processo 0 testou o processo 1 falho no tempo 143.0
+o processo 0 testou o processo 2 falho no tempo 143.0
+o processo 0 testou o processo 3 falho no tempo 143.0
+	vetor state[4] do processo 0 nesse tempo: 2, 1, 3, 3
+Aguardando evento atual terminar para gerar outro...tempo 145.0
+o processo 0 testou o processo 1 falho no tempo 145.0
+o processo 0 testou o processo 2 falho no tempo 145.0
+o processo 0 testou o processo 3 falho no tempo 145.0
+	vetor state[4] do processo 0 nesse tempo: 2, 1, 3, 3
+o processo 0 testou o processo 1 falho no tempo 147.0
+o processo 0 testou o processo 2 falho no tempo 147.0
+o processo 0 testou o processo 3 falho no tempo 147.0
+	vetor state[4] do processo 0 nesse tempo: 2, 1, 3, 3
+o processo 0 testou o processo 1 falho no tempo 149.0
+o processo 0 testou o processo 2 falho no tempo 149.0
+o processo 0 testou o processo 3 falho no tempo 149.0
+	vetor state[4] do processo 0 nesse tempo: 2, 1, 3, 3
+
+
+
+Para os 10 eventos gerados e resolvidos houve: 
+	 testes totais executados nos eventos: 60 
+	 media de testes executados por evento: 6.000 
+	 latencia total nos eventos: 13
+ 	 latencia media por evento: 1.300

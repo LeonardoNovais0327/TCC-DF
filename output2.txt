@@ -1,0 +1,2891 @@
+!Parâmetros da simulação!
+	Possui 5 processos.
+	O grafo é informado previamente.
+	Um evento indica a mudança de estado de algum processo. Falho->Correto ou Correto->Falho.
+	Um evento novo só é gerado quando o evento anterior foi finalizado.
+	Além disso, espera-se os cálculos das métricas em andamento finalizarem para ser gerado um novo evento.
+	Um evento é tido como finalizado quando todos processos corretos o detectam.
+	O valor de timeout inicial é de   4.0 uni. de tempo.
+	O valor de acrescimo no timeout é de   4.0 uni. de tempo.
+	O detector de falha é invocado a cada  15.0 uni. de tempo.
+	Os processos enviam heartbeats a cada   4.0 uni. de tempo.
+	Para receber os heartbeats, os processos possuem uma latência a mais de   1.0 uni. de tempo.
+	Um evento novo é gerado a cada  10.0 uni. de tempo.
+	A seleção de líder possui uma latencia adicional de   1.0 uni. de tempo.
+	A seleção de líder ocorre a cada x uni. de tempo, onde x = (maior timeout calculado por ele) + (latência adicional).
+	A conversão de uni. de distância para uni. de tempo é   1.0. Onde tempo = distância * conversão.
+
+	O valor no inicio de cada linha é um relógio que indica o tempo em que a ação acontece.
+	O tempo maximo da simulacao é de 400.0 uni. de tempo.
+	O primeiro evento acontece em  20.0 uni. de tempo.
+
+==========================================================================================================================
+
+INICIALIZANDO!!
+
+  0.0 -- 	o processo 0 enviou um heartbeat para os demais processos.
+I AM HERE!!!!  0.0 -- 		o processo 0 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+  0.0 -- 		o processo 0 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+  0.0 -- 		o processo 0 iniciou a contagem do timeout do processo 3 de   4.0 uni. de tempo
+  0.0 -- 		o processo 0 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+  0.0 -- 		Processo 0 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+  0.0 -- 	o processo 1 enviou um heartbeat para os demais processos.
+I AM HERE!!!!  0.0 -- 		o processo 1 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+  0.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+  0.0 -- 		o processo 1 iniciou a contagem do timeout do processo 3 de   4.0 uni. de tempo
+  0.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+  0.0 -- 		Processo 1 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+  0.0 -- 	o processo 2 enviou um heartbeat para os demais processos.
+I AM HERE!!!!  0.0 -- 		o processo 2 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+  0.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+  0.0 -- 		o processo 2 iniciou a contagem do timeout do processo 3 de   4.0 uni. de tempo
+  0.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+  0.0 -- 		Processo 2 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+  0.0 -- 	o processo 3 enviou um heartbeat para os demais processos.
+I AM HERE!!!!  0.0 -- 		o processo 3 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+  0.0 -- 		o processo 3 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+  0.0 -- 		o processo 3 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+  0.0 -- 		o processo 3 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+  0.0 -- 		Processo 3 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+  0.0 -- 	o processo 4 enviou um heartbeat para os demais processos.
+I AM HERE!!!!  0.0 -- 		o processo 4 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+  0.0 -- 		o processo 4 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+  0.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+  0.0 -- 		o processo 4 iniciou a contagem do timeout do processo 3 de   4.0 uni. de tempo
+  0.0 -- 		Processo 4 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+  1.0 -- 	o processo 1 recebeu um heartbeat do processo 0
+  1.0 -- 		o processo 1 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+  1.0 -- 	o processo 2 recebeu um heartbeat do processo 0
+  1.0 -- 		o processo 2 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+  1.0 -- 	o processo 3 recebeu um heartbeat do processo 0
+  1.0 -- 		o processo 3 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+  1.0 -- 	o processo 4 recebeu um heartbeat do processo 0
+  1.0 -- 		o processo 4 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+  1.0 -- 	o processo 0 recebeu um heartbeat do processo 1
+  1.0 -- 		o processo 0 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+  1.0 -- 	o processo 0 recebeu um heartbeat do processo 2
+  1.0 -- 		o processo 0 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+  1.0 -- 	o processo 0 recebeu um heartbeat do processo 3
+  1.0 -- 		o processo 0 iniciou a contagem do timeout do processo 3 de   4.0 uni. de tempo
+  1.0 -- 	o processo 0 recebeu um heartbeat do processo 4
+  1.0 -- 		o processo 0 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+  2.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+  2.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+  2.0 -- 	o processo 3 recebeu um heartbeat do processo 1
+  2.0 -- 		o processo 3 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+  2.0 -- 	o processo 4 recebeu um heartbeat do processo 1
+  2.0 -- 		o processo 4 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+  2.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+  2.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+  2.0 -- 	o processo 3 recebeu um heartbeat do processo 2
+  2.0 -- 		o processo 3 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+  2.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+  2.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+  2.0 -- 	o processo 1 recebeu um heartbeat do processo 3
+  2.0 -- 		o processo 1 iniciou a contagem do timeout do processo 3 de   4.0 uni. de tempo
+  2.0 -- 	o processo 2 recebeu um heartbeat do processo 3
+  2.0 -- 		o processo 2 iniciou a contagem do timeout do processo 3 de   4.0 uni. de tempo
+  2.0 -- 	o processo 4 recebeu um heartbeat do processo 3
+  2.0 -- 		o processo 4 iniciou a contagem do timeout do processo 3 de   4.0 uni. de tempo
+  2.0 -- 	o processo 1 recebeu um heartbeat do processo 4
+  2.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+  2.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+  2.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+  2.0 -- 	o processo 3 recebeu um heartbeat do processo 4
+  2.0 -- 		o processo 3 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+  4.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+  4.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+  4.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+  4.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+  4.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+  4.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+  4.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+  4.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+  4.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+  4.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+  5.0 -- 	o processo 0 selecionou o processo 0 como LIDER
+
+  5.0 -- 	Falta de consenso na eleição de líder encontrada entre os processos corretos. MÉTRICA INÍCIO.
+
+  5.0 -- 		o Lider 0 informa: 
+  5.0 -- 			arestas do grafo: (0,1); (0,2); (0,3); (0,4); 
+			Processo 0 = (50,50); 			Processo 1 = (25,75); 			Processo 2 = (75,75); 			Processo 3 = (25,25); 			Processo 4 = (75,25); 
+  5.0 -- 			Grafo continua conexo!
+  5.0 -- 		Processo 0 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+  5.0 -- 	o processo 1 selecionou o processo 0 como LIDER
+  5.0 -- 		Processo 1 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+  5.0 -- 	o processo 2 selecionou o processo 0 como LIDER
+  5.0 -- 		Processo 2 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+  5.0 -- 	o processo 3 selecionou o processo 0 como LIDER
+  5.0 -- 		Processo 3 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+  5.0 -- 	o processo 4 selecionou o processo 0 como LIDER
+
+  5.0 -- 	Levou-se   0.0 uni. de tempo para os processos corretos alcançarem um consenso na eleição de líder. MÉTRICA FIM.
+
+  5.0 -- 		Processo 4 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+  5.0 -- 	TIMEOUT! O processo 1 suspeita do processo 0
+  5.0 -- 	TIMEOUT! O processo 2 suspeita do processo 0
+  5.0 -- 	TIMEOUT! O processo 3 suspeita do processo 0
+  5.0 -- 	TIMEOUT! O processo 4 suspeita do processo 0
+  5.0 -- 	TIMEOUT! O processo 0 suspeita do processo 1
+  5.0 -- 	TIMEOUT! O processo 0 suspeita do processo 2
+  5.0 -- 	TIMEOUT! O processo 0 suspeita do processo 3
+  5.0 -- 	TIMEOUT! O processo 0 suspeita do processo 4
+  5.0 -- 	o processo 1 recebeu um heartbeat do processo 0
+  5.0 -- 		o processo 1 suspeitou erroneamente do processo 0. Timeout atualizado!
+  5.0 -- 		o processo 1 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+  5.0 -- 	o processo 2 recebeu um heartbeat do processo 0
+  5.0 -- 		o processo 2 suspeitou erroneamente do processo 0. Timeout atualizado!
+  5.0 -- 		o processo 2 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+  5.0 -- 	o processo 3 recebeu um heartbeat do processo 0
+  5.0 -- 		o processo 3 suspeitou erroneamente do processo 0. Timeout atualizado!
+  5.0 -- 		o processo 3 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+  5.0 -- 	o processo 4 recebeu um heartbeat do processo 0
+  5.0 -- 		o processo 4 suspeitou erroneamente do processo 0. Timeout atualizado!
+  5.0 -- 		o processo 4 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+  5.0 -- 	o processo 0 recebeu um heartbeat do processo 1
+  5.0 -- 		o processo 0 suspeitou erroneamente do processo 1. Timeout atualizado!
+  5.0 -- 		o processo 0 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+  5.0 -- 	o processo 0 recebeu um heartbeat do processo 2
+  5.0 -- 		o processo 0 suspeitou erroneamente do processo 2. Timeout atualizado!
+  5.0 -- 		o processo 0 iniciou a contagem do timeout do processo 2 de   8.0 uni. de tempo
+  5.0 -- 	o processo 0 recebeu um heartbeat do processo 3
+  5.0 -- 		o processo 0 suspeitou erroneamente do processo 3. Timeout atualizado!
+  5.0 -- 		o processo 0 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+  5.0 -- 	o processo 0 recebeu um heartbeat do processo 4
+  5.0 -- 		o processo 0 suspeitou erroneamente do processo 4. Timeout atualizado!
+  5.0 -- 		o processo 0 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+  6.0 -- 	TIMEOUT! O processo 2 suspeita do processo 1
+  6.0 -- 	TIMEOUT! O processo 3 suspeita do processo 1
+  6.0 -- 	TIMEOUT! O processo 4 suspeita do processo 1
+  6.0 -- 	TIMEOUT! O processo 1 suspeita do processo 2
+  6.0 -- 	TIMEOUT! O processo 3 suspeita do processo 2
+  6.0 -- 	TIMEOUT! O processo 4 suspeita do processo 2
+  6.0 -- 	TIMEOUT! O processo 1 suspeita do processo 3
+  6.0 -- 	TIMEOUT! O processo 2 suspeita do processo 3
+  6.0 -- 	TIMEOUT! O processo 4 suspeita do processo 3
+  6.0 -- 	TIMEOUT! O processo 1 suspeita do processo 4
+  6.0 -- 	TIMEOUT! O processo 2 suspeita do processo 4
+  6.0 -- 	TIMEOUT! O processo 3 suspeita do processo 4
+  6.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+  6.0 -- 		o processo 2 suspeitou erroneamente do processo 1. Timeout atualizado!
+  6.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+  6.0 -- 	o processo 3 recebeu um heartbeat do processo 1
+  6.0 -- 		o processo 3 suspeitou erroneamente do processo 1. Timeout atualizado!
+  6.0 -- 		o processo 3 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+  6.0 -- 	o processo 4 recebeu um heartbeat do processo 1
+  6.0 -- 		o processo 4 suspeitou erroneamente do processo 1. Timeout atualizado!
+  6.0 -- 		o processo 4 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+  6.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+  6.0 -- 		o processo 1 suspeitou erroneamente do processo 2. Timeout atualizado!
+  6.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   8.0 uni. de tempo
+  6.0 -- 	o processo 3 recebeu um heartbeat do processo 2
+  6.0 -- 		o processo 3 suspeitou erroneamente do processo 2. Timeout atualizado!
+  6.0 -- 		o processo 3 iniciou a contagem do timeout do processo 2 de   8.0 uni. de tempo
+  6.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+  6.0 -- 		o processo 4 suspeitou erroneamente do processo 2. Timeout atualizado!
+  6.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de   8.0 uni. de tempo
+  6.0 -- 	o processo 1 recebeu um heartbeat do processo 3
+  6.0 -- 		o processo 1 suspeitou erroneamente do processo 3. Timeout atualizado!
+  6.0 -- 		o processo 1 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+  6.0 -- 	o processo 2 recebeu um heartbeat do processo 3
+  6.0 -- 		o processo 2 suspeitou erroneamente do processo 3. Timeout atualizado!
+  6.0 -- 		o processo 2 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+  6.0 -- 	o processo 4 recebeu um heartbeat do processo 3
+  6.0 -- 		o processo 4 suspeitou erroneamente do processo 3. Timeout atualizado!
+  6.0 -- 		o processo 4 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+  6.0 -- 	o processo 1 recebeu um heartbeat do processo 4
+  6.0 -- 		o processo 1 suspeitou erroneamente do processo 4. Timeout atualizado!
+  6.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+  6.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+  6.0 -- 		o processo 2 suspeitou erroneamente do processo 4. Timeout atualizado!
+  6.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+  6.0 -- 	o processo 3 recebeu um heartbeat do processo 4
+  6.0 -- 		o processo 3 suspeitou erroneamente do processo 4. Timeout atualizado!
+  6.0 -- 		o processo 3 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+  8.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+  8.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+  8.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+  8.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+  8.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+  8.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+  8.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+  8.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+  8.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+  8.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+  9.0 -- 	o processo 1 recebeu um heartbeat do processo 0
+  9.0 -- 		o processo 1 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+  9.0 -- 	o processo 2 recebeu um heartbeat do processo 0
+  9.0 -- 		o processo 2 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+  9.0 -- 	o processo 3 recebeu um heartbeat do processo 0
+  9.0 -- 		o processo 3 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+  9.0 -- 	o processo 4 recebeu um heartbeat do processo 0
+  9.0 -- 		o processo 4 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+  9.0 -- 	o processo 0 recebeu um heartbeat do processo 1
+  9.0 -- 		o processo 0 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+  9.0 -- 	o processo 0 recebeu um heartbeat do processo 2
+  9.0 -- 		o processo 0 iniciou a contagem do timeout do processo 2 de   8.0 uni. de tempo
+  9.0 -- 	o processo 0 recebeu um heartbeat do processo 3
+  9.0 -- 		o processo 0 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+  9.0 -- 	o processo 0 recebeu um heartbeat do processo 4
+  9.0 -- 		o processo 0 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+ 10.0 -- 	o processo 0 selecionou o processo 0 como LIDER
+ 10.0 -- 		o Lider 0 informa: 
+ 10.0 -- 			arestas do grafo: (0,1); (0,2); (0,3); (0,4); 
+			Processo 0 = (50,50); 			Processo 1 = (25,75); 			Processo 2 = (75,75); 			Processo 3 = (25,25); 			Processo 4 = (75,25); 
+ 10.0 -- 			Grafo continua conexo!
+ 10.0 -- 		Processo 0 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+ 10.0 -- 	o processo 1 selecionou o processo 0 como LIDER
+ 10.0 -- 		Processo 1 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+ 10.0 -- 	o processo 2 selecionou o processo 0 como LIDER
+ 10.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+ 10.0 -- 	o processo 3 selecionou o processo 0 como LIDER
+ 10.0 -- 		Processo 3 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+ 10.0 -- 	o processo 4 selecionou o processo 0 como LIDER
+ 10.0 -- 		Processo 4 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+ 10.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+ 10.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+ 10.0 -- 	o processo 3 recebeu um heartbeat do processo 1
+ 10.0 -- 		o processo 3 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+ 10.0 -- 	o processo 4 recebeu um heartbeat do processo 1
+ 10.0 -- 		o processo 4 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+ 10.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+ 10.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   8.0 uni. de tempo
+ 10.0 -- 	o processo 3 recebeu um heartbeat do processo 2
+ 10.0 -- 		o processo 3 iniciou a contagem do timeout do processo 2 de   8.0 uni. de tempo
+ 10.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+ 10.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de   8.0 uni. de tempo
+ 10.0 -- 	o processo 1 recebeu um heartbeat do processo 3
+ 10.0 -- 		o processo 1 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+ 10.0 -- 	o processo 2 recebeu um heartbeat do processo 3
+ 10.0 -- 		o processo 2 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+ 10.0 -- 	o processo 4 recebeu um heartbeat do processo 3
+ 10.0 -- 		o processo 4 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+ 10.0 -- 	o processo 1 recebeu um heartbeat do processo 4
+ 10.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+ 10.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+ 10.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+ 10.0 -- 	o processo 3 recebeu um heartbeat do processo 4
+ 10.0 -- 		o processo 3 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+ 12.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+ 12.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+ 12.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+ 12.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+ 12.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 12.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 12.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 12.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 12.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 12.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 13.0 -- 	o processo 1 recebeu um heartbeat do processo 0
+ 13.0 -- 		o processo 1 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+ 13.0 -- 	o processo 2 recebeu um heartbeat do processo 0
+ 13.0 -- 		o processo 2 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+ 13.0 -- 	o processo 3 recebeu um heartbeat do processo 0
+ 13.0 -- 		o processo 3 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+ 13.0 -- 	o processo 4 recebeu um heartbeat do processo 0
+ 13.0 -- 		o processo 4 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+ 13.0 -- 	o processo 0 recebeu um heartbeat do processo 1
+ 13.0 -- 		o processo 0 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+ 13.0 -- 	o processo 0 recebeu um heartbeat do processo 2
+ 13.0 -- 		o processo 0 iniciou a contagem do timeout do processo 2 de   8.0 uni. de tempo
+ 13.0 -- 	o processo 0 recebeu um heartbeat do processo 3
+ 13.0 -- 		o processo 0 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+ 13.0 -- 	o processo 0 recebeu um heartbeat do processo 4
+ 13.0 -- 		o processo 0 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+ 14.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+ 14.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+ 14.0 -- 	o processo 3 recebeu um heartbeat do processo 1
+ 14.0 -- 		o processo 3 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+ 14.0 -- 	o processo 4 recebeu um heartbeat do processo 1
+ 14.0 -- 		o processo 4 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+ 14.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+ 14.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   8.0 uni. de tempo
+ 14.0 -- 	o processo 3 recebeu um heartbeat do processo 2
+ 14.0 -- 		o processo 3 iniciou a contagem do timeout do processo 2 de   8.0 uni. de tempo
+ 14.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+ 14.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de   8.0 uni. de tempo
+ 14.0 -- 	o processo 1 recebeu um heartbeat do processo 3
+ 14.0 -- 		o processo 1 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+ 14.0 -- 	o processo 2 recebeu um heartbeat do processo 3
+ 14.0 -- 		o processo 2 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+ 14.0 -- 	o processo 4 recebeu um heartbeat do processo 3
+ 14.0 -- 		o processo 4 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+ 14.0 -- 	o processo 1 recebeu um heartbeat do processo 4
+ 14.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+ 14.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+ 14.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+ 14.0 -- 	o processo 3 recebeu um heartbeat do processo 4
+ 14.0 -- 		o processo 3 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+
+ 15.0 -- 	DETECTOR DE FALHA INVOCADO!
+ 15.0 -- 		Lista de suspeitos do processo 0:
+ 15.0 -- 		Lista de suspeitos do processo 1:
+ 15.0 -- 		Lista de suspeitos do processo 2:
+ 15.0 -- 		Lista de suspeitos do processo 3:
+ 15.0 -- 		Lista de suspeitos do processo 4:
+
+ 16.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+ 16.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+ 16.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+ 16.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+ 16.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 16.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 16.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 16.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 16.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 16.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 17.0 -- 	o processo 1 recebeu um heartbeat do processo 0
+ 17.0 -- 		o processo 1 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+ 17.0 -- 	o processo 2 recebeu um heartbeat do processo 0
+ 17.0 -- 		o processo 2 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+ 17.0 -- 	o processo 3 recebeu um heartbeat do processo 0
+ 17.0 -- 		o processo 3 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+ 17.0 -- 	o processo 4 recebeu um heartbeat do processo 0
+ 17.0 -- 		o processo 4 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+ 17.0 -- 	o processo 0 recebeu um heartbeat do processo 1
+ 17.0 -- 		o processo 0 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+ 17.0 -- 	o processo 0 recebeu um heartbeat do processo 2
+ 17.0 -- 		o processo 0 iniciou a contagem do timeout do processo 2 de   8.0 uni. de tempo
+ 17.0 -- 	o processo 0 recebeu um heartbeat do processo 3
+ 17.0 -- 		o processo 0 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+ 17.0 -- 	o processo 0 recebeu um heartbeat do processo 4
+ 17.0 -- 		o processo 0 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+ 18.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+ 18.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+ 18.0 -- 	o processo 3 recebeu um heartbeat do processo 1
+ 18.0 -- 		o processo 3 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+ 18.0 -- 	o processo 4 recebeu um heartbeat do processo 1
+ 18.0 -- 		o processo 4 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+ 18.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+ 18.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   8.0 uni. de tempo
+ 18.0 -- 	o processo 3 recebeu um heartbeat do processo 2
+ 18.0 -- 		o processo 3 iniciou a contagem do timeout do processo 2 de   8.0 uni. de tempo
+ 18.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+ 18.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de   8.0 uni. de tempo
+ 18.0 -- 	o processo 1 recebeu um heartbeat do processo 3
+ 18.0 -- 		o processo 1 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+ 18.0 -- 	o processo 2 recebeu um heartbeat do processo 3
+ 18.0 -- 		o processo 2 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+ 18.0 -- 	o processo 4 recebeu um heartbeat do processo 3
+ 18.0 -- 		o processo 4 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+ 18.0 -- 	o processo 1 recebeu um heartbeat do processo 4
+ 18.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+ 18.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+ 18.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+ 18.0 -- 	o processo 3 recebeu um heartbeat do processo 4
+ 18.0 -- 		o processo 3 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+ 19.0 -- 	o processo 0 selecionou o processo 0 como LIDER
+ 19.0 -- 		o Lider 0 informa: 
+ 19.0 -- 			arestas do grafo: (0,1); (0,2); (0,3); (0,4); 
+			Processo 0 = (50,50); 			Processo 1 = (25,75); 			Processo 2 = (75,75); 			Processo 3 = (25,25); 			Processo 4 = (75,25); 
+ 19.0 -- 			Grafo continua conexo!
+ 19.0 -- 		Processo 0 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+ 19.0 -- 	o processo 1 selecionou o processo 0 como LIDER
+ 19.0 -- 		Processo 1 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+ 19.0 -- 	o processo 2 selecionou o processo 0 como LIDER
+ 19.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+ 19.0 -- 	o processo 3 selecionou o processo 0 como LIDER
+ 19.0 -- 		Processo 3 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+ 19.0 -- 	o processo 4 selecionou o processo 0 como LIDER
+ 19.0 -- 		Processo 4 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+Event 1O processo 0 foi removido.
+A coordenada do processo 1 é (25, 75). 
+A coordenada do processo 1 é (37, 62). 
+A coordenada do processo 2 é (75, 75). 
+A coordenada do processo 2 é (62, 62). 
+A coordenada do processo 3 é (25, 25). 
+A coordenada do processo 3 é (37, 37). 
+A coordenada do processo 4 é (75, 25). 
+A coordenada do processo 4 é (62, 37). 
+	 Processo 0 possui a distancia 17.7 do processo 1. 
+	 Processo 1 possui a distancia 17.7 do processo 0. 
+	 Processo 0 possui a distancia 17.0 do processo 2. 
+	 Processo 2 possui a distancia 17.0 do processo 0. 
+	 Processo 0 possui a distancia 18.4 do processo 3. 
+	 Processo 3 possui a distancia 18.4 do processo 0. 
+	 Processo 0 possui a distancia 17.7 do processo 4. 
+	 Processo 4 possui a distancia 17.7 do processo 0. 
+
+ 20.0 -- 	Evento 1: o processo 0 falhou
+
+
+ 20.0 -- 	Grafo encontrado desconexo entre os processos corretos. MÉTRICA INÍCIO.
+
+ 20.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+ 20.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+ 20.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 20.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 20.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 20.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 20.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 20.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 24.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+ 24.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+ 24.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 24.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 24.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 24.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 24.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 24.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 25.0 -- 	TIMEOUT! O processo 1 suspeita do processo 0
+ 25.0 -- 	TIMEOUT! O processo 2 suspeita do processo 0
+ 25.0 -- 	TIMEOUT! O processo 3 suspeita do processo 0
+ 25.0 -- 	TIMEOUT! O processo 4 suspeita do processo 0
+ 26.0 -- 	TIMEOUT! O processo 2 suspeita do processo 1
+ 26.0 -- 	TIMEOUT! O processo 3 suspeita do processo 1
+ 26.0 -- 	TIMEOUT! O processo 4 suspeita do processo 1
+ 26.0 -- 	TIMEOUT! O processo 1 suspeita do processo 2
+ 26.0 -- 	TIMEOUT! O processo 3 suspeita do processo 2
+ 26.0 -- 	TIMEOUT! O processo 4 suspeita do processo 2
+ 26.0 -- 	TIMEOUT! O processo 1 suspeita do processo 3
+ 26.0 -- 	TIMEOUT! O processo 2 suspeita do processo 3
+ 26.0 -- 	TIMEOUT! O processo 4 suspeita do processo 3
+ 26.0 -- 	TIMEOUT! O processo 1 suspeita do processo 4
+ 26.0 -- 	TIMEOUT! O processo 2 suspeita do processo 4
+ 26.0 -- 	TIMEOUT! O processo 3 suspeita do processo 4
+ 28.0 -- 	o processo 1 selecionou o processo 1 como LIDER
+
+ 28.0 -- 	Falta de consenso na eleição de líder encontrada entre os processos corretos. MÉTRICA INÍCIO.
+
+ 28.0 -- 		o Lider 1 informa: 
+ 28.0 -- 			arestas do grafo: 
+			Processo 1 = (37,62); 			Processo 2 = (62,62); 			Processo 3 = (37,37); 			Processo 4 = (62,37); 
+ 28.0 -- 			GRAFO DESCONEXO!
+ 28.0 -- 			apos validacao, foi descoberto um processo suspeitado erroneamente em outro componente
+ 28.0 -- 			arestas do grafo ATUALIZADO: (1,2); 
+			Processo 1 = (37,62); 			Processo 2 = (62,62); 			Processo 3 = (37,37); 			Processo 4 = (62,37); 
+ 28.0 -- 		Processo 1 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+ 28.0 -- 	o processo 2 selecionou o processo 2 como LIDER
+ 28.0 -- 		o Lider 2 informa: 
+ 28.0 -- 			arestas do grafo: (1,2); 
+			Processo 1 = (37,62); 			Processo 2 = (62,62); 			Processo 3 = (37,37); 			Processo 4 = (62,37); 
+ 28.0 -- 			apos validacao, a lista de suspeitos do lider foi atualizada
+ 28.0 -- 			GRAFO DESCONEXO!
+ 28.0 -- 			apos validacao, foi descoberto um processo suspeitado erroneamente em outro componente
+ 28.0 -- 			arestas do grafo ATUALIZADO: (1,2); (2,3); 
+			Processo 1 = (37,62); 			Processo 2 = (62,62); 			Processo 3 = (37,37); 			Processo 4 = (62,37); 
+ 28.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+ 28.0 -- 	o processo 3 selecionou o processo 3 como LIDER
+ 28.0 -- 		o Lider 3 informa: 
+ 28.0 -- 			arestas do grafo: (1,2); (2,3); 
+			Processo 1 = (37,62); 			Processo 2 = (62,62); 			Processo 3 = (37,37); 			Processo 4 = (62,37); 
+ 28.0 -- 			GRAFO DESCONEXO!
+ 28.0 -- 			apos validacao, foi descoberto um processo suspeitado erroneamente em outro componente
+ 28.0 -- 			arestas do grafo ATUALIZADO: (1,2); (1,3); (2,3); 
+			Processo 1 = (37,62); 			Processo 2 = (62,62); 			Processo 3 = (37,37); 			Processo 4 = (62,37); 
+ 28.0 -- 		Processo 3 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+ 28.0 -- 	o processo 4 selecionou o processo 4 como LIDER
+ 28.0 -- 		o Lider 4 informa: 
+ 28.0 -- 			arestas do grafo: (1,2); (1,3); (2,3); 
+			Processo 1 = (37,62); 			Processo 2 = (62,62); 			Processo 3 = (37,37); 			Processo 4 = (62,37); 
+ 28.0 -- 			GRAFO DESCONEXO!
+ 28.0 -- 			apos validacao, foi descoberto um processo suspeitado erroneamente em outro componente
+ 28.0 -- 			arestas do grafo ATUALIZADO: (1,2); (1,3); (1,4); (2,3); 
+			Processo 1 = (37,62); 			Processo 2 = (62,62); 			Processo 3 = (37,37); 			Processo 4 = (62,37); 
+ 28.0 -- 		Processo 4 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+
+ 28.0 -- 	Levou-se   8.0 uni. de tempo para os processos corretos tornarem o grafo conexo entre si. MÉTRICA FIM.
+
+ 28.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+ 28.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+ 28.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 28.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 28.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 28.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 28.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 28.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 29.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+ 29.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+ 29.0 -- 	o processo 3 recebeu um heartbeat do processo 1
+ 29.0 -- 		o processo 3 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+ 29.0 -- 	o processo 4 recebeu um heartbeat do processo 1
+ 29.0 -- 		o processo 4 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+ 29.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+ 29.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   8.0 uni. de tempo
+ 29.0 -- 	o processo 3 recebeu um heartbeat do processo 2
+ 29.0 -- 		o processo 3 suspeitou erroneamente do processo 2. Timeout atualizado!
+ 29.0 -- 		o processo 3 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+ 29.0 -- 	o processo 1 recebeu um heartbeat do processo 3
+ 29.0 -- 		o processo 1 suspeitou erroneamente do processo 3. Timeout atualizado!
+ 29.0 -- 		o processo 1 iniciou a contagem do timeout do processo 3 de  12.0 uni. de tempo
+ 29.0 -- 	o processo 2 recebeu um heartbeat do processo 3
+ 29.0 -- 		o processo 2 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+ 29.0 -- 	o processo 1 recebeu um heartbeat do processo 4
+ 29.0 -- 		o processo 1 suspeitou erroneamente do processo 4. Timeout atualizado!
+ 29.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de  12.0 uni. de tempo
+
+ 30.0 -- 	DETECTOR DE FALHA INVOCADO!
+ 30.0 -- 		Lista de suspeitos do processo 1: 0
+ 30.0 -- 		Lista de suspeitos do processo 2: 0 4
+ 30.0 -- 		Lista de suspeitos do processo 3: 0 4
+ 30.0 -- 		Lista de suspeitos do processo 4: 0 2 3
+
+
+ 30.0 -- 	Aguardando evento atual terminar para gerar outro...
+
+ 30.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+ 30.0 -- 		o processo 4 suspeitou erroneamente do processo 2. Timeout atualizado!
+ 30.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+ 30.0 -- 	o processo 4 recebeu um heartbeat do processo 3
+ 30.0 -- 		o processo 4 suspeitou erroneamente do processo 3. Timeout atualizado!
+ 30.0 -- 		o processo 4 iniciou a contagem do timeout do processo 3 de  12.0 uni. de tempo
+ 30.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+ 30.0 -- 		o processo 2 suspeitou erroneamente do processo 4. Timeout atualizado!
+ 30.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de  12.0 uni. de tempo
+ 30.0 -- 	o processo 3 recebeu um heartbeat do processo 4
+ 30.0 -- 		o processo 3 suspeitou erroneamente do processo 4. Timeout atualizado!
+ 30.0 -- 		o processo 3 iniciou a contagem do timeout do processo 4 de  12.0 uni. de tempo
+ 32.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+ 32.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+ 32.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 32.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 32.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 32.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 32.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 32.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 33.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+ 33.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+ 33.0 -- 	o processo 3 recebeu um heartbeat do processo 1
+ 33.0 -- 		o processo 3 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+ 33.0 -- 	o processo 4 recebeu um heartbeat do processo 1
+ 33.0 -- 		o processo 4 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+ 33.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+ 33.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   8.0 uni. de tempo
+ 33.0 -- 	o processo 3 recebeu um heartbeat do processo 2
+ 33.0 -- 		o processo 3 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+ 33.0 -- 	o processo 1 recebeu um heartbeat do processo 3
+ 33.0 -- 		o processo 1 iniciou a contagem do timeout do processo 3 de  12.0 uni. de tempo
+ 33.0 -- 	o processo 2 recebeu um heartbeat do processo 3
+ 33.0 -- 		o processo 2 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+ 33.0 -- 	o processo 1 recebeu um heartbeat do processo 4
+ 33.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de  12.0 uni. de tempo
+ 34.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+ 34.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+ 34.0 -- 	o processo 4 recebeu um heartbeat do processo 3
+ 34.0 -- 		o processo 4 iniciou a contagem do timeout do processo 3 de  12.0 uni. de tempo
+ 34.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+ 34.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de  12.0 uni. de tempo
+ 34.0 -- 	o processo 3 recebeu um heartbeat do processo 4
+ 34.0 -- 		o processo 3 iniciou a contagem do timeout do processo 4 de  12.0 uni. de tempo
+ 36.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+ 36.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+ 36.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 36.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 36.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 36.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 36.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 36.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 37.0 -- 	o processo 1 selecionou o processo 1 como LIDER
+ 37.0 -- 		o Lider 1 informa: 
+ 37.0 -- 			arestas do grafo: (1,2); (1,3); (1,4); (2,3); 
+			Processo 1 = (37,62); 			Processo 2 = (62,62); 			Processo 3 = (37,37); 			Processo 4 = (62,37); 
+ 37.0 -- 			Grafo continua conexo!
+ 37.0 -- 		Processo 1 - latencia da proxima selecao de lider: 12.0 + 1.0 uni. de tempo
+ 37.0 -- 	o processo 2 selecionou o processo 1 como LIDER
+ 37.0 -- 		Processo 2 - latencia da proxima selecao de lider: 12.0 + 1.0 uni. de tempo
+ 37.0 -- 	o processo 3 selecionou o processo 1 como LIDER
+ 37.0 -- 		Processo 3 - latencia da proxima selecao de lider: 12.0 + 1.0 uni. de tempo
+ 37.0 -- 	o processo 4 selecionou o processo 1 como LIDER
+
+ 37.0 -- 	Levou-se   9.0 uni. de tempo para os processos corretos alcançarem um consenso na eleição de líder. MÉTRICA FIM.
+
+ 37.0 -- 		Processo 4 - latencia da proxima selecao de lider: 12.0 + 1.0 uni. de tempo
+ 37.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+ 37.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+ 37.0 -- 	o processo 3 recebeu um heartbeat do processo 1
+ 37.0 -- 		o processo 3 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+ 37.0 -- 	o processo 4 recebeu um heartbeat do processo 1
+ 37.0 -- 		o processo 4 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+ 37.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+ 37.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   8.0 uni. de tempo
+ 37.0 -- 	o processo 3 recebeu um heartbeat do processo 2
+ 37.0 -- 		o processo 3 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+ 37.0 -- 	o processo 1 recebeu um heartbeat do processo 3
+ 37.0 -- 		o processo 1 iniciou a contagem do timeout do processo 3 de  12.0 uni. de tempo
+ 37.0 -- 	o processo 2 recebeu um heartbeat do processo 3
+ 37.0 -- 		o processo 2 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+ 37.0 -- 	o processo 1 recebeu um heartbeat do processo 4
+ 37.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de  12.0 uni. de tempo
+ 38.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+ 38.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+ 38.0 -- 	o processo 4 recebeu um heartbeat do processo 3
+ 38.0 -- 		o processo 4 iniciou a contagem do timeout do processo 3 de  12.0 uni. de tempo
+ 38.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+ 38.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de  12.0 uni. de tempo
+ 38.0 -- 	o processo 3 recebeu um heartbeat do processo 4
+ 38.0 -- 		o processo 3 iniciou a contagem do timeout do processo 4 de  12.0 uni. de tempo
+
+ 40.0 -- 	Levou-se   5.0 uni. de tempo para detectar o evento 1.
+O lider é: 1 LIDER FALHOUEvent 1O processo 1 foi removido.
+A coordenada do processo 0 é (50, 50). 
+A coordenada do processo 0 é (37, 62). 
+A coordenada do processo 2 é (75, 75). 
+A coordenada do processo 2 é (50, 75). 
+A coordenada do processo 3 é (25, 25). 
+A coordenada do processo 3 é (25, 50). 
+A coordenada do processo 4 é (75, 25). 
+A coordenada do processo 4 é (50, 50). 
+	 Processo 0 possui a distancia 17.7 do processo 1. 
+	 Processo 1 possui a distancia 17.7 do processo 0. 
+	 Processo 0 possui a distancia 18.4 do processo 2. 
+	 Processo 2 possui a distancia 18.4 do processo 0. 
+	 Processo 0 possui a distancia 17.0 do processo 3. 
+	 Processo 3 possui a distancia 17.0 do processo 0. 
+	 Processo 0 possui a distancia 17.7 do processo 4. 
+	 Processo 4 possui a distancia 17.7 do processo 0. 
+	 Processo 1 possui a distancia 17.7 do processo 0. 
+	 Processo 0 possui a distancia 17.7 do processo 1. 
+	 Processo 1 possui a distancia 25.0 do processo 2. 
+	 Processo 2 possui a distancia 25.0 do processo 1. 
+	 Processo 1 possui a distancia 25.0 do processo 3. 
+	 Processo 3 possui a distancia 25.0 do processo 1. 
+	 Processo 1 possui a distancia 35.4 do processo 4. 
+	 Processo 4 possui a distancia 35.4 do processo 1. 
+
+ 40.0 -- 	Evento 2: o processo 1 falhou
+
+
+ 40.0 -- 	Grafo encontrado desconexo entre os processos corretos. MÉTRICA INÍCIO.
+
+ 40.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 40.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 40.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 40.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 40.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 40.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 41.0 -- 	o processo 3 recebeu um heartbeat do processo 2
+ 41.0 -- 		o processo 3 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+ 41.0 -- 	o processo 2 recebeu um heartbeat do processo 3
+ 41.0 -- 		o processo 2 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+ 44.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 44.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 44.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 44.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 44.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 44.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+
+ 45.0 -- 	DETECTOR DE FALHA INVOCADO!
+ 45.0 -- 		Lista de suspeitos do processo 2: 0
+ 45.0 -- 		Lista de suspeitos do processo 3: 0
+ 45.0 -- 		Lista de suspeitos do processo 4: 0
+
+ 45.0 -- 	TIMEOUT! O processo 3 suspeita do processo 1
+ 45.0 -- 	TIMEOUT! O processo 2 suspeita do processo 1
+ 45.0 -- 	TIMEOUT! O processo 4 suspeita do processo 1
+ 45.0 -- 	o processo 3 recebeu um heartbeat do processo 2
+ 45.0 -- 		o processo 3 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+ 45.0 -- 	o processo 2 recebeu um heartbeat do processo 3
+ 45.0 -- 		o processo 2 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+ 48.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 48.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 48.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 48.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 48.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 48.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 49.0 -- 	o processo 3 recebeu um heartbeat do processo 2
+ 49.0 -- 		o processo 3 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+ 49.0 -- 	o processo 2 recebeu um heartbeat do processo 3
+ 49.0 -- 		o processo 2 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+ 50.0 -- 	o processo 2 selecionou o processo 2 como LIDER
+
+ 50.0 -- 	Falta de consenso na eleição de líder encontrada entre os processos corretos. MÉTRICA INÍCIO.
+
+ 50.0 -- 		o Lider 2 informa: 
+ 50.0 -- 			arestas do grafo: (2,3); 
+			Processo 2 = (50,75); 			Processo 3 = (25,50); 			Processo 4 = (50,50); 
+ 50.0 -- 			GRAFO DESCONEXO!
+ 50.0 -- 			arestas do grafo ATUALIZADO: (2,3); (2,4); 
+			Processo 2 = (50,75); 			Processo 3 = (25,50); 			Processo 4 = (50,50); 
+ 50.0 -- 		Processo 2 - latencia da proxima selecao de lider: 12.0 + 1.0 uni. de tempo
+
+ 50.0 -- 	Levou-se  10.0 uni. de tempo para os processos corretos tornarem o grafo conexo entre si. MÉTRICA FIM.
+
+ 50.0 -- 	o processo 3 selecionou o processo 2 como LIDER
+ 50.0 -- 		Processo 3 - latencia da proxima selecao de lider: 12.0 + 1.0 uni. de tempo
+ 50.0 -- 	o processo 4 selecionou o processo 2 como LIDER
+
+ 50.0 -- 	Levou-se   0.0 uni. de tempo para os processos corretos alcançarem um consenso na eleição de líder. MÉTRICA FIM.
+
+ 50.0 -- 		Processo 4 - latencia da proxima selecao de lider: 12.0 + 1.0 uni. de tempo
+ 50.0 -- 	TIMEOUT! O processo 4 suspeita do processo 2
+ 50.0 -- 	TIMEOUT! O processo 4 suspeita do processo 3
+ 50.0 -- 	TIMEOUT! O processo 2 suspeita do processo 4
+ 50.0 -- 	TIMEOUT! O processo 3 suspeita do processo 4
+
+ 50.0 -- 	Levou-se   5.0 uni. de tempo para detectar o evento 2.
+O lider é: 2 LIDER FALHOUEvent 1O processo 2 foi removido.
+A coordenada do processo 0 é (50, 50). 
+A coordenada do processo 0 é (62, 62). 
+A coordenada do processo 1 é (25, 75). 
+A coordenada do processo 1 é (50, 75). 
+A coordenada do processo 3 é (25, 25). 
+A coordenada do processo 3 é (50, 50). 
+A coordenada do processo 4 é (75, 25). 
+A coordenada do processo 4 é (75, 50). 
+	 Processo 0 possui a distancia 17.7 do processo 1. 
+	 Processo 1 possui a distancia 17.7 do processo 0. 
+	 Processo 0 possui a distancia 18.4 do processo 2. 
+	 Processo 2 possui a distancia 18.4 do processo 0. 
+	 Processo 0 possui a distancia 17.0 do processo 3. 
+	 Processo 3 possui a distancia 17.0 do processo 0. 
+	 Processo 0 possui a distancia 17.7 do processo 4. 
+	 Processo 4 possui a distancia 17.7 do processo 0. 
+	 Processo 1 possui a distancia 17.7 do processo 0. 
+	 Processo 0 possui a distancia 17.7 do processo 1. 
+	 Processo 1 possui a distancia 25.0 do processo 2. 
+	 Processo 2 possui a distancia 25.0 do processo 1. 
+	 Processo 1 possui a distancia 25.0 do processo 3. 
+	 Processo 3 possui a distancia 25.0 do processo 1. 
+	 Processo 1 possui a distancia 35.4 do processo 4. 
+	 Processo 4 possui a distancia 35.4 do processo 1. 
+	 Processo 2 possui a distancia 18.4 do processo 0. 
+	 Processo 0 possui a distancia 18.4 do processo 2. 
+	 Processo 2 possui a distancia 25.0 do processo 1. 
+	 Processo 1 possui a distancia 25.0 do processo 2. 
+	 Processo 2 possui a distancia 35.4 do processo 3. 
+	 Processo 3 possui a distancia 35.4 do processo 2. 
+	 Processo 2 possui a distancia 25.0 do processo 4. 
+	 Processo 4 possui a distancia 25.0 do processo 2. 
+
+ 50.0 -- 	Evento 3: o processo 2 falhou
+
+
+ 50.0 -- 	Grafo encontrado desconexo entre os processos corretos. MÉTRICA INÍCIO.
+
+ 52.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 52.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 52.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 52.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 56.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 56.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 56.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 56.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+
+ 60.0 -- 	DETECTOR DE FALHA INVOCADO!
+ 60.0 -- 		Lista de suspeitos do processo 3: 0 1 4
+ 60.0 -- 		Lista de suspeitos do processo 4: 0 1 2 3
+
+
+ 60.0 -- 	Aguardando evento atual terminar para gerar outro...
+
+ 60.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 60.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 60.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 60.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 61.0 -- 	TIMEOUT! O processo 3 suspeita do processo 2
+ 63.0 -- 	o processo 3 selecionou o processo 3 como LIDER
+
+ 63.0 -- 	Falta de consenso na eleição de líder encontrada entre os processos corretos. MÉTRICA INÍCIO.
+
+ 63.0 -- 		o Lider 3 informa: 
+ 63.0 -- 			arestas do grafo: 
+			Processo 3 = (50,50); 			Processo 4 = (75,50); 
+ 63.0 -- 			GRAFO DESCONEXO!
+ 63.0 -- 			apos validacao, foi descoberto um processo suspeitado erroneamente em outro componente
+ 63.0 -- 			arestas do grafo ATUALIZADO: (3,4); 
+			Processo 3 = (50,50); 			Processo 4 = (75,50); 
+ 63.0 -- 		Processo 3 - latencia da proxima selecao de lider: 12.0 + 1.0 uni. de tempo
+
+ 63.0 -- 	Levou-se  13.0 uni. de tempo para os processos corretos tornarem o grafo conexo entre si. MÉTRICA FIM.
+
+ 63.0 -- 	o processo 4 selecionou o processo 4 como LIDER
+ 63.0 -- 		o Lider 4 informa: 
+ 63.0 -- 			arestas do grafo: (3,4); 
+			Processo 3 = (50,50); 			Processo 4 = (75,50); 
+ 63.0 -- 			apos validacao, a lista de suspeitos do lider foi atualizada
+ 63.0 -- 			Grafo continua conexo!
+ 63.0 -- 		Processo 4 - latencia da proxima selecao de lider: 12.0 + 1.0 uni. de tempo
+ 64.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 64.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 64.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 64.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 65.0 -- 	o processo 4 recebeu um heartbeat do processo 3
+ 65.0 -- 		o processo 4 iniciou a contagem do timeout do processo 3 de  12.0 uni. de tempo
+ 65.0 -- 	o processo 3 recebeu um heartbeat do processo 4
+ 65.0 -- 		o processo 3 iniciou a contagem do timeout do processo 4 de  12.0 uni. de tempo
+ 68.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 68.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 68.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 68.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 69.0 -- 	o processo 4 recebeu um heartbeat do processo 3
+ 69.0 -- 		o processo 4 iniciou a contagem do timeout do processo 3 de  12.0 uni. de tempo
+ 69.0 -- 	o processo 3 recebeu um heartbeat do processo 4
+ 69.0 -- 		o processo 3 iniciou a contagem do timeout do processo 4 de  12.0 uni. de tempo
+
+ 70.0 -- 	Aguardando evento atual terminar para gerar outro...
+
+ 72.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 72.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 72.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 72.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 73.0 -- 	o processo 4 recebeu um heartbeat do processo 3
+ 73.0 -- 		o processo 4 iniciou a contagem do timeout do processo 3 de  12.0 uni. de tempo
+ 73.0 -- 	o processo 3 recebeu um heartbeat do processo 4
+ 73.0 -- 		o processo 3 iniciou a contagem do timeout do processo 4 de  12.0 uni. de tempo
+
+ 75.0 -- 	DETECTOR DE FALHA INVOCADO!
+ 75.0 -- 		Lista de suspeitos do processo 3: 0 1 2
+ 75.0 -- 		Lista de suspeitos do processo 4: 0 1 2
+
+ 76.0 -- 	o processo 3 selecionou o processo 3 como LIDER
+ 76.0 -- 		o Lider 3 informa: 
+ 76.0 -- 			arestas do grafo: (3,4); 
+			Processo 3 = (50,50); 			Processo 4 = (75,50); 
+ 76.0 -- 			Grafo continua conexo!
+ 76.0 -- 		Processo 3 - latencia da proxima selecao de lider: 12.0 + 1.0 uni. de tempo
+ 76.0 -- 	o processo 4 selecionou o processo 3 como LIDER
+
+ 76.0 -- 	Levou-se  13.0 uni. de tempo para os processos corretos alcançarem um consenso na eleição de líder. MÉTRICA FIM.
+
+ 76.0 -- 		Processo 4 - latencia da proxima selecao de lider: 12.0 + 1.0 uni. de tempo
+ 76.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 76.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 76.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 76.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 77.0 -- 	o processo 4 recebeu um heartbeat do processo 3
+ 77.0 -- 		o processo 4 iniciou a contagem do timeout do processo 3 de  12.0 uni. de tempo
+ 77.0 -- 	o processo 3 recebeu um heartbeat do processo 4
+ 77.0 -- 		o processo 3 iniciou a contagem do timeout do processo 4 de  12.0 uni. de tempo
+
+ 80.0 -- 	Levou-se  11.0 uni. de tempo para detectar o evento 3.
+
+ 80.0 -- 	Evento 4: o processo 2 recuperou
+
+ 80.0 -- 	o processo 2 enviou um heartbeat para os demais processos.
+I AM HERE!!!! 80.0 -- 		o processo 2 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+ 80.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+ 80.0 -- 		o processo 2 iniciou a contagem do timeout do processo 3 de   4.0 uni. de tempo
+ 80.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+ 80.0 -- 		Processo 2 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+Event 0O processo 0 foi removido.
+A coordenada do processo 1 é (25, 75). 
+A coordenada do processo 1 é (37, 62). 
+A coordenada do processo 2 é (75, 75). 
+A coordenada do processo 2 é (62, 62). 
+A coordenada do processo 3 é (25, 25). 
+A coordenada do processo 3 é (37, 37). 
+A coordenada do processo 4 é (75, 25). 
+A coordenada do processo 4 é (62, 37). 
+O processo 1 foi removido.
+A coordenada do processo 0 é (50, 50). 
+A coordenada do processo 0 é (43, 56). 
+A coordenada do processo 2 é (62, 62). 
+A coordenada do processo 2 é (49, 62). 
+A coordenada do processo 3 é (37, 37). 
+A coordenada do processo 3 é (37, 49). 
+A coordenada do processo 4 é (62, 37). 
+A coordenada do processo 4 é (49, 49). 
+	 Processo 0 possui a distancia 8.5 do processo 1. 
+	 Processo 1 possui a distancia 8.5 do processo 0. 
+	 Processo 0 possui a distancia 8.5 do processo 2. 
+	 Processo 2 possui a distancia 8.5 do processo 0. 
+	 Processo 0 possui a distancia 9.2 do processo 3. 
+	 Processo 3 possui a distancia 9.2 do processo 0. 
+	 Processo 0 possui a distancia 9.2 do processo 4. 
+	 Processo 4 possui a distancia 9.2 do processo 0. 
+	 Processo 1 possui a distancia 8.5 do processo 0. 
+	 Processo 0 possui a distancia 8.5 do processo 1. 
+	 Processo 1 possui a distancia 12.0 do processo 2. 
+	 Processo 2 possui a distancia 12.0 do processo 1. 
+	 Processo 1 possui a distancia 13.0 do processo 3. 
+	 Processo 3 possui a distancia 13.0 do processo 1. 
+	 Processo 1 possui a distancia 17.7 do processo 4. 
+	 Processo 4 possui a distancia 17.7 do processo 1. 
+
+ 80.0 -- 	Falta de consenso na eleição de líder encontrada entre os processos corretos. MÉTRICA INÍCIO.
+
+ 80.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 80.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 80.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 80.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 81.0 -- 	o processo 4 recebeu um heartbeat do processo 3
+ 81.0 -- 		o processo 4 iniciou a contagem do timeout do processo 3 de  12.0 uni. de tempo
+ 81.0 -- 	o processo 3 recebeu um heartbeat do processo 4
+ 81.0 -- 		o processo 3 iniciou a contagem do timeout do processo 4 de  12.0 uni. de tempo
+ 84.0 -- 	TIMEOUT! O processo 2 suspeita do processo 0
+ 84.0 -- 	TIMEOUT! O processo 2 suspeita do processo 1
+ 84.0 -- 	TIMEOUT! O processo 2 suspeita do processo 3
+ 84.0 -- 	TIMEOUT! O processo 2 suspeita do processo 4
+ 84.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 84.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 84.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 84.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 84.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 84.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 85.0 -- 	o processo 2 selecionou o processo 2 como LIDER
+ 85.0 -- 		o Lider 2 informa: 
+ 85.0 -- 			arestas do grafo: (2,4); (3,4); 
+			Processo 2 = (49,62); 			Processo 3 = (37,49); 			Processo 4 = (49,49); 
+ 85.0 -- 			apos validacao, a lista de suspeitos do lider foi atualizada
+ 85.0 -- 			Grafo continua conexo!
+ 85.0 -- 		Processo 2 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+ 85.0 -- 	o processo 4 recebeu um heartbeat do processo 3
+ 85.0 -- 		o processo 4 iniciou a contagem do timeout do processo 3 de  12.0 uni. de tempo
+ 85.0 -- 	o processo 3 recebeu um heartbeat do processo 4
+ 85.0 -- 		o processo 3 iniciou a contagem do timeout do processo 4 de  12.0 uni. de tempo
+ 88.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 88.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 88.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 88.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 88.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 88.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 89.0 -- 	o processo 3 selecionou o processo 3 como LIDER
+ 89.0 -- 		o Lider 3 informa: 
+ 89.0 -- 			arestas do grafo: (2,4); (3,4); 
+			Processo 2 = (49,62); 			Processo 3 = (37,49); 			Processo 4 = (49,49); 
+ 89.0 -- 			Grafo continua conexo!
+ 89.0 -- 		Processo 3 - latencia da proxima selecao de lider: 12.0 + 1.0 uni. de tempo
+ 89.0 -- 	o processo 4 selecionou o processo 3 como LIDER
+ 89.0 -- 		Processo 4 - latencia da proxima selecao de lider: 12.0 + 1.0 uni. de tempo
+ 89.0 -- 	o processo 4 recebeu um heartbeat do processo 3
+ 89.0 -- 		o processo 4 iniciou a contagem do timeout do processo 3 de  12.0 uni. de tempo
+ 89.0 -- 	o processo 3 recebeu um heartbeat do processo 4
+ 89.0 -- 		o processo 3 iniciou a contagem do timeout do processo 4 de  12.0 uni. de tempo
+
+ 90.0 -- 	DETECTOR DE FALHA INVOCADO!
+ 90.0 -- 		Lista de suspeitos do processo 2: 0 1 3
+ 90.0 -- 		Lista de suspeitos do processo 3: 0 1 2
+ 90.0 -- 		Lista de suspeitos do processo 4: 0 1 2
+
+
+ 90.0 -- 	Aguardando evento atual terminar para gerar outro...
+
+ 90.0 -- 	o processo 2 selecionou o processo 4 como LIDER
+ 90.0 -- 		Processo 2 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+ 92.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 92.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 92.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 92.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 92.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 92.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 93.0 -- 	o processo 4 recebeu um heartbeat do processo 3
+ 93.0 -- 		o processo 4 iniciou a contagem do timeout do processo 3 de  12.0 uni. de tempo
+ 93.0 -- 	o processo 3 recebeu um heartbeat do processo 4
+ 93.0 -- 		o processo 3 iniciou a contagem do timeout do processo 4 de  12.0 uni. de tempo
+ 95.0 -- 	o processo 2 selecionou o processo 4 como LIDER
+ 95.0 -- 		Processo 2 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+ 96.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 96.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+ 96.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 96.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+ 96.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 96.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+ 97.0 -- 	o processo 4 recebeu um heartbeat do processo 3
+ 97.0 -- 		o processo 4 iniciou a contagem do timeout do processo 3 de  12.0 uni. de tempo
+ 97.0 -- 	o processo 3 recebeu um heartbeat do processo 4
+ 97.0 -- 		o processo 3 iniciou a contagem do timeout do processo 4 de  12.0 uni. de tempo
+
+100.0 -- 	Aguardando evento atual terminar para gerar outro...
+
+100.0 -- 	o processo 2 selecionou o processo 4 como LIDER
+100.0 -- 		Processo 2 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+100.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+100.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+100.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+100.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+100.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+100.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+101.0 -- 	o processo 4 recebeu um heartbeat do processo 3
+101.0 -- 		o processo 4 iniciou a contagem do timeout do processo 3 de  12.0 uni. de tempo
+101.0 -- 	o processo 3 recebeu um heartbeat do processo 4
+101.0 -- 		o processo 3 iniciou a contagem do timeout do processo 4 de  12.0 uni. de tempo
+102.0 -- 	o processo 3 selecionou o processo 3 como LIDER
+102.0 -- 		o Lider 3 informa: 
+102.0 -- 			arestas do grafo: (2,4); (3,4); 
+			Processo 2 = (49,62); 			Processo 3 = (37,49); 			Processo 4 = (49,49); 
+102.0 -- 			Grafo continua conexo!
+102.0 -- 		Processo 3 - latencia da proxima selecao de lider: 12.0 + 1.0 uni. de tempo
+102.0 -- 	o processo 4 selecionou o processo 3 como LIDER
+102.0 -- 		Processo 4 - latencia da proxima selecao de lider: 12.0 + 1.0 uni. de tempo
+104.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+104.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+104.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+104.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+104.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+104.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+
+105.0 -- 	DETECTOR DE FALHA INVOCADO!
+105.0 -- 		Lista de suspeitos do processo 2: 0 1 3
+105.0 -- 		Lista de suspeitos do processo 3: 0 1 2
+105.0 -- 		Lista de suspeitos do processo 4: 0 1 2
+
+105.0 -- 	o processo 2 selecionou o processo 4 como LIDER
+105.0 -- 		Processo 2 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+105.0 -- 	o processo 4 recebeu um heartbeat do processo 3
+105.0 -- 		o processo 4 iniciou a contagem do timeout do processo 3 de  12.0 uni. de tempo
+105.0 -- 	o processo 3 recebeu um heartbeat do processo 4
+105.0 -- 		o processo 3 iniciou a contagem do timeout do processo 4 de  12.0 uni. de tempo
+106.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+106.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+106.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+106.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+107.0 -- 	o processo 3 recebeu um heartbeat do processo 2
+107.0 -- 		o processo 3 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+107.0 -- 	o processo 2 recebeu um heartbeat do processo 3
+107.0 -- 		o processo 2 suspeitou erroneamente do processo 3. Timeout atualizado!
+107.0 -- 		o processo 2 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+108.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+108.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+108.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+108.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+108.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+108.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+109.0 -- 	o processo 4 recebeu um heartbeat do processo 3
+109.0 -- 		o processo 4 iniciou a contagem do timeout do processo 3 de  12.0 uni. de tempo
+109.0 -- 	o processo 3 recebeu um heartbeat do processo 4
+109.0 -- 		o processo 3 iniciou a contagem do timeout do processo 4 de  12.0 uni. de tempo
+110.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+110.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+110.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+110.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+
+110.0 -- 	Aguardando evento atual terminar para gerar outro...
+
+110.0 -- 	o processo 2 selecionou o processo 3 como LIDER
+
+110.0 -- 	Levou-se  30.0 uni. de tempo para os processos corretos alcançarem um consenso na eleição de líder. MÉTRICA FIM.
+
+110.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+111.0 -- 	o processo 3 recebeu um heartbeat do processo 2
+111.0 -- 		o processo 3 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+111.0 -- 	o processo 2 recebeu um heartbeat do processo 3
+111.0 -- 		o processo 2 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+112.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+112.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+112.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+112.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+112.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+112.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+113.0 -- 	o processo 4 recebeu um heartbeat do processo 3
+113.0 -- 		o processo 4 iniciou a contagem do timeout do processo 3 de  12.0 uni. de tempo
+113.0 -- 	o processo 3 recebeu um heartbeat do processo 4
+113.0 -- 		o processo 3 iniciou a contagem do timeout do processo 4 de  12.0 uni. de tempo
+114.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+114.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+114.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+114.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+115.0 -- 	o processo 3 recebeu um heartbeat do processo 2
+115.0 -- 		o processo 3 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+115.0 -- 	o processo 2 recebeu um heartbeat do processo 3
+115.0 -- 		o processo 2 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+115.0 -- 	o processo 3 selecionou o processo 3 como LIDER
+115.0 -- 		o Lider 3 informa: 
+115.0 -- 			arestas do grafo: (2,4); (3,4); 
+			Processo 2 = (49,62); 			Processo 3 = (37,49); 			Processo 4 = (49,49); 
+115.0 -- 			Grafo continua conexo!
+115.0 -- 		Processo 3 - latencia da proxima selecao de lider: 12.0 + 1.0 uni. de tempo
+115.0 -- 	o processo 4 selecionou o processo 3 como LIDER
+115.0 -- 		Processo 4 - latencia da proxima selecao de lider: 12.0 + 1.0 uni. de tempo
+116.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+116.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+116.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+116.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+116.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+116.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+117.0 -- 	o processo 4 recebeu um heartbeat do processo 3
+117.0 -- 		o processo 4 iniciou a contagem do timeout do processo 3 de  12.0 uni. de tempo
+117.0 -- 	o processo 3 recebeu um heartbeat do processo 4
+117.0 -- 		o processo 3 iniciou a contagem do timeout do processo 4 de  12.0 uni. de tempo
+118.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+118.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+118.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+118.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+119.0 -- 	o processo 3 recebeu um heartbeat do processo 2
+119.0 -- 		o processo 3 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+119.0 -- 	o processo 2 recebeu um heartbeat do processo 3
+119.0 -- 		o processo 2 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+119.0 -- 	o processo 2 selecionou o processo 3 como LIDER
+119.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+
+120.0 -- 	DETECTOR DE FALHA INVOCADO!
+120.0 -- 		Lista de suspeitos do processo 2: 0 1
+120.0 -- 		Lista de suspeitos do processo 3: 0 1
+120.0 -- 		Lista de suspeitos do processo 4: 0 1
+
+
+120.0 -- 	Levou-se  27.0 uni. de tempo para detectar o evento 4.
+O lider é: 3 LIDER FALHOUEvent 1O processo 3 foi removido.
+A coordenada do processo 0 é (50, 50). 
+A coordenada do processo 0 é (37, 37). 
+A coordenada do processo 1 é (25, 75). 
+A coordenada do processo 1 é (25, 50). 
+A coordenada do processo 2 é (75, 75). 
+A coordenada do processo 2 é (50, 50). 
+A coordenada do processo 4 é (75, 25). 
+A coordenada do processo 4 é (50, 25). 
+	 Processo 0 possui a distancia 17.7 do processo 1. 
+	 Processo 1 possui a distancia 17.7 do processo 0. 
+	 Processo 0 possui a distancia 18.4 do processo 2. 
+	 Processo 2 possui a distancia 18.4 do processo 0. 
+	 Processo 0 possui a distancia 17.0 do processo 3. 
+	 Processo 3 possui a distancia 17.0 do processo 0. 
+	 Processo 0 possui a distancia 17.7 do processo 4. 
+	 Processo 4 possui a distancia 17.7 do processo 0. 
+	 Processo 1 possui a distancia 17.7 do processo 0. 
+	 Processo 0 possui a distancia 17.7 do processo 1. 
+	 Processo 1 possui a distancia 25.0 do processo 2. 
+	 Processo 2 possui a distancia 25.0 do processo 1. 
+	 Processo 1 possui a distancia 25.0 do processo 3. 
+	 Processo 3 possui a distancia 25.0 do processo 1. 
+	 Processo 1 possui a distancia 35.4 do processo 4. 
+	 Processo 4 possui a distancia 35.4 do processo 1. 
+	 Processo 3 possui a distancia 17.0 do processo 0. 
+	 Processo 0 possui a distancia 17.0 do processo 3. 
+	 Processo 3 possui a distancia 25.0 do processo 1. 
+	 Processo 1 possui a distancia 25.0 do processo 3. 
+	 Processo 3 possui a distancia 35.4 do processo 2. 
+	 Processo 2 possui a distancia 35.4 do processo 3. 
+	 Processo 3 possui a distancia 25.0 do processo 4. 
+	 Processo 4 possui a distancia 25.0 do processo 3. 
+
+120.0 -- 	Evento 5: o processo 3 falhou
+
+120.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+120.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+120.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+120.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+122.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+122.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+122.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+122.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+123.0 -- 	o processo 2 recebeu um heartbeat do processo 3
+123.0 -- 		o processo 2 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+124.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+124.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+124.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+124.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+126.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+126.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+126.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+126.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+127.0 -- 	o processo 2 recebeu um heartbeat do processo 3
+127.0 -- 		o processo 2 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+128.0 -- 	o processo 4 selecionou o processo 3 como LIDER
+128.0 -- 		Processo 4 - latencia da proxima selecao de lider: 12.0 + 1.0 uni. de tempo
+128.0 -- 	o processo 2 selecionou o processo 3 como LIDER
+128.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+128.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+128.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+128.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+128.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+129.0 -- 	TIMEOUT! O processo 4 suspeita do processo 3
+130.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+130.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+130.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+130.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+
+130.0 -- 	Aguardando evento atual terminar para gerar outro...
+
+131.0 -- 	o processo 2 recebeu um heartbeat do processo 3
+131.0 -- 		o processo 2 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+132.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+132.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+132.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+132.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+134.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+134.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+134.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+134.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+135.0 -- 	o processo 2 recebeu um heartbeat do processo 3
+135.0 -- 		o processo 2 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+
+135.0 -- 	DETECTOR DE FALHA INVOCADO!
+135.0 -- 		Lista de suspeitos do processo 2: 0 1
+135.0 -- 		Lista de suspeitos do processo 4: 0 1 3
+
+136.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+136.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+136.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+136.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+137.0 -- 	o processo 2 selecionou o processo 3 como LIDER
+137.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+138.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+138.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+138.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+138.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+139.0 -- 	o processo 2 recebeu um heartbeat do processo 3
+139.0 -- 		o processo 2 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+
+140.0 -- 	Aguardando evento atual terminar para gerar outro...
+
+140.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+140.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+140.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+140.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+141.0 -- 	o processo 4 selecionou o processo 4 como LIDER
+
+141.0 -- 	Falta de consenso na eleição de líder encontrada entre os processos corretos. MÉTRICA INÍCIO.
+
+141.0 -- 		o Lider 4 informa: 
+141.0 -- 			arestas do grafo: (2,4); 
+			Processo 2 = (50,50); 			Processo 4 = (50,25); 
+141.0 -- 			Grafo continua conexo!
+141.0 -- 		Processo 4 - latencia da proxima selecao de lider: 12.0 + 1.0 uni. de tempo
+142.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+142.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+142.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+142.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+143.0 -- 	o processo 2 recebeu um heartbeat do processo 3
+143.0 -- 		o processo 2 iniciou a contagem do timeout do processo 3 de   8.0 uni. de tempo
+144.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+144.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+144.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+144.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+146.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+146.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+146.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+146.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+146.0 -- 	o processo 2 selecionou o processo 3 como LIDER
+146.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+148.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+148.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+148.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+148.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+150.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+150.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+150.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+150.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+
+150.0 -- 	DETECTOR DE FALHA INVOCADO!
+150.0 -- 		Lista de suspeitos do processo 2: 0 1
+150.0 -- 		Lista de suspeitos do processo 4: 0 1 3
+
+
+150.0 -- 	Aguardando evento atual terminar para gerar outro...
+
+151.0 -- 	TIMEOUT! O processo 2 suspeita do processo 3
+152.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+152.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+152.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+152.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+154.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+154.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+154.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+154.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+154.0 -- 	o processo 4 selecionou o processo 4 como LIDER
+154.0 -- 		o Lider 4 informa: 
+154.0 -- 			arestas do grafo: (2,4); 
+			Processo 2 = (50,50); 			Processo 4 = (50,25); 
+154.0 -- 			Grafo continua conexo!
+154.0 -- 		Processo 4 - latencia da proxima selecao de lider: 12.0 + 1.0 uni. de tempo
+155.0 -- 	o processo 2 selecionou o processo 4 como LIDER
+
+155.0 -- 	Levou-se  14.0 uni. de tempo para os processos corretos alcançarem um consenso na eleição de líder. MÉTRICA FIM.
+
+155.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+156.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+156.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+156.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+156.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+158.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+158.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+158.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+158.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+
+160.0 -- 	Levou-se  31.0 uni. de tempo para detectar o evento 5.
+
+160.0 -- 	Evento 6: o processo 1 recuperou
+
+160.0 -- 	o processo 1 enviou um heartbeat para os demais processos.
+I AM HERE!!!!160.0 -- 		o processo 1 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+160.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+160.0 -- 		o processo 1 iniciou a contagem do timeout do processo 3 de   4.0 uni. de tempo
+160.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+160.0 -- 		Processo 1 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+Event 0O processo 0 foi removido.
+A coordenada do processo 1 é (25, 75). 
+A coordenada do processo 1 é (37, 62). 
+A coordenada do processo 2 é (75, 75). 
+A coordenada do processo 2 é (62, 62). 
+A coordenada do processo 3 é (25, 25). 
+A coordenada do processo 3 é (37, 37). 
+A coordenada do processo 4 é (75, 25). 
+A coordenada do processo 4 é (62, 37). 
+O processo 3 foi removido.
+A coordenada do processo 0 é (50, 50). 
+A coordenada do processo 0 é (43, 43). 
+A coordenada do processo 1 é (37, 62). 
+A coordenada do processo 1 é (37, 49). 
+A coordenada do processo 2 é (62, 62). 
+A coordenada do processo 2 é (49, 49). 
+A coordenada do processo 4 é (62, 37). 
+A coordenada do processo 4 é (49, 37). 
+	 Processo 0 possui a distancia 8.5 do processo 1. 
+	 Processo 1 possui a distancia 8.5 do processo 0. 
+	 Processo 0 possui a distancia 8.5 do processo 2. 
+	 Processo 2 possui a distancia 8.5 do processo 0. 
+	 Processo 0 possui a distancia 8.5 do processo 3. 
+	 Processo 3 possui a distancia 8.5 do processo 0. 
+	 Processo 0 possui a distancia 8.5 do processo 4. 
+	 Processo 4 possui a distancia 8.5 do processo 0. 
+	 Processo 3 possui a distancia 8.5 do processo 0. 
+	 Processo 0 possui a distancia 8.5 do processo 3. 
+	 Processo 3 possui a distancia 12.0 do processo 1. 
+	 Processo 1 possui a distancia 12.0 do processo 3. 
+	 Processo 3 possui a distancia 17.0 do processo 2. 
+	 Processo 2 possui a distancia 17.0 do processo 3. 
+	 Processo 3 possui a distancia 12.0 do processo 4. 
+	 Processo 4 possui a distancia 12.0 do processo 3. 
+
+160.0 -- 	Falta de consenso na eleição de líder encontrada entre os processos corretos. MÉTRICA INÍCIO.
+
+160.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+160.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+160.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+160.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+162.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+162.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+162.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+162.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+164.0 -- 	o processo 2 selecionou o processo 4 como LIDER
+164.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+164.0 -- 	TIMEOUT! O processo 1 suspeita do processo 0
+164.0 -- 	TIMEOUT! O processo 1 suspeita do processo 2
+164.0 -- 	TIMEOUT! O processo 1 suspeita do processo 3
+164.0 -- 	TIMEOUT! O processo 1 suspeita do processo 4
+164.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+164.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+164.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+164.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+164.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+164.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+
+165.0 -- 	DETECTOR DE FALHA INVOCADO!
+165.0 -- 		Lista de suspeitos do processo 1: 0 2 3 4
+165.0 -- 		Lista de suspeitos do processo 2: 0 1 3
+165.0 -- 		Lista de suspeitos do processo 4: 0 1 3
+
+165.0 -- 	o processo 1 selecionou o processo 1 como LIDER
+165.0 -- 		o Lider 1 informa: 
+165.0 -- 			arestas do grafo: (1,2); (2,4); 
+			Processo 1 = (37,49); 			Processo 2 = (49,49); 			Processo 4 = (49,37); 
+165.0 -- 			apos validacao, a lista de suspeitos do lider foi atualizada
+165.0 -- 			Grafo continua conexo!
+165.0 -- 		Processo 1 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+166.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+166.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+166.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+166.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+167.0 -- 	o processo 4 selecionou o processo 4 como LIDER
+167.0 -- 		o Lider 4 informa: 
+167.0 -- 			arestas do grafo: (1,2); (2,4); 
+			Processo 1 = (37,49); 			Processo 2 = (49,49); 			Processo 4 = (49,37); 
+167.0 -- 			Grafo continua conexo!
+167.0 -- 		Processo 4 - latencia da proxima selecao de lider: 12.0 + 1.0 uni. de tempo
+168.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+168.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+168.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+168.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+168.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+168.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+170.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+170.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+170.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+170.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+
+170.0 -- 	Aguardando evento atual terminar para gerar outro...
+
+170.0 -- 	o processo 1 selecionou o processo 2 como LIDER
+170.0 -- 		Processo 1 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+172.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+172.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+172.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+172.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+172.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+172.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+173.0 -- 	o processo 2 selecionou o processo 4 como LIDER
+173.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+174.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+174.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+174.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+174.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+175.0 -- 	o processo 1 selecionou o processo 2 como LIDER
+175.0 -- 		Processo 1 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+176.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+176.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+176.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+176.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+176.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+176.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+178.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+178.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+178.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+178.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+
+180.0 -- 	DETECTOR DE FALHA INVOCADO!
+180.0 -- 		Lista de suspeitos do processo 1: 0 3 4
+180.0 -- 		Lista de suspeitos do processo 2: 0 1 3
+180.0 -- 		Lista de suspeitos do processo 4: 0 1 3
+
+180.0 -- 	o processo 4 selecionou o processo 4 como LIDER
+180.0 -- 		o Lider 4 informa: 
+180.0 -- 			arestas do grafo: (1,2); (2,4); 
+			Processo 1 = (37,49); 			Processo 2 = (49,49); 			Processo 4 = (49,37); 
+180.0 -- 			Grafo continua conexo!
+180.0 -- 		Processo 4 - latencia da proxima selecao de lider: 12.0 + 1.0 uni. de tempo
+
+180.0 -- 	Aguardando evento atual terminar para gerar outro...
+
+180.0 -- 	o processo 1 selecionou o processo 2 como LIDER
+180.0 -- 		Processo 1 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+180.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+180.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+180.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+180.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+180.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+180.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+182.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+182.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+182.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+182.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+182.0 -- 	o processo 2 selecionou o processo 4 como LIDER
+182.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+184.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+184.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+184.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+184.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+184.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+184.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+185.0 -- 	o processo 1 selecionou o processo 2 como LIDER
+185.0 -- 		Processo 1 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+186.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+186.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+186.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+186.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+186.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+186.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+186.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+186.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+188.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+188.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+188.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+188.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+188.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+188.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+190.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+190.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+190.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+190.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+190.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+190.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+190.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+190.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+
+190.0 -- 	Aguardando evento atual terminar para gerar outro...
+
+190.0 -- 	o processo 1 selecionou o processo 1 como LIDER
+190.0 -- 		o Lider 1 informa: 
+190.0 -- 			arestas do grafo: (1,2); (2,4); 
+			Processo 1 = (37,49); 			Processo 2 = (49,49); 			Processo 4 = (49,37); 
+190.0 -- 			Grafo continua conexo!
+190.0 -- 		Processo 1 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+191.0 -- 	o processo 2 selecionou o processo 4 como LIDER
+191.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+192.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+192.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+192.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+192.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+192.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+192.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+193.0 -- 	o processo 4 selecionou o processo 4 como LIDER
+193.0 -- 		o Lider 4 informa: 
+193.0 -- 			arestas do grafo: (1,2); (2,4); 
+			Processo 1 = (37,49); 			Processo 2 = (49,49); 			Processo 4 = (49,37); 
+193.0 -- 			Grafo continua conexo!
+193.0 -- 		Processo 4 - latencia da proxima selecao de lider: 12.0 + 1.0 uni. de tempo
+194.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+194.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+194.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+194.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+194.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+194.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+194.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+194.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+
+195.0 -- 	DETECTOR DE FALHA INVOCADO!
+195.0 -- 		Lista de suspeitos do processo 1: 0 3 4
+195.0 -- 		Lista de suspeitos do processo 2: 0 3
+195.0 -- 		Lista de suspeitos do processo 4: 0 1 3
+
+195.0 -- 	o processo 1 selecionou o processo 1 como LIDER
+195.0 -- 		o Lider 1 informa: 
+195.0 -- 			arestas do grafo: (1,2); (2,4); 
+			Processo 1 = (37,49); 			Processo 2 = (49,49); 			Processo 4 = (49,37); 
+195.0 -- 			Grafo continua conexo!
+195.0 -- 		Processo 1 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+196.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+196.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+196.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+196.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+196.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+196.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+198.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+198.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+198.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+198.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+198.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+198.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+198.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+198.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+
+200.0 -- 	Aguardando evento atual terminar para gerar outro...
+
+200.0 -- 	o processo 2 selecionou o processo 4 como LIDER
+200.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+200.0 -- 	o processo 1 selecionou o processo 1 como LIDER
+200.0 -- 		o Lider 1 informa: 
+200.0 -- 			arestas do grafo: (1,2); (2,4); 
+			Processo 1 = (37,49); 			Processo 2 = (49,49); 			Processo 4 = (49,37); 
+200.0 -- 			Grafo continua conexo!
+200.0 -- 		Processo 1 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+200.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+200.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+200.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+200.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+200.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+200.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+202.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+202.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+202.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+202.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+202.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+202.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+202.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+202.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+204.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+204.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+204.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+204.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+204.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+204.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+205.0 -- 	o processo 1 selecionou o processo 1 como LIDER
+205.0 -- 		o Lider 1 informa: 
+205.0 -- 			arestas do grafo: (1,2); (2,4); 
+			Processo 1 = (37,49); 			Processo 2 = (49,49); 			Processo 4 = (49,37); 
+205.0 -- 			Grafo continua conexo!
+205.0 -- 		Processo 1 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+206.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+206.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+206.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+206.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+206.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+206.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+206.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+206.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+206.0 -- 	o processo 4 selecionou o processo 4 como LIDER
+206.0 -- 		o Lider 4 informa: 
+206.0 -- 			arestas do grafo: (1,2); (2,4); 
+			Processo 1 = (37,49); 			Processo 2 = (49,49); 			Processo 4 = (49,37); 
+206.0 -- 			Grafo continua conexo!
+206.0 -- 		Processo 4 - latencia da proxima selecao de lider: 12.0 + 1.0 uni. de tempo
+208.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+208.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+208.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+208.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+208.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+208.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+209.0 -- 	o processo 2 selecionou o processo 4 como LIDER
+209.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+210.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+210.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+210.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+210.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+210.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+210.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+210.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+210.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+
+210.0 -- 	DETECTOR DE FALHA INVOCADO!
+210.0 -- 		Lista de suspeitos do processo 1: 0 3 4
+210.0 -- 		Lista de suspeitos do processo 2: 0 3
+210.0 -- 		Lista de suspeitos do processo 4: 0 1 3
+
+
+210.0 -- 	Aguardando evento atual terminar para gerar outro...
+
+210.0 -- 	o processo 1 selecionou o processo 1 como LIDER
+210.0 -- 		o Lider 1 informa: 
+210.0 -- 			arestas do grafo: (1,2); (2,4); 
+			Processo 1 = (37,49); 			Processo 2 = (49,49); 			Processo 4 = (49,37); 
+210.0 -- 			Grafo continua conexo!
+210.0 -- 		Processo 1 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+212.0 -- 	o processo 4 recebeu um heartbeat do processo 1
+212.0 -- 		o processo 4 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+212.0 -- 	o processo 1 recebeu um heartbeat do processo 4
+212.0 -- 		o processo 1 suspeitou erroneamente do processo 4. Timeout atualizado!
+212.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+212.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+212.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+212.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+212.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+212.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+212.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+214.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+214.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+214.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+214.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+214.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+214.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+214.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+214.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+215.0 -- 	o processo 1 selecionou o processo 4 como LIDER
+
+215.0 -- 	Levou-se  55.0 uni. de tempo para os processos corretos alcançarem um consenso na eleição de líder. MÉTRICA FIM.
+
+215.0 -- 		Processo 1 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+216.0 -- 	o processo 4 recebeu um heartbeat do processo 1
+216.0 -- 		o processo 4 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+216.0 -- 	o processo 1 recebeu um heartbeat do processo 4
+216.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+216.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+216.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+216.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+216.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+216.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+216.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+218.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+218.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+218.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+218.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+218.0 -- 	o processo 4 recebeu um heartbeat do processo 2
+218.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de  12.0 uni. de tempo
+218.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+218.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+218.0 -- 	o processo 2 selecionou o processo 4 como LIDER
+218.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+219.0 -- 	o processo 4 selecionou o processo 4 como LIDER
+219.0 -- 		o Lider 4 informa: 
+219.0 -- 			arestas do grafo: (1,2); (2,4); 
+			Processo 1 = (37,49); 			Processo 2 = (49,49); 			Processo 4 = (49,37); 
+219.0 -- 			Grafo continua conexo!
+219.0 -- 		Processo 4 - latencia da proxima selecao de lider: 12.0 + 1.0 uni. de tempo
+220.0 -- 	o processo 4 recebeu um heartbeat do processo 1
+220.0 -- 		o processo 4 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+220.0 -- 	o processo 1 recebeu um heartbeat do processo 4
+220.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+
+220.0 -- 	Levou-se  52.0 uni. de tempo para detectar o evento 6.
+O lider é: 4 LIDER FALHOUEvent 1O processo 4 foi removido.
+A coordenada do processo 0 é (50, 50). 
+A coordenada do processo 0 é (62, 37). 
+A coordenada do processo 1 é (25, 75). 
+A coordenada do processo 1 é (50, 50). 
+A coordenada do processo 2 é (75, 75). 
+A coordenada do processo 2 é (75, 50). 
+A coordenada do processo 3 é (25, 25). 
+A coordenada do processo 3 é (50, 25). 
+	 Processo 0 possui a distancia 17.7 do processo 1. 
+	 Processo 1 possui a distancia 17.7 do processo 0. 
+	 Processo 0 possui a distancia 18.4 do processo 2. 
+	 Processo 2 possui a distancia 18.4 do processo 0. 
+	 Processo 0 possui a distancia 17.0 do processo 3. 
+	 Processo 3 possui a distancia 17.0 do processo 0. 
+	 Processo 0 possui a distancia 17.7 do processo 4. 
+	 Processo 4 possui a distancia 17.7 do processo 0. 
+	 Processo 3 possui a distancia 17.0 do processo 0. 
+	 Processo 0 possui a distancia 17.0 do processo 3. 
+	 Processo 3 possui a distancia 25.0 do processo 1. 
+	 Processo 1 possui a distancia 25.0 do processo 3. 
+	 Processo 3 possui a distancia 35.4 do processo 2. 
+	 Processo 2 possui a distancia 35.4 do processo 3. 
+	 Processo 3 possui a distancia 25.0 do processo 4. 
+	 Processo 4 possui a distancia 25.0 do processo 3. 
+	 Processo 4 possui a distancia 17.7 do processo 0. 
+	 Processo 0 possui a distancia 17.7 do processo 4. 
+	 Processo 4 possui a distancia 35.4 do processo 1. 
+	 Processo 1 possui a distancia 35.4 do processo 4. 
+	 Processo 4 possui a distancia 25.0 do processo 2. 
+	 Processo 2 possui a distancia 25.0 do processo 4. 
+	 Processo 4 possui a distancia 25.0 do processo 3. 
+	 Processo 3 possui a distancia 25.0 do processo 4. 
+
+220.0 -- 	Evento 7: o processo 4 falhou
+
+220.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+220.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+220.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+220.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+222.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+222.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+222.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+222.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+222.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+222.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+224.0 -- 	o processo 1 recebeu um heartbeat do processo 4
+224.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+224.0 -- 	o processo 1 selecionou o processo 4 como LIDER
+224.0 -- 		Processo 1 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+224.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+224.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+224.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+224.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+
+225.0 -- 	DETECTOR DE FALHA INVOCADO!
+225.0 -- 		Lista de suspeitos do processo 1: 0 3
+225.0 -- 		Lista de suspeitos do processo 2: 0 3
+
+226.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+226.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+226.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+226.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+226.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+226.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+227.0 -- 	o processo 2 selecionou o processo 4 como LIDER
+227.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+228.0 -- 	o processo 1 recebeu um heartbeat do processo 4
+228.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+228.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+228.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+228.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+228.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+230.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+230.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+230.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+230.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+230.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+230.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+
+230.0 -- 	Aguardando evento atual terminar para gerar outro...
+
+232.0 -- 	o processo 1 recebeu um heartbeat do processo 4
+232.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+232.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+232.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+232.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+232.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+233.0 -- 	o processo 1 selecionou o processo 4 como LIDER
+233.0 -- 		Processo 1 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+234.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+234.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+234.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+234.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+234.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+234.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+236.0 -- 	o processo 1 recebeu um heartbeat do processo 4
+236.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+236.0 -- 	o processo 2 selecionou o processo 4 como LIDER
+236.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+236.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+236.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+236.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+236.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+238.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+238.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+238.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+238.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+238.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+238.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+240.0 -- 	o processo 1 recebeu um heartbeat do processo 4
+240.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+
+240.0 -- 	DETECTOR DE FALHA INVOCADO!
+240.0 -- 		Lista de suspeitos do processo 1: 0 3
+240.0 -- 		Lista de suspeitos do processo 2: 0 3
+
+
+240.0 -- 	Aguardando evento atual terminar para gerar outro...
+
+240.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+240.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+240.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+240.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+242.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+242.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+242.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+242.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+242.0 -- 	o processo 2 recebeu um heartbeat do processo 4
+242.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+242.0 -- 	o processo 1 selecionou o processo 4 como LIDER
+242.0 -- 		Processo 1 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+244.0 -- 	o processo 1 recebeu um heartbeat do processo 4
+244.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+244.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+244.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+244.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+244.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+245.0 -- 	o processo 2 selecionou o processo 4 como LIDER
+245.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+246.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+246.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+246.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+246.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+246.0 -- 	TIMEOUT! O processo 2 suspeita do processo 4
+248.0 -- 	o processo 1 recebeu um heartbeat do processo 4
+248.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+248.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+248.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+248.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+248.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+250.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+250.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+250.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+250.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+
+250.0 -- 	Aguardando evento atual terminar para gerar outro...
+
+251.0 -- 	o processo 1 selecionou o processo 4 como LIDER
+251.0 -- 		Processo 1 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+252.0 -- 	o processo 1 recebeu um heartbeat do processo 4
+252.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+252.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+252.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+252.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+252.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+254.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+254.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+254.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+254.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+254.0 -- 	o processo 2 selecionou o processo 1 como LIDER
+
+254.0 -- 	Falta de consenso na eleição de líder encontrada entre os processos corretos. MÉTRICA INÍCIO.
+
+254.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+
+255.0 -- 	DETECTOR DE FALHA INVOCADO!
+255.0 -- 		Lista de suspeitos do processo 1: 0 3
+255.0 -- 		Lista de suspeitos do processo 2: 0 3 4
+
+256.0 -- 	o processo 1 recebeu um heartbeat do processo 4
+256.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+256.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+256.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+256.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+256.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+258.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+258.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+258.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+258.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+260.0 -- 	o processo 1 recebeu um heartbeat do processo 4
+260.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+
+260.0 -- 	Aguardando evento atual terminar para gerar outro...
+
+260.0 -- 	o processo 1 selecionou o processo 4 como LIDER
+260.0 -- 		Processo 1 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+260.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+260.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+260.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+260.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+262.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+262.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+262.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+262.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+263.0 -- 	o processo 2 selecionou o processo 1 como LIDER
+263.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+264.0 -- 	o processo 1 recebeu um heartbeat do processo 4
+264.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+264.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+264.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+264.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+264.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+266.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+266.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+266.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+266.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+268.0 -- 	o processo 1 recebeu um heartbeat do processo 4
+268.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+268.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+268.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+268.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+268.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+269.0 -- 	o processo 1 selecionou o processo 4 como LIDER
+269.0 -- 		Processo 1 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+270.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+270.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+270.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+270.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+
+270.0 -- 	DETECTOR DE FALHA INVOCADO!
+270.0 -- 		Lista de suspeitos do processo 1: 0 3
+270.0 -- 		Lista de suspeitos do processo 2: 0 3 4
+
+
+270.0 -- 	Aguardando evento atual terminar para gerar outro...
+
+272.0 -- 	o processo 2 selecionou o processo 1 como LIDER
+272.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+272.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+272.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+272.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+272.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+274.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+274.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+274.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+274.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+276.0 -- 	TIMEOUT! O processo 1 suspeita do processo 4
+276.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+276.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+276.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+276.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+278.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+278.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+278.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+278.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+278.0 -- 	o processo 1 selecionou o processo 1 como LIDER
+
+278.0 -- 	Levou-se  24.0 uni. de tempo para os processos corretos alcançarem um consenso na eleição de líder. MÉTRICA FIM.
+
+278.0 -- 		o Lider 1 informa: 
+278.0 -- 			arestas do grafo: (1,2); 
+			Processo 1 = (50,50); 			Processo 2 = (75,50); 
+278.0 -- 			Grafo continua conexo!
+278.0 -- 		Processo 1 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+
+280.0 -- 	Levou-se  56.0 uni. de tempo para detectar o evento 7.
+O lider é: 1 LIDER FALHOUEvent 1O processo 1 foi removido.
+A coordenada do processo 0 é (50, 50). 
+A coordenada do processo 0 é (37, 62). 
+A coordenada do processo 2 é (75, 75). 
+A coordenada do processo 2 é (50, 75). 
+A coordenada do processo 3 é (25, 25). 
+A coordenada do processo 3 é (25, 50). 
+A coordenada do processo 4 é (75, 25). 
+A coordenada do processo 4 é (50, 50). 
+	 Processo 0 possui a distancia 17.7 do processo 1. 
+	 Processo 1 possui a distancia 17.7 do processo 0. 
+	 Processo 0 possui a distancia 18.4 do processo 2. 
+	 Processo 2 possui a distancia 18.4 do processo 0. 
+	 Processo 0 possui a distancia 17.0 do processo 3. 
+	 Processo 3 possui a distancia 17.0 do processo 0. 
+	 Processo 0 possui a distancia 17.7 do processo 4. 
+	 Processo 4 possui a distancia 17.7 do processo 0. 
+	 Processo 1 possui a distancia 17.7 do processo 0. 
+	 Processo 0 possui a distancia 17.7 do processo 1. 
+	 Processo 1 possui a distancia 25.0 do processo 2. 
+	 Processo 2 possui a distancia 25.0 do processo 1. 
+	 Processo 1 possui a distancia 25.0 do processo 3. 
+	 Processo 3 possui a distancia 25.0 do processo 1. 
+	 Processo 1 possui a distancia 35.4 do processo 4. 
+	 Processo 4 possui a distancia 35.4 do processo 1. 
+	 Processo 3 possui a distancia 17.0 do processo 0. 
+	 Processo 0 possui a distancia 17.0 do processo 3. 
+	 Processo 3 possui a distancia 25.0 do processo 1. 
+	 Processo 1 possui a distancia 25.0 do processo 3. 
+	 Processo 3 possui a distancia 35.4 do processo 2. 
+	 Processo 2 possui a distancia 35.4 do processo 3. 
+	 Processo 3 possui a distancia 25.0 do processo 4. 
+	 Processo 4 possui a distancia 25.0 do processo 3. 
+	 Processo 4 possui a distancia 17.7 do processo 0. 
+	 Processo 0 possui a distancia 17.7 do processo 4. 
+	 Processo 4 possui a distancia 35.4 do processo 1. 
+	 Processo 1 possui a distancia 35.4 do processo 4. 
+	 Processo 4 possui a distancia 25.0 do processo 2. 
+	 Processo 2 possui a distancia 25.0 do processo 4. 
+	 Processo 4 possui a distancia 25.0 do processo 3. 
+	 Processo 3 possui a distancia 25.0 do processo 4. 
+
+280.0 -- 	Evento 8: o processo 1 falhou
+
+280.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+280.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+281.0 -- 	o processo 2 selecionou o processo 1 como LIDER
+281.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+282.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+282.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+284.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+284.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+
+285.0 -- 	DETECTOR DE FALHA INVOCADO!
+285.0 -- 		Lista de suspeitos do processo 2: 0 3 4
+
+286.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+286.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+288.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+288.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+290.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+290.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+
+290.0 -- 	Aguardando evento atual terminar para gerar outro...
+
+290.0 -- 	o processo 2 selecionou o processo 1 como LIDER
+290.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+292.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+292.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+294.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+294.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+296.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+296.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+298.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+298.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+299.0 -- 	o processo 2 selecionou o processo 1 como LIDER
+299.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+
+300.0 -- 	DETECTOR DE FALHA INVOCADO!
+300.0 -- 		Lista de suspeitos do processo 2: 0 3 4
+
+
+300.0 -- 	Aguardando evento atual terminar para gerar outro...
+
+300.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+300.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+302.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+302.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+304.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+304.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+306.0 -- 	TIMEOUT! O processo 2 suspeita do processo 1
+308.0 -- 	o processo 2 selecionou o processo 2 como LIDER
+308.0 -- 		o Lider 2 informa: 
+308.0 -- 			arestas do grafo: 
+			Processo 2 = (50,75); 
+308.0 -- 			Grafo continua conexo!
+308.0 -- 		Processo 2 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+308.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+308.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+
+310.0 -- 	Levou-se  26.0 uni. de tempo para detectar o evento 8.
+O lider é: 2 LIDER FALHOUEvent 1O processo 2 foi removido.
+A coordenada do processo 0 é (50, 50). 
+A coordenada do processo 0 é (62, 62). 
+A coordenada do processo 1 é (25, 75). 
+A coordenada do processo 1 é (50, 75). 
+A coordenada do processo 3 é (25, 25). 
+A coordenada do processo 3 é (50, 50). 
+A coordenada do processo 4 é (75, 25). 
+A coordenada do processo 4 é (75, 50). 
+	 Processo 0 possui a distancia 17.7 do processo 1. 
+	 Processo 1 possui a distancia 17.7 do processo 0. 
+	 Processo 0 possui a distancia 18.4 do processo 2. 
+	 Processo 2 possui a distancia 18.4 do processo 0. 
+	 Processo 0 possui a distancia 17.0 do processo 3. 
+	 Processo 3 possui a distancia 17.0 do processo 0. 
+	 Processo 0 possui a distancia 17.7 do processo 4. 
+	 Processo 4 possui a distancia 17.7 do processo 0. 
+	 Processo 1 possui a distancia 17.7 do processo 0. 
+	 Processo 0 possui a distancia 17.7 do processo 1. 
+	 Processo 1 possui a distancia 25.0 do processo 2. 
+	 Processo 2 possui a distancia 25.0 do processo 1. 
+	 Processo 1 possui a distancia 25.0 do processo 3. 
+	 Processo 3 possui a distancia 25.0 do processo 1. 
+	 Processo 1 possui a distancia 35.4 do processo 4. 
+	 Processo 4 possui a distancia 35.4 do processo 1. 
+	 Processo 2 possui a distancia 18.4 do processo 0. 
+	 Processo 0 possui a distancia 18.4 do processo 2. 
+	 Processo 2 possui a distancia 25.0 do processo 1. 
+	 Processo 1 possui a distancia 25.0 do processo 2. 
+	 Processo 2 possui a distancia 35.4 do processo 3. 
+	 Processo 3 possui a distancia 35.4 do processo 2. 
+	 Processo 2 possui a distancia 25.0 do processo 4. 
+	 Processo 4 possui a distancia 25.0 do processo 2. 
+	 Processo 3 possui a distancia 17.0 do processo 0. 
+	 Processo 0 possui a distancia 17.0 do processo 3. 
+	 Processo 3 possui a distancia 25.0 do processo 1. 
+	 Processo 1 possui a distancia 25.0 do processo 3. 
+	 Processo 3 possui a distancia 35.4 do processo 2. 
+	 Processo 2 possui a distancia 35.4 do processo 3. 
+	 Processo 3 possui a distancia 25.0 do processo 4. 
+	 Processo 4 possui a distancia 25.0 do processo 3. 
+	 Processo 4 possui a distancia 17.7 do processo 0. 
+	 Processo 0 possui a distancia 17.7 do processo 4. 
+	 Processo 4 possui a distancia 35.4 do processo 1. 
+	 Processo 1 possui a distancia 35.4 do processo 4. 
+	 Processo 4 possui a distancia 25.0 do processo 2. 
+	 Processo 2 possui a distancia 25.0 do processo 4. 
+	 Processo 4 possui a distancia 25.0 do processo 3. 
+	 Processo 3 possui a distancia 25.0 do processo 4. 
+
+310.0 -- 	Evento 9: o processo 2 falhou
+
+
+315.0 -- 	DETECTOR DE FALHA INVOCADO!
+
+
+320.0 -- 	Evento 10: o processo 0 recuperou
+
+320.0 -- 	o processo 0 enviou um heartbeat para os demais processos.
+I AM HERE!!!!320.0 -- 		o processo 0 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+320.0 -- 		o processo 0 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+320.0 -- 		o processo 0 iniciou a contagem do timeout do processo 3 de   4.0 uni. de tempo
+320.0 -- 		o processo 0 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+320.0 -- 		Processo 0 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+Event 0O processo 1 foi removido.
+A coordenada do processo 0 é (50, 50). 
+A coordenada do processo 0 é (37, 62). 
+A coordenada do processo 2 é (75, 75). 
+A coordenada do processo 2 é (50, 75). 
+A coordenada do processo 3 é (25, 25). 
+A coordenada do processo 3 é (25, 50). 
+A coordenada do processo 4 é (75, 25). 
+A coordenada do processo 4 é (50, 50). 
+O processo 2 foi removido.
+A coordenada do processo 0 é (37, 62). 
+A coordenada do processo 0 é (43, 68). 
+A coordenada do processo 1 é (25, 75). 
+A coordenada do processo 1 é (37, 75). 
+A coordenada do processo 3 é (25, 50). 
+A coordenada do processo 3 é (37, 62). 
+A coordenada do processo 4 é (50, 50). 
+A coordenada do processo 4 é (50, 62). 
+O processo 3 foi removido.
+A coordenada do processo 0 é (43, 68). 
+A coordenada do processo 0 é (40, 65). 
+A coordenada do processo 1 é (37, 75). 
+A coordenada do processo 1 é (37, 68). 
+A coordenada do processo 2 é (50, 75). 
+A coordenada do processo 2 é (43, 68). 
+A coordenada do processo 4 é (50, 62). 
+A coordenada do processo 4 é (43, 62). 
+O processo 4 foi removido.
+A coordenada do processo 0 é (40, 65). 
+A coordenada do processo 0 é (41, 63). 
+A coordenada do processo 1 é (37, 68). 
+A coordenada do processo 1 é (40, 65). 
+A coordenada do processo 2 é (43, 68). 
+A coordenada do processo 2 é (43, 65). 
+A coordenada do processo 3 é (37, 62). 
+A coordenada do processo 3 é (40, 62). 
+	 Processo 1 possui a distancia 2.2 do processo 0. 
+	 Processo 0 possui a distancia 2.2 do processo 1. 
+	 Processo 1 possui a distancia 3.0 do processo 2. 
+	 Processo 2 possui a distancia 3.0 do processo 1. 
+	 Processo 1 possui a distancia 3.0 do processo 3. 
+	 Processo 3 possui a distancia 3.0 do processo 1. 
+	 Processo 1 possui a distancia 4.2 do processo 4. 
+	 Processo 4 possui a distancia 4.2 do processo 1. 
+	 Processo 2 possui a distancia 2.8 do processo 0. 
+	 Processo 0 possui a distancia 2.8 do processo 2. 
+	 Processo 2 possui a distancia 3.0 do processo 1. 
+	 Processo 1 possui a distancia 3.0 do processo 2. 
+	 Processo 2 possui a distancia 4.2 do processo 3. 
+	 Processo 3 possui a distancia 4.2 do processo 2. 
+	 Processo 2 possui a distancia 3.0 do processo 4. 
+	 Processo 4 possui a distancia 3.0 do processo 2. 
+	 Processo 3 possui a distancia 1.4 do processo 0. 
+	 Processo 0 possui a distancia 1.4 do processo 3. 
+	 Processo 3 possui a distancia 3.0 do processo 1. 
+	 Processo 1 possui a distancia 3.0 do processo 3. 
+	 Processo 3 possui a distancia 4.2 do processo 2. 
+	 Processo 2 possui a distancia 4.2 do processo 3. 
+	 Processo 3 possui a distancia 3.0 do processo 4. 
+	 Processo 4 possui a distancia 3.0 do processo 3. 
+	 Processo 4 possui a distancia 2.2 do processo 0. 
+	 Processo 0 possui a distancia 2.2 do processo 4. 
+	 Processo 4 possui a distancia 4.2 do processo 1. 
+	 Processo 1 possui a distancia 4.2 do processo 4. 
+	 Processo 4 possui a distancia 3.0 do processo 2. 
+	 Processo 2 possui a distancia 3.0 do processo 4. 
+	 Processo 4 possui a distancia 3.0 do processo 3. 
+	 Processo 3 possui a distancia 3.0 do processo 4. 
+324.0 -- 	TIMEOUT! O processo 0 suspeita do processo 1
+324.0 -- 	TIMEOUT! O processo 0 suspeita do processo 2
+324.0 -- 	TIMEOUT! O processo 0 suspeita do processo 3
+324.0 -- 	TIMEOUT! O processo 0 suspeita do processo 4
+324.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+324.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+325.0 -- 	o processo 0 selecionou o processo 0 como LIDER
+325.0 -- 		o Lider 0 informa: 
+325.0 -- 			arestas do grafo: 
+			Processo 0 = (41,63); 
+325.0 -- 			Grafo continua conexo!
+325.0 -- 		Processo 0 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+328.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+328.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+
+330.0 -- 	DETECTOR DE FALHA INVOCADO!
+330.0 -- 		Lista de suspeitos do processo 0: 1 2 3 4
+
+
+330.0 -- 	Levou-se   4.0 uni. de tempo para detectar o evento 10.
+
+330.0 -- 	Evento 11: o processo 4 recuperou
+
+330.0 -- 	o processo 4 enviou um heartbeat para os demais processos.
+I AM HERE!!!!330.0 -- 		o processo 4 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+330.0 -- 		o processo 4 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+330.0 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+330.0 -- 		o processo 4 iniciou a contagem do timeout do processo 3 de   4.0 uni. de tempo
+330.0 -- 		Processo 4 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+Event 0O processo 1 foi removido.
+A coordenada do processo 0 é (50, 50). 
+A coordenada do processo 0 é (37, 62). 
+A coordenada do processo 2 é (75, 75). 
+A coordenada do processo 2 é (50, 75). 
+A coordenada do processo 3 é (25, 25). 
+A coordenada do processo 3 é (25, 50). 
+A coordenada do processo 4 é (75, 25). 
+A coordenada do processo 4 é (50, 50). 
+O processo 2 foi removido.
+A coordenada do processo 0 é (37, 62). 
+A coordenada do processo 0 é (43, 68). 
+A coordenada do processo 1 é (25, 75). 
+A coordenada do processo 1 é (37, 75). 
+A coordenada do processo 3 é (25, 50). 
+A coordenada do processo 3 é (37, 62). 
+A coordenada do processo 4 é (50, 50). 
+A coordenada do processo 4 é (50, 62). 
+O processo 3 foi removido.
+A coordenada do processo 0 é (43, 68). 
+A coordenada do processo 0 é (40, 65). 
+A coordenada do processo 1 é (37, 75). 
+A coordenada do processo 1 é (37, 68). 
+A coordenada do processo 2 é (50, 75). 
+A coordenada do processo 2 é (43, 68). 
+A coordenada do processo 4 é (50, 62). 
+A coordenada do processo 4 é (43, 62). 
+	 Processo 1 possui a distancia 4.2 do processo 0. 
+	 Processo 0 possui a distancia 4.2 do processo 1. 
+	 Processo 1 possui a distancia 6.0 do processo 2. 
+	 Processo 2 possui a distancia 6.0 do processo 1. 
+	 Processo 1 possui a distancia 6.0 do processo 3. 
+	 Processo 3 possui a distancia 6.0 do processo 1. 
+	 Processo 1 possui a distancia 8.5 do processo 4. 
+	 Processo 4 possui a distancia 8.5 do processo 1. 
+	 Processo 2 possui a distancia 4.2 do processo 0. 
+	 Processo 0 possui a distancia 4.2 do processo 2. 
+	 Processo 2 possui a distancia 6.0 do processo 1. 
+	 Processo 1 possui a distancia 6.0 do processo 2. 
+	 Processo 2 possui a distancia 8.5 do processo 3. 
+	 Processo 3 possui a distancia 8.5 do processo 2. 
+	 Processo 2 possui a distancia 6.0 do processo 4. 
+	 Processo 4 possui a distancia 6.0 do processo 2. 
+	 Processo 3 possui a distancia 4.2 do processo 0. 
+	 Processo 0 possui a distancia 4.2 do processo 3. 
+	 Processo 3 possui a distancia 6.0 do processo 1. 
+	 Processo 1 possui a distancia 6.0 do processo 3. 
+	 Processo 3 possui a distancia 8.5 do processo 2. 
+	 Processo 2 possui a distancia 8.5 do processo 3. 
+	 Processo 3 possui a distancia 6.0 do processo 4. 
+	 Processo 4 possui a distancia 6.0 do processo 3. 
+
+330.0 -- 	Falta de consenso na eleição de líder encontrada entre os processos corretos. MÉTRICA INÍCIO.
+
+330.0 -- 	o processo 0 selecionou o processo 0 como LIDER
+330.0 -- 		o Lider 0 informa: 
+330.0 -- 			arestas do grafo: (0,4); 
+			Processo 0 = (40,65); 			Processo 4 = (43,62); 
+330.0 -- 			apos validacao, a lista de suspeitos do lider foi atualizada
+330.0 -- 			Grafo continua conexo!
+330.0 -- 		Processo 0 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+332.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+332.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+333.2 -- 	o processo 0 recebeu um heartbeat do processo 4
+333.2 -- 		o processo 0 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+334.0 -- 	TIMEOUT! O processo 4 suspeita do processo 0
+334.0 -- 	TIMEOUT! O processo 4 suspeita do processo 1
+334.0 -- 	TIMEOUT! O processo 4 suspeita do processo 2
+334.0 -- 	TIMEOUT! O processo 4 suspeita do processo 3
+334.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+334.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+335.0 -- 	o processo 4 selecionou o processo 4 como LIDER
+335.0 -- 		o Lider 4 informa: 
+335.0 -- 			arestas do grafo: (0,4); 
+			Processo 0 = (40,65); 			Processo 4 = (43,62); 
+335.0 -- 			apos validacao, a lista de suspeitos do lider foi atualizada
+335.0 -- 			Grafo continua conexo!
+335.0 -- 		Processo 4 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+335.0 -- 	o processo 0 selecionou o processo 0 como LIDER
+335.0 -- 		o Lider 0 informa: 
+335.0 -- 			arestas do grafo: (0,4); 
+			Processo 0 = (40,65); 			Processo 4 = (43,62); 
+335.0 -- 			Grafo continua conexo!
+335.0 -- 		Processo 0 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+335.2 -- 	o processo 4 recebeu um heartbeat do processo 0
+335.2 -- 		o processo 4 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+336.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+336.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+337.2 -- 	TIMEOUT! O processo 0 suspeita do processo 4
+337.2 -- 	o processo 0 recebeu um heartbeat do processo 4
+337.2 -- 		o processo 0 suspeitou erroneamente do processo 4. Timeout atualizado!
+337.2 -- 		o processo 0 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+338.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+338.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+339.2 -- 	TIMEOUT! O processo 4 suspeita do processo 0
+339.2 -- 	o processo 4 recebeu um heartbeat do processo 0
+339.2 -- 		o processo 4 suspeitou erroneamente do processo 0. Timeout atualizado!
+339.2 -- 		o processo 4 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+
+340.0 -- 	Aguardando evento atual terminar para gerar outro...
+
+340.0 -- 	o processo 4 selecionou o processo 0 como LIDER
+
+340.0 -- 	Levou-se  10.0 uni. de tempo para os processos corretos alcançarem um consenso na eleição de líder. MÉTRICA FIM.
+
+340.0 -- 		Processo 4 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+340.0 -- 	o processo 0 selecionou o processo 0 como LIDER
+340.0 -- 		o Lider 0 informa: 
+340.0 -- 			arestas do grafo: (0,4); 
+			Processo 0 = (40,65); 			Processo 4 = (43,62); 
+340.0 -- 			Grafo continua conexo!
+340.0 -- 		Processo 0 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+340.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+340.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+341.2 -- 	o processo 0 recebeu um heartbeat do processo 4
+341.2 -- 		o processo 0 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+342.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+342.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+343.2 -- 	o processo 4 recebeu um heartbeat do processo 0
+343.2 -- 		o processo 4 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+344.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+344.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+
+345.0 -- 	DETECTOR DE FALHA INVOCADO!
+345.0 -- 		Lista de suspeitos do processo 0: 1 2 3
+345.0 -- 		Lista de suspeitos do processo 4: 1 2 3
+
+345.2 -- 	o processo 0 recebeu um heartbeat do processo 4
+345.2 -- 		o processo 0 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+346.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+346.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+347.2 -- 	o processo 4 recebeu um heartbeat do processo 0
+347.2 -- 		o processo 4 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+348.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+348.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+349.0 -- 	o processo 4 selecionou o processo 0 como LIDER
+349.0 -- 		Processo 4 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+349.0 -- 	o processo 0 selecionou o processo 0 como LIDER
+349.0 -- 		o Lider 0 informa: 
+349.0 -- 			arestas do grafo: (0,4); 
+			Processo 0 = (40,65); 			Processo 4 = (43,62); 
+349.0 -- 			Grafo continua conexo!
+349.0 -- 		Processo 0 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+349.2 -- 	o processo 0 recebeu um heartbeat do processo 4
+349.2 -- 		o processo 0 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+
+350.0 -- 	Levou-se   0.0 uni. de tempo para detectar o evento 11.
+
+350.0 -- 	Evento 12: o processo 1 recuperou
+
+350.0 -- 	o processo 1 enviou um heartbeat para os demais processos.
+I AM HERE!!!!350.0 -- 		o processo 1 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+350.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+350.0 -- 		o processo 1 iniciou a contagem do timeout do processo 3 de   4.0 uni. de tempo
+350.0 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+350.0 -- 		Processo 1 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+Event 0O processo 2 foi removido.
+A coordenada do processo 0 é (50, 50). 
+A coordenada do processo 0 é (62, 62). 
+A coordenada do processo 1 é (25, 75). 
+A coordenada do processo 1 é (50, 75). 
+A coordenada do processo 3 é (25, 25). 
+A coordenada do processo 3 é (50, 50). 
+A coordenada do processo 4 é (75, 25). 
+A coordenada do processo 4 é (75, 50). 
+O processo 3 foi removido.
+A coordenada do processo 0 é (62, 62). 
+A coordenada do processo 0 é (56, 56). 
+A coordenada do processo 1 é (50, 75). 
+A coordenada do processo 1 é (50, 62). 
+A coordenada do processo 2 é (75, 75). 
+A coordenada do processo 2 é (62, 62). 
+A coordenada do processo 4 é (75, 50). 
+A coordenada do processo 4 é (62, 50). 
+	 Processo 2 possui a distancia 8.5 do processo 0. 
+	 Processo 0 possui a distancia 8.5 do processo 2. 
+	 Processo 2 possui a distancia 12.0 do processo 1. 
+	 Processo 1 possui a distancia 12.0 do processo 2. 
+	 Processo 2 possui a distancia 17.0 do processo 3. 
+	 Processo 3 possui a distancia 17.0 do processo 2. 
+	 Processo 2 possui a distancia 12.0 do processo 4. 
+	 Processo 4 possui a distancia 12.0 do processo 2. 
+	 Processo 3 possui a distancia 8.5 do processo 0. 
+	 Processo 0 possui a distancia 8.5 do processo 3. 
+	 Processo 3 possui a distancia 12.0 do processo 1. 
+	 Processo 1 possui a distancia 12.0 do processo 3. 
+	 Processo 3 possui a distancia 17.0 do processo 2. 
+	 Processo 2 possui a distancia 17.0 do processo 3. 
+	 Processo 3 possui a distancia 12.0 do processo 4. 
+	 Processo 4 possui a distancia 12.0 do processo 3. 
+
+350.0 -- 	Falta de consenso na eleição de líder encontrada entre os processos corretos. MÉTRICA INÍCIO.
+
+350.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+350.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+351.2 -- 	o processo 4 recebeu um heartbeat do processo 0
+351.2 -- 		o processo 4 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+352.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+352.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+353.2 -- 	o processo 0 recebeu um heartbeat do processo 4
+353.2 -- 		o processo 0 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+354.0 -- 	TIMEOUT! O processo 1 suspeita do processo 0
+354.0 -- 	TIMEOUT! O processo 1 suspeita do processo 2
+354.0 -- 	TIMEOUT! O processo 1 suspeita do processo 3
+354.0 -- 	TIMEOUT! O processo 1 suspeita do processo 4
+354.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+354.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+354.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+354.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+355.0 -- 	o processo 1 selecionou o processo 1 como LIDER
+355.0 -- 		o Lider 1 informa: 
+355.0 -- 			arestas do grafo: (0,1); (0,4); 
+			Processo 0 = (56,56); 			Processo 1 = (50,62); 			Processo 4 = (62,50); 
+355.0 -- 			apos validacao, a lista de suspeitos do lider foi atualizada
+355.0 -- 			GRAFO DESCONEXO!
+355.0 -- 			apos validacao, foi descoberto um processo suspeitado erroneamente em outro componente
+355.0 -- 			arestas do grafo ATUALIZADO: (0,1); (0,4); (1,4); 
+			Processo 0 = (56,56); 			Processo 1 = (50,62); 			Processo 4 = (62,50); 
+355.0 -- 		Processo 1 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+355.2 -- 	o processo 4 recebeu um heartbeat do processo 0
+355.2 -- 		o processo 4 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+355.2 -- 	o processo 0 recebeu um heartbeat do processo 1
+355.2 -- 		o processo 0 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+356.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+356.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+357.2 -- 	o processo 0 recebeu um heartbeat do processo 4
+357.2 -- 		o processo 0 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+357.2 -- 	o processo 1 recebeu um heartbeat do processo 0
+357.2 -- 		o processo 1 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+358.0 -- 	o processo 4 selecionou o processo 0 como LIDER
+358.0 -- 		Processo 4 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+358.0 -- 	o processo 0 selecionou o processo 0 como LIDER
+358.0 -- 		o Lider 0 informa: 
+358.0 -- 			arestas do grafo: (0,1); (0,4); (1,4); 
+			Processo 0 = (56,56); 			Processo 1 = (50,62); 			Processo 4 = (62,50); 
+358.0 -- 			Grafo continua conexo!
+358.0 -- 		Processo 0 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+358.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+358.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+358.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+358.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+358.5 -- 	o processo 4 recebeu um heartbeat do processo 1
+358.5 -- 		o processo 4 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+358.5 -- 	o processo 1 recebeu um heartbeat do processo 4
+358.5 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+359.2 -- 	o processo 4 recebeu um heartbeat do processo 0
+359.2 -- 		o processo 4 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+359.2 -- 	o processo 0 recebeu um heartbeat do processo 1
+359.2 -- 		o processo 0 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+
+360.0 -- 	DETECTOR DE FALHA INVOCADO!
+360.0 -- 		Lista de suspeitos do processo 0: 2 3
+360.0 -- 		Lista de suspeitos do processo 1: 2 3
+360.0 -- 		Lista de suspeitos do processo 4: 2 3
+
+
+360.0 -- 	Aguardando evento atual terminar para gerar outro...
+
+360.0 -- 	o processo 1 selecionou o processo 0 como LIDER
+
+360.0 -- 	Levou-se  10.0 uni. de tempo para os processos corretos alcançarem um consenso na eleição de líder. MÉTRICA FIM.
+
+360.0 -- 		Processo 1 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+360.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+360.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+361.2 -- 	o processo 0 recebeu um heartbeat do processo 4
+361.2 -- 		o processo 0 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+361.2 -- 	o processo 1 recebeu um heartbeat do processo 0
+361.2 -- 		o processo 1 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+362.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+362.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+362.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+362.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+362.5 -- 	o processo 4 recebeu um heartbeat do processo 1
+362.5 -- 		o processo 4 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+362.5 -- 	o processo 1 recebeu um heartbeat do processo 4
+362.5 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+363.2 -- 	o processo 4 recebeu um heartbeat do processo 0
+363.2 -- 		o processo 4 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+363.2 -- 	o processo 0 recebeu um heartbeat do processo 1
+363.2 -- 		o processo 0 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+364.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+364.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+365.0 -- 	o processo 1 selecionou o processo 0 como LIDER
+365.0 -- 		Processo 1 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+365.2 -- 	o processo 0 recebeu um heartbeat do processo 4
+365.2 -- 		o processo 0 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+365.2 -- 	o processo 1 recebeu um heartbeat do processo 0
+365.2 -- 		o processo 1 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+366.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+366.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+366.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+366.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+366.5 -- 	TIMEOUT! O processo 4 suspeita do processo 1
+366.5 -- 	TIMEOUT! O processo 1 suspeita do processo 4
+367.0 -- 	o processo 4 selecionou o processo 0 como LIDER
+367.0 -- 		Processo 4 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+367.0 -- 	o processo 0 selecionou o processo 0 como LIDER
+367.0 -- 		o Lider 0 informa: 
+367.0 -- 			arestas do grafo: (0,1); (0,4); (1,4); 
+			Processo 0 = (56,56); 			Processo 1 = (50,62); 			Processo 4 = (62,50); 
+367.0 -- 			Grafo continua conexo!
+367.0 -- 		Processo 0 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+367.2 -- 	o processo 4 recebeu um heartbeat do processo 0
+367.2 -- 		o processo 4 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+367.2 -- 	o processo 0 recebeu um heartbeat do processo 1
+367.2 -- 		o processo 0 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+367.5 -- 	o processo 4 recebeu um heartbeat do processo 1
+367.5 -- 		o processo 4 suspeitou erroneamente do processo 1. Timeout atualizado!
+367.5 -- 		o processo 4 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+367.5 -- 	o processo 1 recebeu um heartbeat do processo 4
+367.5 -- 		o processo 1 suspeitou erroneamente do processo 4. Timeout atualizado!
+367.5 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+368.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+368.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+369.2 -- 	o processo 0 recebeu um heartbeat do processo 4
+369.2 -- 		o processo 0 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+369.2 -- 	o processo 1 recebeu um heartbeat do processo 0
+369.2 -- 		o processo 1 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+
+370.0 -- 	Levou-se   8.5 uni. de tempo para detectar o evento 12.
+
+370.0 -- 	Evento 13: o processo 2 recuperou
+
+370.0 -- 	o processo 2 enviou um heartbeat para os demais processos.
+I AM HERE!!!!370.0 -- 		o processo 2 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+370.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+370.0 -- 		o processo 2 iniciou a contagem do timeout do processo 3 de   4.0 uni. de tempo
+370.0 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+370.0 -- 		Processo 2 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+Event 0O processo 3 foi removido.
+A coordenada do processo 0 é (50, 50). 
+A coordenada do processo 0 é (37, 37). 
+A coordenada do processo 1 é (25, 75). 
+A coordenada do processo 1 é (25, 50). 
+A coordenada do processo 2 é (75, 75). 
+A coordenada do processo 2 é (50, 50). 
+A coordenada do processo 4 é (75, 25). 
+A coordenada do processo 4 é (50, 25). 
+	 Processo 3 possui a distancia 17.0 do processo 0. 
+	 Processo 0 possui a distancia 17.0 do processo 3. 
+	 Processo 3 possui a distancia 25.0 do processo 1. 
+	 Processo 1 possui a distancia 25.0 do processo 3. 
+	 Processo 3 possui a distancia 35.4 do processo 2. 
+	 Processo 2 possui a distancia 35.4 do processo 3. 
+	 Processo 3 possui a distancia 25.0 do processo 4. 
+	 Processo 4 possui a distancia 25.0 do processo 3. 
+
+370.0 -- 	Falta de consenso na eleição de líder encontrada entre os processos corretos. MÉTRICA INÍCIO.
+
+370.0 -- 	o processo 1 selecionou o processo 0 como LIDER
+370.0 -- 		Processo 1 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+370.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+370.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+370.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+370.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+371.2 -- 	o processo 4 recebeu um heartbeat do processo 0
+371.2 -- 		o processo 4 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+371.2 -- 	o processo 0 recebeu um heartbeat do processo 1
+371.2 -- 		o processo 0 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+371.5 -- 	o processo 4 recebeu um heartbeat do processo 1
+371.5 -- 		o processo 4 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+371.5 -- 	o processo 1 recebeu um heartbeat do processo 4
+371.5 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+372.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+372.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+373.2 -- 	o processo 0 recebeu um heartbeat do processo 4
+373.2 -- 		o processo 0 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+373.2 -- 	o processo 1 recebeu um heartbeat do processo 0
+373.2 -- 		o processo 1 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+374.0 -- 	TIMEOUT! O processo 2 suspeita do processo 0
+374.0 -- 	TIMEOUT! O processo 2 suspeita do processo 1
+374.0 -- 	TIMEOUT! O processo 2 suspeita do processo 3
+374.0 -- 	TIMEOUT! O processo 2 suspeita do processo 4
+374.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+374.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+374.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+374.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+374.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+374.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+
+375.0 -- 	DETECTOR DE FALHA INVOCADO!
+375.0 -- 		Lista de suspeitos do processo 0: 2 3
+375.0 -- 		Lista de suspeitos do processo 1: 2 3
+375.0 -- 		Lista de suspeitos do processo 2: 0 1 3 4
+375.0 -- 		Lista de suspeitos do processo 4: 2 3
+
+375.0 -- 	o processo 2 selecionou o processo 2 como LIDER
+375.0 -- 		o Lider 2 informa: 
+375.0 -- 			arestas do grafo: (0,1); (0,2); (0,4); (1,4); 
+			Processo 0 = (37,37); 			Processo 1 = (25,50); 			Processo 2 = (50,50); 			Processo 4 = (50,25); 
+375.0 -- 			apos validacao, a lista de suspeitos do lider foi atualizada
+375.0 -- 			GRAFO DESCONEXO!
+375.0 -- 			apos validacao, foi descoberto um processo suspeitado erroneamente em outro componente
+375.0 -- 			arestas do grafo ATUALIZADO: (0,1); (0,2); (0,4); (1,2); (1,4); 
+			Processo 0 = (37,37); 			Processo 1 = (25,50); 			Processo 2 = (50,50); 			Processo 4 = (50,25); 
+375.0 -- 		Processo 2 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+375.2 -- 	o processo 4 recebeu um heartbeat do processo 0
+375.2 -- 		o processo 4 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+375.2 -- 	o processo 0 recebeu um heartbeat do processo 1
+375.2 -- 		o processo 0 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+375.5 -- 	o processo 4 recebeu um heartbeat do processo 1
+375.5 -- 		o processo 4 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+375.5 -- 	o processo 1 recebeu um heartbeat do processo 4
+375.5 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+376.0 -- 	o processo 4 selecionou o processo 0 como LIDER
+376.0 -- 		Processo 4 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+376.0 -- 	o processo 0 selecionou o processo 0 como LIDER
+376.0 -- 		o Lider 0 informa: 
+376.0 -- 			arestas do grafo: (0,1); (0,2); (0,4); (1,2); (1,4); 
+			Processo 0 = (37,37); 			Processo 1 = (25,50); 			Processo 2 = (50,50); 			Processo 4 = (50,25); 
+376.0 -- 			apos validacao, a lista de suspeitos do lider foi atualizada
+376.0 -- 			Grafo continua conexo!
+376.0 -- 		Processo 0 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+376.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+376.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+377.2 -- 	o processo 0 recebeu um heartbeat do processo 4
+377.2 -- 		o processo 0 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+377.2 -- 	o processo 1 recebeu um heartbeat do processo 0
+377.2 -- 		o processo 1 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+378.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+378.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+378.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+378.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+378.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+378.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+379.0 -- 	o processo 1 selecionou o processo 0 como LIDER
+379.0 -- 		Processo 1 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+379.2 -- 	o processo 4 recebeu um heartbeat do processo 0
+379.2 -- 		o processo 4 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+379.2 -- 	o processo 0 recebeu um heartbeat do processo 1
+379.2 -- 		o processo 0 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+379.5 -- 	o processo 0 recebeu um heartbeat do processo 2
+379.5 -- 		o processo 0 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+379.5 -- 	o processo 4 recebeu um heartbeat do processo 1
+379.5 -- 		o processo 4 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+379.5 -- 	o processo 1 recebeu um heartbeat do processo 4
+379.5 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+
+380.0 -- 	Aguardando evento atual terminar para gerar outro...
+
+380.0 -- 	o processo 2 selecionou o processo 0 como LIDER
+
+380.0 -- 	Levou-se  10.0 uni. de tempo para os processos corretos alcançarem um consenso na eleição de líder. MÉTRICA FIM.
+
+380.0 -- 		Processo 2 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+380.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+380.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+381.2 -- 	o processo 0 recebeu um heartbeat do processo 4
+381.2 -- 		o processo 0 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+381.2 -- 	o processo 1 recebeu um heartbeat do processo 0
+381.2 -- 		o processo 1 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+381.5 -- 	o processo 2 recebeu um heartbeat do processo 0
+381.5 -- 		o processo 2 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+382.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+382.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+382.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+382.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+382.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+382.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+382.7 -- 	o processo 4 recebeu um heartbeat do processo 2
+382.7 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+382.7 -- 	o processo 2 recebeu um heartbeat do processo 4
+382.7 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+383.2 -- 	o processo 4 recebeu um heartbeat do processo 0
+383.2 -- 		o processo 4 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+383.2 -- 	o processo 0 recebeu um heartbeat do processo 1
+383.2 -- 		o processo 0 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+383.5 -- 	o processo 0 recebeu um heartbeat do processo 2
+383.5 -- 		o processo 0 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+383.5 -- 	o processo 4 recebeu um heartbeat do processo 1
+383.5 -- 		o processo 4 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+383.5 -- 	o processo 1 recebeu um heartbeat do processo 4
+383.5 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+384.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+384.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+384.7 -- 	o processo 1 recebeu um heartbeat do processo 2
+384.7 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+384.7 -- 	o processo 2 recebeu um heartbeat do processo 1
+384.7 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+385.0 -- 	o processo 4 selecionou o processo 0 como LIDER
+385.0 -- 		Processo 4 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+385.0 -- 	o processo 0 selecionou o processo 0 como LIDER
+385.0 -- 		o Lider 0 informa: 
+385.0 -- 			arestas do grafo: (0,1); (0,2); (0,4); (1,2); (1,4); 
+			Processo 0 = (37,37); 			Processo 1 = (25,50); 			Processo 2 = (50,50); 			Processo 4 = (50,25); 
+385.0 -- 			Grafo continua conexo!
+385.0 -- 		Processo 0 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+385.0 -- 	o processo 2 selecionou o processo 0 como LIDER
+385.0 -- 		Processo 2 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+385.2 -- 	o processo 0 recebeu um heartbeat do processo 4
+385.2 -- 		o processo 0 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+385.2 -- 	o processo 1 recebeu um heartbeat do processo 0
+385.2 -- 		o processo 1 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+385.5 -- 	o processo 2 recebeu um heartbeat do processo 0
+385.5 -- 		o processo 2 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+386.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+386.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+386.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+386.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+386.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+386.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+386.7 -- 	o processo 4 recebeu um heartbeat do processo 2
+386.7 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+386.7 -- 	o processo 2 recebeu um heartbeat do processo 4
+386.7 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+387.2 -- 	o processo 4 recebeu um heartbeat do processo 0
+387.2 -- 		o processo 4 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+387.2 -- 	o processo 0 recebeu um heartbeat do processo 1
+387.2 -- 		o processo 0 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+387.5 -- 	o processo 0 recebeu um heartbeat do processo 2
+387.5 -- 		o processo 0 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+387.5 -- 	o processo 4 recebeu um heartbeat do processo 1
+387.5 -- 		o processo 4 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+387.5 -- 	o processo 1 recebeu um heartbeat do processo 4
+387.5 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+388.0 -- 	o processo 1 selecionou o processo 0 como LIDER
+388.0 -- 		Processo 1 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+388.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+388.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+388.7 -- 	o processo 1 recebeu um heartbeat do processo 2
+388.7 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+388.7 -- 	o processo 2 recebeu um heartbeat do processo 1
+388.7 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+389.2 -- 	o processo 0 recebeu um heartbeat do processo 4
+389.2 -- 		o processo 0 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+389.2 -- 	o processo 1 recebeu um heartbeat do processo 0
+389.2 -- 		o processo 1 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+389.5 -- 	o processo 2 recebeu um heartbeat do processo 0
+389.5 -- 		o processo 2 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+
+390.0 -- 	DETECTOR DE FALHA INVOCADO!
+390.0 -- 		Lista de suspeitos do processo 0: 3
+390.0 -- 		Lista de suspeitos do processo 1: 3
+390.0 -- 		Lista de suspeitos do processo 2: 3
+390.0 -- 		Lista de suspeitos do processo 4: 3
+
+
+390.0 -- 	Levou-se  14.7 uni. de tempo para detectar o evento 13.
+
+390.0 -- 	Evento 14: o processo 3 recuperou
+
+390.0 -- 	o processo 3 enviou um heartbeat para os demais processos.
+I AM HERE!!!!390.0 -- 		o processo 3 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+390.0 -- 		o processo 3 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+390.0 -- 		o processo 3 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+390.0 -- 		o processo 3 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+390.0 -- 		Processo 3 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+Event 0
+390.0 -- 	Falta de consenso na eleição de líder encontrada entre os processos corretos. MÉTRICA INÍCIO.
+
+390.0 -- 	o processo 2 selecionou o processo 0 como LIDER
+390.0 -- 		Processo 2 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+390.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+390.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+390.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+390.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+390.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+390.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+390.7 -- 	o processo 4 recebeu um heartbeat do processo 2
+390.7 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+390.7 -- 	o processo 2 recebeu um heartbeat do processo 4
+390.7 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+391.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+391.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+391.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+391.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+391.2 -- 	o processo 4 recebeu um heartbeat do processo 0
+391.2 -- 		o processo 4 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+391.2 -- 	o processo 0 recebeu um heartbeat do processo 1
+391.2 -- 		o processo 0 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+391.5 -- 	o processo 0 recebeu um heartbeat do processo 2
+391.5 -- 		o processo 0 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+391.5 -- 	o processo 4 recebeu um heartbeat do processo 1
+391.5 -- 		o processo 4 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+391.5 -- 	o processo 1 recebeu um heartbeat do processo 4
+391.5 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+392.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+392.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+393.2 -- 	o processo 0 recebeu um heartbeat do processo 4
+393.2 -- 		o processo 0 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+393.2 -- 	o processo 1 recebeu um heartbeat do processo 0
+393.2 -- 		o processo 1 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+393.5 -- 	o processo 2 recebeu um heartbeat do processo 0
+393.5 -- 		o processo 2 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+394.0 -- 	o processo 4 selecionou o processo 0 como LIDER
+394.0 -- 		Processo 4 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+394.0 -- 	o processo 0 selecionou o processo 0 como LIDER
+394.0 -- 		o Lider 0 informa: 
+394.0 -- 			arestas do grafo: (0,1); (0,2); (0,3); (0,4); (1,2); (1,4); 
+			Processo 0 = (50,50); 			Processo 1 = (25,75); 			Processo 2 = (75,75); 			Processo 3 = (25,25); 			Processo 4 = (75,25); 
+394.0 -- 			apos validacao, a lista de suspeitos do lider foi atualizada
+394.0 -- 			Grafo continua conexo!
+394.0 -- 		Processo 0 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+394.0 -- 	TIMEOUT! O processo 3 suspeita do processo 0
+394.0 -- 	TIMEOUT! O processo 3 suspeita do processo 1
+394.0 -- 	TIMEOUT! O processo 3 suspeita do processo 2
+394.0 -- 	TIMEOUT! O processo 3 suspeita do processo 4
+394.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+394.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+394.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+394.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+394.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+394.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+394.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+394.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+394.7 -- 	o processo 4 recebeu um heartbeat do processo 2
+394.7 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+394.7 -- 	o processo 2 recebeu um heartbeat do processo 4
+394.7 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+395.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+395.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+395.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+395.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+395.0 -- 	o processo 3 selecionou o processo 3 como LIDER
+395.0 -- 		o Lider 3 informa: 
+395.0 -- 			arestas do grafo: (0,1); (0,2); (0,3); (0,4); (1,2); (1,4); 
+			Processo 0 = (50,50); 			Processo 1 = (25,75); 			Processo 2 = (75,75); 			Processo 3 = (25,25); 			Processo 4 = (75,25); 
+395.0 -- 			apos validacao, a lista de suspeitos do lider foi atualizada
+395.0 -- 			GRAFO DESCONEXO!
+395.0 -- 			apos validacao, foi descoberto um processo suspeitado erroneamente em outro componente
+395.0 -- 			arestas do grafo ATUALIZADO: (0,1); (0,2); (0,3); (0,4); (1,2); (1,3); (1,4); 
+			Processo 0 = (50,50); 			Processo 1 = (25,75); 			Processo 2 = (75,75); 			Processo 3 = (25,25); 			Processo 4 = (75,25); 
+395.0 -- 		Processo 3 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+395.0 -- 	o processo 2 selecionou o processo 0 como LIDER
+395.0 -- 		Processo 2 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+395.2 -- 	o processo 4 recebeu um heartbeat do processo 0
+395.2 -- 		o processo 4 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+395.2 -- 	o processo 0 recebeu um heartbeat do processo 1
+395.2 -- 		o processo 0 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+395.5 -- 	o processo 0 recebeu um heartbeat do processo 2
+395.5 -- 		o processo 0 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+395.5 -- 	o processo 4 recebeu um heartbeat do processo 1
+395.5 -- 		o processo 4 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+395.5 -- 	o processo 1 recebeu um heartbeat do processo 4
+395.5 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+396.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+396.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+397.0 -- 	o processo 1 selecionou o processo 0 como LIDER
+397.0 -- 		Processo 1 - latencia da proxima selecao de lider: 8.0 + 1.0 uni. de tempo
+397.2 -- 	o processo 0 recebeu um heartbeat do processo 4
+397.2 -- 		o processo 0 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+397.2 -- 	o processo 1 recebeu um heartbeat do processo 0
+397.2 -- 		o processo 1 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+397.5 -- 	o processo 2 recebeu um heartbeat do processo 0
+397.5 -- 		o processo 2 iniciou a contagem do timeout do processo 0 de   4.0 uni. de tempo
+398.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+398.0 -- 	o processo 3 enviou um heartbeat para os demais processos
+398.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+398.0 -- 	o processo 2 enviou um heartbeat para os demais processos
+398.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+398.0 -- 	o processo 1 enviou um heartbeat para os demais processos
+398.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+398.0 -- 	o processo 4 enviou um heartbeat para os demais processos
+398.7 -- 	o processo 4 recebeu um heartbeat do processo 2
+398.7 -- 		o processo 4 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+398.7 -- 	o processo 2 recebeu um heartbeat do processo 4
+398.7 -- 		o processo 2 iniciou a contagem do timeout do processo 4 de   4.0 uni. de tempo
+399.0 -- 	o processo 1 recebeu um heartbeat do processo 2
+399.0 -- 		o processo 1 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+399.0 -- 	o processo 2 recebeu um heartbeat do processo 1
+399.0 -- 		o processo 2 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+399.2 -- 	o processo 4 recebeu um heartbeat do processo 0
+399.2 -- 		o processo 4 iniciou a contagem do timeout do processo 0 de   8.0 uni. de tempo
+399.2 -- 	o processo 0 recebeu um heartbeat do processo 1
+399.2 -- 		o processo 0 iniciou a contagem do timeout do processo 1 de   4.0 uni. de tempo
+399.5 -- 	o processo 0 recebeu um heartbeat do processo 2
+399.5 -- 		o processo 0 iniciou a contagem do timeout do processo 2 de   4.0 uni. de tempo
+399.5 -- 	o processo 4 recebeu um heartbeat do processo 1
+399.5 -- 		o processo 4 iniciou a contagem do timeout do processo 1 de   8.0 uni. de tempo
+399.5 -- 	o processo 1 recebeu um heartbeat do processo 4
+399.5 -- 		o processo 1 iniciou a contagem do timeout do processo 4 de   8.0 uni. de tempo
+
+400.0 -- 	Aguardando evento atual terminar para gerar outro...
+
+400.0 -- 	o processo 3 selecionou o processo 0 como LIDER
+
+400.0 -- 	Levou-se  10.0 uni. de tempo para os processos corretos alcançarem um consenso na eleição de líder. MÉTRICA FIM.
+
+400.0 -- 		Processo 3 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+400.0 -- 	o processo 2 selecionou o processo 0 como LIDER
+400.0 -- 		Processo 2 - latencia da proxima selecao de lider: 4.0 + 1.0 uni. de tempo
+400.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+400.0 -- 	o processo 0 enviou um heartbeat para os demais processos
+
+
+
+Nesta simulacao, foram gerados 14 eventos em 400.0 unidades de tempo
+Média de unidades de tempo para se detectar um evento:  20.0 udt/e
+Média de unidades de tempo para se alcançar um consenso no líder:  15.4 udt/e
+Média de unidades de tempo para tornar o grafo conexo:  10.3 udt/e
+Numero de vezes que o líder falhou: 6. 
+Numero de vezes que o processos falharam: 7. 
+Numero de vezes que o processos recuperaram: 7. 

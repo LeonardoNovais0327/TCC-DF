@@ -1,0 +1,326 @@
+/******************************************
+
+Arquivo vring.c
+
+simulador de eventos SMPL, simulando um sistema totalmente conectado com
+o algoritmo de detector de falhas vRing.
+A entrada consiste na quantidade de nós que deseja pra rede.
+
+compilação:
+	make vring
+execução:
+	./vring n
+
+******************************************/
+
+#include <stdio.h>
+#include <stdlib.h>
+#include "smpl.h"
+#include "vring.h"
+
+TipoProcesso* processo; 
+
+/* cada processo conta seu tempo */
+/* um evento no sistema é dado como a mudança de estado de um ou mais nó num determinado tempo */
+/* diferente do evento do smpl, que apenas serve para agendar e processar a simulação */
+
+// métrica de detecção de evento
+void met_detec_even_simulacao(bool* evento_status, int qtd_nos_falhos, int qtd_nos_total) {
+	// caso não tenha finalizado a métrica e detectado o evento, salva valores
+	if(!mde_flag && verifica_status_evento(evento_status,qtd_nos_falhos,qtd_nos_total)) {
+		mde_flag = 1; // finaliza métrica
+		mde_fim = time_s(); // pega o tempo em que finalizou a métrica		
+	}// fim if
+}// fim met_detec_even_simulacao
+
+// mde = métrica de detecção de evento
+void mde_imprime_simulacao(int numero_evento, int qtd_nos_falhos, int qtd_nos_total) {
+	// verifica se flag está ativa, se houve algum evento gerado e se há pelo menos 1 processo correto
+	if(mde_flag && numero_evento>0 && qtd_nos_falhos<qtd_nos_total) {
+		mde_qtd++; // incrementa quantidade de detecção de eventos
+		double aux;
+		aux = mde_fim - mde_inicio;
+		mde_total += aux;
+		printf("\n%5.1f -- \tLevou-se %5.1f uni. de tempo para detectar o evento %d.\n", time_s(), aux, numero_evento);
+	}// fim if
+	mde_flag = 0; // inicializa flag
+}// fim mde_imprime_simulacao
+
+bool verifica_status_evento(bool* evento_status, int qtd_nos_falhos, int qtd_nos_total) {
+	bool evento_finalizado = 0;
+	
+	int status_ok = 0, i;
+	for(i=0; i<qtd_nos_total; i++) {
+		if(evento_status[i])
+			status_ok++;
+	}// fim for
+	
+	if(status_ok == (qtd_nos_total - qtd_nos_falhos))
+		evento_finalizado = 1;
+	
+	return evento_finalizado;	
+}// fim verifica_status_evento
+
+int procura_id_processo(bool status_desejado, int qtd_nos_total) {
+	int i, id_processo = random() % qtd_nos_total; // seleciona um processo aleatório
+	
+	// caso não seja o desejado, procura sequencialmente o próximo processo
+	if (status(processo[id_processo].id) != status_desejado) {
+		i = (id_processo+1) % qtd_nos_total;
+		while (i != id_processo) {
+			if (status(processo[i].id) == status_desejado) {
+				id_processo = i; // salva processo com status desejado
+			} else {
+				i = (i+1) % qtd_nos_total;
+			}//fim if else
+		}// fim while
+	}// fim if
+	
+	return id_processo;	
+}// fim procura_id_processo
+
+int main (int argc, char *argv[]) {
+    static int 	N,      /* number of nodes is parameter */
+				token,  /* node identifier, natural number */ 
+				event,
+				r,
+				i,
+				j,
+				qtd_teste,
+				qtd_latencia,
+				qtd_total_teste,
+				qtd_total_latencia,
+				qtd_total_eventos,
+				numero_evento,	/* contador de eventos */
+				N_falhos,	/* quantidade de nós falhos no momento */
+				seleciona_evento,	/* identificador de evento. 0 faz algum nó falhar, 1 faz algum nó recuperar */
+				processo_evento,	/* token do processo que é o atual evento a ser detectado no sistema */
+				prox_processo;	/* token do próximo processo a ser testado no anel. Auxiliar */
+
+    static char fa_name[5];
+	
+	/* vetor de status de detecção de evento para os nós. Caso seja 0/falso, o nó da posição ainda não detectou o evento. Caso seja 1/verdadeiro, o nó da posição detectou o evento */
+	static bool* N_evento_status;
+	
+	srandom((unsigned int) time(NULL));	// gerando seed com base no tempo
+
+    if (argc != 2) {
+      puts("Uso correto: vring <num-processos>");
+      exit(1);
+    }
+
+    N = atoi(argv[1]);
+    smpl(0, "Simulação vRing");
+    reset();
+    stream(1);
+ 
+/*----- inicializacao -----*/
+
+	N_falhos = qtd_teste = qtd_latencia = qtd_total_teste = qtd_total_latencia = numero_evento = processo_evento = 0;
+	qtd_total_eventos = 0;
+	
+	//métricas
+	mde_total = 0.0;
+	mde_qtd = 0;
+	
+    processo = (TipoProcesso*) malloc(sizeof(TipoProcesso)*N);
+	N_evento_status = (bool*) malloc(sizeof(bool)*N);
+
+    for (i=0; i<N; i++) {
+       memset (fa_name, '\0', 5);
+       sprintf(fa_name, "%d", i);
+       processo[i].id = facility(fa_name,1);
+       //printf("fa_name = %s, processo[%d].id = %d\n", fa_name, i, processo[i].id);
+	   
+	   processo[i].state = (int *) malloc(sizeof(int)*N); // aloca vetor state[N] local
+	   for (j=0; j<N; j++) {
+		   processo[i].state[j] = -1; // inicializa todas posições com -1
+	   }// fim for2
+	   processo[i].state[i] = 0; // inicializa próprio processo como correto
+	   
+	   N_evento_status[i] = 1; // inicializa todos com 1 para indicar que não há evento ativo
+    } /* end for */
+        
+/*----- vamos escalonar os eventos iniciais -----*/
+
+    for (i=0; i<N; i++) {
+       schedule(test, latencia_teste, i);
+    }// fim for
+	schedule(create_event, PRIMEIRO_EVENTO, -1);
+    
+/*----- agora vem o loop principal do simulador -----*/
+
+	cause(&event, &token);	// busca próximo evento no smpl
+    while (time_s() <= TEMPO_MAXIMO) {
+		switch(event) {
+			case test: 
+				if (status(processo[token].id) != 0) break; // processo falho não testa!
+				// status 0/false = processo correto; status 1/true = processo falho
+				
+				// se verdadeiro, há evento ativo. Incrementa latência
+				if(!verifica_status_evento(N_evento_status,N_falhos,N))
+					qtd_latencia++;
+				
+				prox_processo = (token + 1) % N; //token do próximo processo no anel
+				while(prox_processo != token) {
+					// se verdadeiro, há evento ativo. Incrementa testes
+					if(!verifica_status_evento(N_evento_status,N_falhos,N))
+						qtd_teste++;
+					
+					// verifica e atualiza se encontrou o evento do sistema
+					if(!N_evento_status[token] && prox_processo == processo_evento)
+						N_evento_status[token] = 1;
+					
+					if (!status(processo[prox_processo].id)) { // se processo correto
+						printf("o processo %d testou o processo %d correto no tempo %5.1f\n", token, prox_processo, time_s());
+						processo[token].state[prox_processo] = 0; // atualiza estado do processo testado pra correto
+						break;
+					} else { // processo falho
+						printf("o processo %d testou o processo %d falho no tempo %5.1f\n", token, prox_processo, time_s());
+						processo[token].state[prox_processo] = 1; // atualiza estado do processo testado pra falho
+					}// fim if else
+	
+					prox_processo = (prox_processo + 1) % N; // token do processo seguinte
+				}// fim while
+				
+				// se encontrar algum processo correto, o processo atual atualiza seu vetor..
+				//..state dos processos restantes não testados através do vetor state do processo..
+				//..correto testado.
+				if (prox_processo != token) {
+					j = prox_processo; // salva indice do processo correto testado
+					prox_processo = (prox_processo + 1) % N; //token do próximo processo no anel
+					while(prox_processo != token) {
+						// atualiza o restante do vetor state do processo atual caso valor seja diferente
+						// e não atualiza caso o valor recebido para atualizar seja -1 (desconhecido)
+						if(processo[j].state[prox_processo] != -1 && processo[token].state[prox_processo] != processo[j].state[prox_processo]) {
+							processo[token].state[prox_processo] = processo[j].state[prox_processo];
+						
+							// verifica e atualiza se encontrou o evento do sistema
+							if(!N_evento_status[token] && prox_processo == processo_evento)
+								N_evento_status[token] = 1;						
+						}// fim if
+					
+						prox_processo = (prox_processo + 1) % N; // token do processo seguinte
+					}// fim while			 
+				}// fim if
+				
+				// imprime vetor state[N] do processo[token]
+				printf("\tvetor state[%d] do processo %d nesse tempo: %d", N, token,processo[token].state[0]);
+				for (i=1; i<N; i++) {
+					printf(", %d", processo[token].state[i]); // printa estado do processo i
+				}// fim for
+				printf("\n");
+				
+				schedule(test, latencia_teste, token);
+								
+				// verifica métrica de detecção de evento
+				met_detec_even_simulacao(N_evento_status,N_falhos,N);
+				break;
+			case create_event:
+				// se verdadeiro, gera evento. Se não, aguarda evento atual terminar
+				if(verifica_status_evento(N_evento_status,N_falhos,N)) {
+					
+					// imprime métrica de detecção de evento
+					mde_imprime_simulacao(numero_evento,N_falhos,N);
+					
+					if(N_falhos == 0)
+						seleciona_evento = 0;
+					else
+						if(N_falhos == N)
+							seleciona_evento = 1;
+						else
+							seleciona_evento = random() % 2;
+					
+					// gera relatório do evento terminado
+					if(qtd_teste > 0) {
+						// calcula valor real da latencia
+						qtd_latencia = (int) ceil((double) qtd_latencia/(N-N_falhos));
+						
+						printf("\nResultado evento %d!! \n\t quantidade de testes executados: %d \n\t latencia: %d\n\n", numero_evento, qtd_teste, qtd_latencia);
+						
+						qtd_total_latencia += qtd_latencia;
+						qtd_total_teste += qtd_teste;
+						qtd_total_eventos++;
+						
+						qtd_teste = qtd_latencia = 0;
+					}// fim if
+					
+					// inicializa vetor de status do evento
+					for(i=0; i<N; i++)
+						N_evento_status[i] = 0;
+					
+					// incrementa numero do evento
+					numero_evento++;
+					
+					mde_inicio = time_s();	// salva tempo em que o evento começou
+					
+					switch(seleciona_evento){
+						// faz algum processo falhar
+						case 0:
+							// para fazer um processo falhar, ele precisa estar correto
+							processo_evento = procura_id_processo(0,N);
+							
+							// torna processo falho
+							r = request(processo[processo_evento].id, processo_evento, 0);
+							
+							printf("\nEvento %d: o processo %d falhou no tempo %5.1f\n", numero_evento, processo_evento, time_s());
+							N_falhos++;
+							break;
+						// faz algum processo falho recuperar
+						case 1:
+							// para fazer um processo recuperar, ele precisa estar falho
+							processo_evento = procura_id_processo(1,N);
+							
+							// torna processo correto
+							release(processo[processo_evento].id, processo_evento);
+							
+							// agenda o processo para testes
+							schedule(test, latencia_recuperacao, processo_evento);
+							
+							/* dúvida se contabilizo esse teste 
+							   uma vez que todo processo correto precisa detectar o evento
+							   o mesmo vai ser contabilizado. Pois apesar do mesmo estar correto, ele precisa se atualizar quanto ao estado, ou seja, o receber o diagnóstico
+							   do sistema de outro processo correto
+							   pensando por outro lado, o mesmo não tem que ser contabilizado.
+							   Na situação de todos os processos terem falhado e esse processo é 
+							   recuperado, ele não terá um diagnóstico do sistema de outro processo, 
+							   uma vez que todos estão falhos. Assim, o evento nunca terminaria.*/
+							// como o processo em questão é o evento, o mesmo não precisa se detectar
+							N_evento_status[processo_evento] = 1;
+							
+							printf("\nEvento %d: o processo %d recuperou no tempo %5.1f\n", numero_evento,processo_evento, time_s());
+							N_falhos--;
+							break;
+					}// fim switch
+				} else {
+					printf("\nAguardando evento atual terminar para gerar outro...tempo %5.1f\n", time_s());
+				} // fim if else
+					
+				schedule(create_event, latencia_novo_evento, -1); // agenda próxima tentativa de evento
+		} /* end switch */
+	  
+		cause(&event, &token); // call next event at smpl
+    } /* end while */
+	
+	// imprime métrica de detecção de evento, caso tenha terminado o evento antes de terminar a simulação
+	mde_imprime_simulacao(numero_evento,N_falhos,N);
+	
+	// tem que ter finalizado pelo menos 1 evento. numero_evento-1 > 0
+	if(qtd_total_eventos > 0) {
+		//printf("\n\n\nPara os %d eventos gerados e resolvidos houve: \n\t testes totais executados nos eventos: %d \n\t media de testes executados por evento: %.3f \n\t latencia total nos eventos: %d\n \t latencia media por evento: %.3f\n", numero_evento-1, qtd_total_teste, (double) qtd_total_teste/(numero_evento-1), qtd_total_latencia, (double) qtd_total_latencia/(numero_evento-1));
+		
+		printf("\n\n\nPara os %d eventos resolvidos houve: \n\t testes totais executados nos eventos: %d \n\t media de testes executados por evento: %.3f \n\t latencia total nos eventos: %d\n \t latencia media por evento: %.3f\n", qtd_total_eventos, qtd_total_teste, (double) qtd_total_teste/qtd_total_eventos, qtd_total_latencia, (double) qtd_total_latencia/qtd_total_eventos);
+		
+		printf("\n\nNesta simulacao, em %5.1f unidades de tempo:\n", TEMPO_MAXIMO);
+		printf("\tQuantidade de eventos tratados: %5.1f\n", mde_qtd);
+		printf("\tMédia de unidades de tempo para se detectar um evento: %5.1f udt/e\n", (mde_total/mde_qtd));
+	}// fim if	
+	
+	// libera memória
+	for (i=0; i<N; i++)
+		free(processo[i].state);
+	free(processo);
+	free(N_evento_status);
+	
+} /* end vring.c */
+

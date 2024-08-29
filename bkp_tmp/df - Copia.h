@@ -1,0 +1,98 @@
+/******************************************
+
+Arquivo df.h
+header do detector de falhas
+
+v03 - utiliza vetor booleano para indicar correto(0)/suspeito(1)
+	+acrescenta grafo no simulador
+	+decisões simplistas para funcionamento mínimo de um grafo
+
+******************************************/
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdbool.h>
+#include <time.h>
+
+/*---- aqui definimos os eventos ----*/
+#define envia_heartbeat 1
+#define recebe_heartbeat 2
+#define timeout_expirou 3
+#define retornar_suspeitos 4
+#define create_event 90
+
+/*---- aqui definimos os parâmetros ----*/
+#define PRIMEIRO_EVENTO 20.0
+#define TEMPO_MAXIMO 150.0
+
+#define timeout_inicial 4.0 		/* unidade de tempo inicial em que cada processo aguarda um heartbeat antes do timeout */
+#define timeout_incremento 4.0 		/* incrementa em x no timeout de um processo que deixou de ser suspeito */
+#define latencia_ret_sus 15.0 		/* invoca a cada x unidades de tempo o detector de falhas com as suspeitas */
+#define latencia_env_hb 4.0 		/* envia a cada x unidades de tempo o heartbeat para outros processos */
+#define latencia_rec_hb 1.0 		/* leva x unidade de tempo para um processo receber o heartbeat */
+#define latencia_novo_evento 10.0 	/* a cada x unidades de tempo gera um novo evento */
+#define latencia_add_env_hb 1.0 	/* adiciona x unidades de tempo ao cálculo de hearbeat adaptativo */
+#define mult_dt 1.0 				/* multiplicador para transformar distância em "tempo". 
+									A ideia é que x unidades de distância seja x*mult_dt unidades de tempo*/
+
+
+/*---- declaramos agora o TipoProcesso ----*/
+typedef struct {
+   int id;       /* identificador de facility SMPL */
+   
+   /* variáveis locais do processo são declaradas aqui */
+   
+   int encarnacao;		/* frequência com que o processo falhou. Incrementado quando um processo se recupera de uma falha. É um campo salvo, então não se perde. Começa com valor 1 */
+   int lider;			/* atual líder dos processos determinado por esse processo */
+   double alcance;		/* determina o raio de alcance do processo */
+   bool* suspeitos; 	/* vetor de processos no sistema. Consta 1 para processo suspeito e 0 para processo não suspeito (supostamente correto) */
+   int* candidatos_enc;			/* valor da encarnação dos demais processos */
+   double* timeoutp;		/* tempo máximo de timeout para o processo p se tornar suspeito de falha. É o tempo que será alocado para o processo p até ocorrer seu timeout */
+   double* distanciap;	/* distancia entre esse processo e o processo p */
+   
+   /* variáveis de controle do processo */
+   
+   double* timeoutp_tempo;	/* tempo escalonado no SMPL em que o timeout de p acontecerá. Vetor necessário para identificar qual o processo p */
+   double* heartbeatp_tempo;	/* tempo escalonado no SMPL em que o processo atual receberá o heartbeat de p. Vetor necessário para identificar qual o processo p */
+} TipoProcesso;
+
+/* registro representando um grafo */
+typedef struct {
+   bool** adjacencias;	/* matriz indicando a adjacencia entre os vértices. tem conexão entre os vértices = 1 / não tem conexão = 0 */
+   int* cor_vertice;	/* vetor indicando cor do vértice. Útil para validação de o grafo está conexo ou não. 0=branco/ 1=cinza/ 2=preto */
+} TipoGrafo;
+
+/* registro representando uma fila, armazenando índices */
+typedef struct {
+   int* fila;
+   int inicio_fila, fim_fila, qtd_na_fila;
+} TipoFila;
+
+
+/*---- aqui definimos as variáveis globais ----*/
+TipoProcesso* processo; 	// vetor com os processos
+TipoGrafo* grafo;			// grafo dos processos
+
+
+static int procura_id_processo(bool status_desejado, int qtd_nos_total);
+static void inicializa_processo(int i, int qtd_nos_total);
+static void prepara_processo(int i, int qtd_nos_total);
+
+static bool verifica_status_evento(int p_evento, int stat_evento, int qtd_nos_falhos, int qtd_nos_total);
+static int procura_id_processo(bool status_desejado, int qtd_nos_total);
+static void inicializa_processo(int i, int qtd_nos_total);
+static void prepara_processo(int i, int qtd_nos_total);
+static void envia_hb_processo(int raiz, int qtd_nos_total);
+static double lat_env_hb_processo(int i, int qtd_nos_total);
+static void criar_fila(TipoFila* f, int qtd);
+static int retirar_fila(TipoFila* f, int qtd);
+static void adicionar_fila(TipoFila* f, int qtd, int novo);
+static void inicializa_grafo(int qtd_nos_total);
+static void reseta_cor_grafo(int qtd_nos_total);
+static void desconecta_proc_grafo(int i, int qtd_nos_total);
+static void imprime_grafo(int qtd_nos_total);
+static void seleciona_lider_grafo(int i, int qtd_nos_total);
+static bool eh_conexo_grafo(int i, int qtd_nos_total);
+static void dsfVisit(int i, int qtd_nos_total);
+static void tonar_conexo_grafo(int i, int qtd_nos_total);
