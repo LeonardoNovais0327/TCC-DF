@@ -156,7 +156,7 @@ void met_graf_conex_simulacao(int qtd_nos_total) {
 		
 		// flag ativa. Aguardando os processos corretos se tornarem conectados
 		if(mgc_flag) {
-			printf("oi ai");
+			// printf("oi ai");
 			// a quantidade de processos conectados entre si é igual a quantidade de processos corretos
 			if(proc_conec==proc_ok) {
 				double aux;
@@ -277,30 +277,30 @@ void envia_hb_processo(int raiz, int qtd_nos_total) {
 	// primeiro calcula e escalona o recebimento do hb do processo raiz para os seus vizinhos
 	grafo->cor_vertice[raiz] = 1; // seta para cinza
 	for (int j=0; j<qtd_nos_total; j++) {
-		printf("\nA");
+		// printf("\nA");
 		// inicializa vetor
 		lat_p[j] = 0;
 		
 		/* caso tenha uma aresta entre os vértices e o vértice j não tenha sido visitado (Branco),
 			atualiza cor de j para visitado e escalona seu recebimento do hb*/
 		if (grafo->adjacencias[raiz][j] && grafo->cor_vertice[j] == 0) {
-			printf("\nB");
+			// printf("\nB");
 			grafo->cor_vertice[j] = 1; // atualiza cor de j
 			adicionar_fila(fila,qtd_nos_total,j);
-			printf("\nC");
+			// printf("\nC");
 			
 			// calcula latencia para o hb ser recebido por j, considerando distância
 			lat_p[j] = latencia_rec_hb + (processo[raiz].distanciap[j]*mult_dt);
-			printf("\nD");
+			// printf("\nD");
 			
 			// processo raiz "envia" o heartbeat para o processo j
 			// aloca evento onde o processo j "recebe" o heartbeat do processo raiz
 			schedule(recebe_heartbeat, lat_p[j], j);
-			printf("\nE");
+			// printf("\nE");
 			
 			// atualiza o tempo em que o processo j irá receber o heartbeat do processo raiz
 			adicionar_hbt(processo[j].heartbeatp_tempo,raiz,(time_s() + lat_p[j]));
-			printf("\nF");
+			// printf("\nF");
 		}// fim if
 	}// fim for
 	
@@ -402,19 +402,25 @@ void retirar_hbt(TipoHBTempo** i_hbt, int i) {
 }// fim retirar_hbt
 
 void adicionar_hbt(TipoHBTempo** i_hbt, int i, double tempo) {	
-	printf("\nE2");
+	TipoHBTempo* novo_nodo = (TipoHBTempo*) malloc(sizeof(TipoHBTempo));
+    if (novo_nodo == NULL) {
+        // Tratar erro de alocação de memória
+        printf("Erro ao alocar memória para novo nodo\n");
+        exit(1);
+    }
+	// printf("\nE2");
 	TipoHBTempo* aux_hbt;
-	printf("\nE2 TIPO HB TEMPO");
+	// printf("\nE2 TIPO HB TEMPO");
 	double aux_tempo;
-	printf("\nE2 AUX TEMPO");
+	// printf("\nE2 AUX TEMPO");
 	if(i_hbt[i]==NULL) {
-		printf("\nE31");
+		// printf("\nE31");
 		aux_hbt = (TipoHBTempo*) malloc(sizeof(TipoHBTempo)); // cria novo hb na fila de controle
 		aux_hbt->prox_hb = NULL;	// inicializa campo
 		aux_hbt->hbp_tempo = tempo;	// atribui tempo do novo hb
 		i_hbt[i] = aux_hbt; // salva na fila o novo hb
 	} else {
-		printf("\nE32");
+		// printf("\nE32");
 		aux_hbt = i_hbt[i];
 		
 		// os eventos mais cedos devem acontecer primeiro
@@ -496,7 +502,7 @@ void inicializa_grafo(int qtd_nos_total)
 	//set_adjacencia_grafo_estrela();
 	// set_adjacencia_grafo_d1();
 	set_adjacencia_grafo_3d();
-	printf("foi");
+	// printf("foi");
 	set_coord_plano_cartesiano_3d();
 	// Grafo com 20 processos
 	//set_adjacencia_grafo_20p();
@@ -510,137 +516,7 @@ void inicializa_grafo(int qtd_nos_total)
 
 }// fim inicializa_grafo
 
-void set_adjacencia_grafo_petersen()
-{
-	grafo->adjacencias[0][1] = grafo->adjacencias[1][0] = 1;
-	grafo->adjacencias[0][2] = grafo->adjacencias[2][0] = 1;
-	grafo->adjacencias[0][3] = grafo->adjacencias[3][0] = 1;
-	grafo->adjacencias[0][4] = grafo->adjacencias[4][0] = 1;
-	grafo->adjacencias[0][5] = grafo->adjacencias[5][0] = 1;
-	
-	grafo->adjacencias[1][2] = grafo->adjacencias[2][1] = 1;
-	grafo->adjacencias[1][3] = grafo->adjacencias[3][1] = 1;
-	grafo->adjacencias[1][4] = grafo->adjacencias[4][1] = 1;
-	grafo->adjacencias[1][6] = grafo->adjacencias[6][1] = 1;
-	
-	grafo->adjacencias[2][3] = grafo->adjacencias[3][2] = 1;
-	grafo->adjacencias[2][4] = grafo->adjacencias[4][2] = 1;
-	grafo->adjacencias[2][7] = grafo->adjacencias[7][2] = 1;
 
-	grafo->adjacencias[3][4] = grafo->adjacencias[4][3] = 1;
-	grafo->adjacencias[3][8] = grafo->adjacencias[8][3] = 1;
-
-	grafo->adjacencias[4][9] = grafo->adjacencias[9][4] = 1;
-
-	grafo->adjacencias[5][6] = grafo->adjacencias[6][5] = 1;
-	grafo->adjacencias[5][9] = grafo->adjacencias[9][5] = 1;
-
-	grafo->adjacencias[7][6] = grafo->adjacencias[6][7] = 1;
-
-	grafo->adjacencias[7][8] = grafo->adjacencias[8][7] = 1;
-	grafo->adjacencias[8][9] = grafo->adjacencias[9][8] = 1;
-}
-
-
-
-/* void set_adjacencia_grafo_20p()
-{
-	//1
-	grafo->adjacencias[0][1] = grafo->adjacencias[1][0] = 1;
-	grafo->adjacencias[0][4] = grafo->adjacencias[4][0] = 1;
-	grafo->adjacencias[0][5] = grafo->adjacencias[5][0] = 1;
-	//2
-	//grafo->adjacencias[1][2] = grafo->adjacencias[2][1] = 1;
-	grafo->adjacencias[1][4] = grafo->adjacencias[4][1] = 1;
-	grafo->adjacencias[1][5] = grafo->adjacencias[5][1] = 1;
-	//grafo->adjacencias[1][6] = grafo->adjacencias[6][1] = 1;
-	//3
-	grafo->adjacencias[2][3] = grafo->adjacencias[3][2] = 1;
-	grafo->adjacencias[2][5] = grafo->adjacencias[5][2] = 1;
-	grafo->adjacencias[2][6] = grafo->adjacencias[6][2] = 1;
-	grafo->adjacencias[2][7] = grafo->adjacencias[7][2] = 1;
-	//4
-	grafo->adjacencias[3][6] = grafo->adjacencias[6][3] = 1;
-	grafo->adjacencias[3][7] = grafo->adjacencias[7][3] = 1;
-	//5
-	grafo->adjacencias[4][5] = grafo->adjacencias[5][4] = 1;
-	grafo->adjacencias[4][8] = grafo->adjacencias[8][4] = 1;
-	grafo->adjacencias[4][9] = grafo->adjacencias[9][4] = 1;
-	//6
-	grafo->adjacencias[5][6] = grafo->adjacencias[6][5] = 1;
-	grafo->adjacencias[5][8] = grafo->adjacencias[8][5] = 1;
-	grafo->adjacencias[5][9] = grafo->adjacencias[9][5] = 1;
-	//grafo->adjacencias[5][10] = grafo->adjacencias[10][5] = 1;
-	//7
-	grafo->adjacencias[6][7] = grafo->adjacencias[7][6] = 1;
-	grafo->adjacencias[6][9] = grafo->adjacencias[9][6] = 1;
-	//grafo->adjacencias[6][10] = grafo->adjacencias[10][6] = 1;
-	/* grafo->adjacencias[6][11] = grafo->adjacencias[11][6] = 1; */
-	//8
-	//grafo->adjacencias[7][10] = grafo->adjacencias[10][7] = 1;
-	/* grafo->adjacencias[7][11] = grafo->adjacencias[11][7] = 1; */
-	//9
-	//grafo->adjacencias[8][9] = grafo->adjacencias[9][8] = 1;
-	/* grafo->adjacencias[8][12] = grafo->adjacencias[12][8] = 1;
-	grafo->adjacencias[8][13] = grafo->adjacencias[13][8] = 1; */
-	//10
-	//grafo->adjacencias[9][10] = grafo->adjacencias[10][9] = 1;
-	/* grafo->adjacencias[9][12] = grafo->adjacencias[12][9] = 1;
-	grafo->adjacencias[9][13] = grafo->adjacencias[13][9] = 1;
-	grafo->adjacencias[9][14] = grafo->adjacencias[14][9] = 1; */
-	/* //11
-	grafo->adjacencias[10][11] = grafo->adjacencias[11][10] = 1;
-	grafo->adjacencias[10][13] = grafo->adjacencias[13][10] = 1;
-	grafo->adjacencias[10][14] = grafo->adjacencias[14][10] = 1;
-	grafo->adjacencias[10][15] = grafo->adjacencias[15][10] = 1;
-	//12
-	grafo->adjacencias[11][14] = grafo->adjacencias[14][11] = 1;
-	grafo->adjacencias[11][15] = grafo->adjacencias[15][11] = 1;
-	//13
-	grafo->adjacencias[12][13] = grafo->adjacencias[13][12] = 1;
-	grafo->adjacencias[12][16] = grafo->adjacencias[16][12] = 1;
-	grafo->adjacencias[12][17] = grafo->adjacencias[17][2] = 1;
-	//14
-	grafo->adjacencias[13][14] = grafo->adjacencias[14][13] = 1;
-	grafo->adjacencias[13][16] = grafo->adjacencias[16][13] = 1;
-	grafo->adjacencias[13][17] = grafo->adjacencias[17][13] = 1;
-	grafo->adjacencias[13][18] = grafo->adjacencias[18][13] = 1;
-	//15
-	grafo->adjacencias[14][15] = grafo->adjacencias[15][14] = 1;
-	grafo->adjacencias[14][17] = grafo->adjacencias[17][14] = 1;
-	grafo->adjacencias[14][18] = grafo->adjacencias[18][14] = 1;
-	grafo->adjacencias[14][19] = grafo->adjacencias[19][14] = 1;
-	//16
-	grafo->adjacencias[15][18] = grafo->adjacencias[18][15] = 1;
-	grafo->adjacencias[15][19] = grafo->adjacencias[19][15] = 1;
-	//17
-	grafo->adjacencias[16][17] = grafo->adjacencias[17][16] = 1;
-	//18
-	grafo->adjacencias[17][18] = grafo->adjacencias[18][17] = 1;
-	//19 e 20
-	grafo->adjacencias[18][19] = grafo->adjacencias[19][18] = 1; 
-	
-} */
-
-void set_adjacencia_grafo_5p()
-{
-	// Grafo (5p) 0-1-2-3-4
-	// atribui arestas do grafo
-	grafo->adjacencias[4][1] = grafo->adjacencias[1][4] = 1;
-	grafo->adjacencias[1][2] = grafo->adjacencias[2][1] = 1;
-	grafo->adjacencias[2][3] = grafo->adjacencias[3][2] = 1;
-	grafo->adjacencias[3][4] = grafo->adjacencias[4][3] = 1;
-}
-
-void set_adjacencia_grafo_estrela()
-{// Grafo (5p) estrela com processo 0 central 1-0-2 e 3-0-4
-	// atribui arestas do grafo
-	grafo->adjacencias[0][1] = grafo->adjacencias[1][0] = 1;
-	grafo->adjacencias[0][2] = grafo->adjacencias[2][0] = 1;
-	grafo->adjacencias[0][3] = grafo->adjacencias[3][0] = 1;
-	grafo->adjacencias[0][4] = grafo->adjacencias[4][0] = 1;
-
-}
 
 //void set_adjacencia_lider_erb( int proc_lider, int qtd_nos_total )
 //{
@@ -650,886 +526,41 @@ void set_adjacencia_grafo_estrela()
 //	set_distancia_lider_erb( proc_lider, qtd_nos_total);
 //}
 
-void set_adjacencia_grafo_b(){
-	grafo->adjacencias[0][1] = grafo->adjacencias[1][0] = 1;
-	grafo->adjacencias[0][2] = grafo->adjacencias[2][0] = 1;
-	grafo->adjacencias[0][3] = grafo->adjacencias[3][0] = 1;
-	grafo->adjacencias[0][4] = grafo->adjacencias[4][0] = 1;
-	grafo->adjacencias[0][17] = grafo->adjacencias[17][0] = 1;
-	grafo->adjacencias[0][18] = grafo->adjacencias[18][0] = 1;
-	grafo->adjacencias[0][19] = grafo->adjacencias[19][0] = 1;
-
-	grafo->adjacencias[1][6] = grafo->adjacencias[6][1] = 1;
-	grafo->adjacencias[1][7] = grafo->adjacencias[7][1] = 1;
-	grafo->adjacencias[1][5] = grafo->adjacencias[5][1] = 1;
-
-	grafo->adjacencias[2][14] = grafo->adjacencias[14][2] = 1;
-	grafo->adjacencias[2][15] = grafo->adjacencias[15][2] = 1;
-	grafo->adjacencias[2][16] = grafo->adjacencias[16][2] = 1;
-
-	grafo->adjacencias[3][8] = grafo->adjacencias[8][3] = 1;
-	grafo->adjacencias[3][9] = grafo->adjacencias[9][3] = 1;
-	grafo->adjacencias[3][10] = grafo->adjacencias[10][3] = 1;
-
-	grafo->adjacencias[4][11] = grafo->adjacencias[11][4] = 1;
-	grafo->adjacencias[4][12] = grafo->adjacencias[12][4] = 1;
-	grafo->adjacencias[4][13] = grafo->adjacencias[13][4] = 1;
-	
-}
-
-void set_adjacencia_grafo_c(){
-	grafo->adjacencias[0][1] = grafo->adjacencias[1][0] = 1;
-	grafo->adjacencias[0][2] = grafo->adjacencias[2][0] = 1;
-	grafo->adjacencias[0][3] = grafo->adjacencias[3][0] = 1;
-	grafo->adjacencias[0][4] = grafo->adjacencias[4][0] = 1;
-	grafo->adjacencias[0][17] = grafo->adjacencias[17][0] = 1;
-	grafo->adjacencias[0][18] = grafo->adjacencias[18][0] = 1;
-	grafo->adjacencias[0][19] = grafo->adjacencias[19][0] = 1;
-	grafo->adjacencias[0][20] = grafo->adjacencias[20][0] = 1;
-
-	grafo->adjacencias[1][6] = grafo->adjacencias[6][1] = 1;
-	grafo->adjacencias[1][7] = grafo->adjacencias[7][1] = 1;
-	grafo->adjacencias[1][5] = grafo->adjacencias[5][1] = 1;
-
-	grafo->adjacencias[2][14] = grafo->adjacencias[14][2] = 1;
-	grafo->adjacencias[2][15] = grafo->adjacencias[15][2] = 1;
-	grafo->adjacencias[2][16] = grafo->adjacencias[16][2] = 1;
-
-	grafo->adjacencias[3][8] = grafo->adjacencias[8][3] = 1;
-	grafo->adjacencias[3][9] = grafo->adjacencias[9][3] = 1;
-	grafo->adjacencias[3][10] = grafo->adjacencias[10][3] = 1;
-
-	grafo->adjacencias[4][11] = grafo->adjacencias[11][4] = 1;
-	grafo->adjacencias[4][12] = grafo->adjacencias[12][4] = 1;
-	grafo->adjacencias[4][13] = grafo->adjacencias[13][4] = 1;
-	
-	grafo->adjacencias[5][30] = grafo->adjacencias[30][5] = 1;
-	grafo->adjacencias[5][31] = grafo->adjacencias[31][5] = 1;
-	grafo->adjacencias[5][32] = grafo->adjacencias[32][5] = 1;
-
-	grafo->adjacencias[6][33] = grafo->adjacencias[33][6] = 1;
-
-	grafo->adjacencias[7][29] = grafo->adjacencias[29][7] = 1;
-	
-	grafo->adjacencias[8][27] = grafo->adjacencias[27][8] = 1;
-
-	grafo->adjacencias[9][47] = grafo->adjacencias[47][9] = 1;
-
-	grafo->adjacencias[10][25] = grafo->adjacencias[25][10] = 1;
-	grafo->adjacencias[10][26] = grafo->adjacencias[26][10] = 1;
-	grafo->adjacencias[10][48] = grafo->adjacencias[48][10] = 1;
-
-	grafo->adjacencias[45][11] = grafo->adjacencias[11][45] = 1;
-
-	grafo->adjacencias[12][42] = grafo->adjacencias[42][12] = 1;
-	grafo->adjacencias[12][43] = grafo->adjacencias[43][12] = 1;
-	grafo->adjacencias[12][44] = grafo->adjacencias[44][12] = 1;
-
-	grafo->adjacencias[41][13] = grafo->adjacencias[13][41] = 1;
-
-	grafo->adjacencias[35][14] = grafo->adjacencias[14][35] = 1;
-
-	grafo->adjacencias[15][36] = grafo->adjacencias[36][15] = 1;
-	grafo->adjacencias[15][37] = grafo->adjacencias[37][15] = 1;
-	grafo->adjacencias[15][38] = grafo->adjacencias[38][15] = 1;
-
-	grafo->adjacencias[16][39] = grafo->adjacencias[39][16] = 1;
-
-	grafo->adjacencias[17][24] = grafo->adjacencias[24][17] = 1;	
-	
-	grafo->adjacencias[18][22] = grafo->adjacencias[22][18] = 1;
-
-	grafo->adjacencias[19][23] = grafo->adjacencias[23][19] = 1;
-
-	grafo->adjacencias[20][21] = grafo->adjacencias[21][20] = 1;
-
-	grafo->adjacencias[21][40] = grafo->adjacencias[40][21] = 1;
-
-	grafo->adjacencias[23][28] = grafo->adjacencias[28][23] = 1;
-
-	grafo->adjacencias[22][34] = grafo->adjacencias[34][22] = 1;
-
-	grafo->adjacencias[24][46] = grafo->adjacencias[46][24] = 1;
-}
-
-void set_adjacencia_grafo_d(){
-	grafo->adjacencias[0][1] = grafo->adjacencias[1][0] = 1;
-	grafo->adjacencias[0][2] = grafo->adjacencias[2][0] = 1;
-	grafo->adjacencias[0][3] = grafo->adjacencias[3][0] = 1;
-	grafo->adjacencias[0][4] = grafo->adjacencias[4][0] = 1;
-	grafo->adjacencias[0][17] = grafo->adjacencias[17][0] = 1;
-	grafo->adjacencias[0][18] = grafo->adjacencias[18][0] = 1;
-	grafo->adjacencias[0][19] = grafo->adjacencias[19][0] = 1;
-	grafo->adjacencias[0][20] = grafo->adjacencias[20][0] = 1;
-
-	grafo->adjacencias[1][6] = grafo->adjacencias[6][1] = 1;
-	grafo->adjacencias[1][7] = grafo->adjacencias[7][1] = 1;
-	grafo->adjacencias[1][5] = grafo->adjacencias[5][1] = 1;
-
-	grafo->adjacencias[2][14] = grafo->adjacencias[14][2] = 1;
-	grafo->adjacencias[2][15] = grafo->adjacencias[15][2] = 1;
-	grafo->adjacencias[2][16] = grafo->adjacencias[16][2] = 1;
-
-	grafo->adjacencias[3][8] = grafo->adjacencias[8][3] = 1;
-	grafo->adjacencias[3][9] = grafo->adjacencias[9][3] = 1;
-	grafo->adjacencias[3][10] = grafo->adjacencias[10][3] = 1;
-
-	grafo->adjacencias[4][11] = grafo->adjacencias[11][4] = 1;
-	grafo->adjacencias[4][12] = grafo->adjacencias[12][4] = 1;
-	grafo->adjacencias[4][13] = grafo->adjacencias[13][4] = 1;
-	
-	grafo->adjacencias[5][30] = grafo->adjacencias[30][5] = 1;
-	grafo->adjacencias[5][31] = grafo->adjacencias[31][5] = 1;
-	grafo->adjacencias[5][32] = grafo->adjacencias[32][5] = 1;
-
-	grafo->adjacencias[6][33] = grafo->adjacencias[33][6] = 1;
-
-	grafo->adjacencias[7][29] = grafo->adjacencias[29][7] = 1;
-	
-	grafo->adjacencias[8][27] = grafo->adjacencias[27][8] = 1;
-
-	grafo->adjacencias[9][47] = grafo->adjacencias[47][9] = 1;
-
-	grafo->adjacencias[10][25] = grafo->adjacencias[25][10] = 1;
-	grafo->adjacencias[10][26] = grafo->adjacencias[26][10] = 1;
-	grafo->adjacencias[10][48] = grafo->adjacencias[48][10] = 1;
-
-	grafo->adjacencias[45][11] = grafo->adjacencias[11][45] = 1;
-
-	grafo->adjacencias[12][42] = grafo->adjacencias[42][12] = 1;
-	grafo->adjacencias[12][43] = grafo->adjacencias[43][12] = 1;
-	grafo->adjacencias[12][44] = grafo->adjacencias[44][12] = 1;
-
-	grafo->adjacencias[41][13] = grafo->adjacencias[13][41] = 1;
-
-	grafo->adjacencias[35][14] = grafo->adjacencias[14][35] = 1;
-
-	grafo->adjacencias[15][36] = grafo->adjacencias[36][15] = 1;
-	grafo->adjacencias[15][37] = grafo->adjacencias[37][15] = 1;
-	grafo->adjacencias[15][38] = grafo->adjacencias[38][15] = 1;
-
-	grafo->adjacencias[16][39] = grafo->adjacencias[39][16] = 1;
-
-	grafo->adjacencias[17][24] = grafo->adjacencias[24][17] = 1;	
-	
-	grafo->adjacencias[18][22] = grafo->adjacencias[22][18] = 1;
-
-	grafo->adjacencias[19][23] = grafo->adjacencias[23][19] = 1;
-
-	grafo->adjacencias[20][21] = grafo->adjacencias[21][20] = 1;
-
-	grafo->adjacencias[21][40] = grafo->adjacencias[40][21] = 1;
-
-	grafo->adjacencias[23][28] = grafo->adjacencias[28][23] = 1;
-
-	grafo->adjacencias[22][34] = grafo->adjacencias[34][22] = 1;
-
-	grafo->adjacencias[24][46] = grafo->adjacencias[46][24] = 1;
-
-	// Esq Inf
-	grafo->adjacencias[26][49] = grafo->adjacencias[49][26] = 1;
-	grafo->adjacencias[26][50] = grafo->adjacencias[50][26] = 1;
-	grafo->adjacencias[26][67] = grafo->adjacencias[67][26] = 1;
-	// Dir Sup
-	grafo->adjacencias[37][65] = grafo->adjacencias[65][37] = 1;
-	grafo->adjacencias[37][66] = grafo->adjacencias[66][37] = 1;
-	grafo->adjacencias[37][80] = grafo->adjacencias[80][37] = 1;
-	// Esq Sup
-	grafo->adjacencias[43][57] = grafo->adjacencias[57][43] = 1;
-	grafo->adjacencias[43][56] = grafo->adjacencias[56][43] = 1;
-	grafo->adjacencias[43][74] = grafo->adjacencias[74][43] = 1;
-
-	grafo->adjacencias[31][58] = grafo->adjacencias[58][31] = 1;
-	grafo->adjacencias[31][59] = grafo->adjacencias[59][31] = 1;
-	grafo->adjacencias[31][73] = grafo->adjacencias[73][31] = 1;
-
-	grafo->adjacencias[30][72] = grafo->adjacencias[72][30] = 1;
-	grafo->adjacencias[29][71] = grafo->adjacencias[71][29] = 1;
-	grafo->adjacencias[28][70] = grafo->adjacencias[70][28] = 1;
-	grafo->adjacencias[27][69] = grafo->adjacencias[69][27] = 1;
-	grafo->adjacencias[25][68] = grafo->adjacencias[68][25] = 1;
-
-	grafo->adjacencias[32][60] = grafo->adjacencias[60][32] = 1;
-	grafo->adjacencias[33][61] = grafo->adjacencias[61][33] = 1;
-	grafo->adjacencias[34][62] = grafo->adjacencias[62][34] = 1;
-	grafo->adjacencias[35][63] = grafo->adjacencias[63][35] = 1;
-	grafo->adjacencias[36][64] = grafo->adjacencias[64][36] = 1;
-
-	grafo->adjacencias[38][79] = grafo->adjacencias[79][38] = 1;
-	grafo->adjacencias[39][78] = grafo->adjacencias[78][39] = 1;
-	grafo->adjacencias[40][77] = grafo->adjacencias[77][40] = 1;
-	grafo->adjacencias[41][76] = grafo->adjacencias[76][41] = 1;
-	grafo->adjacencias[42][74] = grafo->adjacencias[74][42] = 1;
-
-	grafo->adjacencias[44][55] = grafo->adjacencias[55][44] = 1;
-	grafo->adjacencias[45][54] = grafo->adjacencias[54][45] = 1;
-	grafo->adjacencias[46][53] = grafo->adjacencias[53][46] = 1;
-	grafo->adjacencias[47][52] = grafo->adjacencias[52][47] = 1;
-	grafo->adjacencias[48][51] = grafo->adjacencias[51][48] = 1;
-
-
-
-
-
-
-}
-
-void set_adjacencia_grafo_d1(){
-	grafo->adjacencias[0][1] = grafo->adjacencias[1][0] = 1;
-	grafo->adjacencias[0][2] = grafo->adjacencias[2][0] = 1;
-	grafo->adjacencias[0][3] = grafo->adjacencias[3][0] = 1;
-	grafo->adjacencias[0][4] = grafo->adjacencias[4][0] = 1;
-	grafo->adjacencias[0][17] = grafo->adjacencias[17][0] = 1;
-	grafo->adjacencias[0][18] = grafo->adjacencias[18][0] = 1;
-	grafo->adjacencias[0][19] = grafo->adjacencias[19][0] = 1;
-	grafo->adjacencias[0][20] = grafo->adjacencias[20][0] = 1;
-
-	grafo->adjacencias[1][6] = grafo->adjacencias[6][1] = 1;
-	grafo->adjacencias[1][7] = grafo->adjacencias[7][1] = 1;
-	grafo->adjacencias[1][5] = grafo->adjacencias[5][1] = 1;
-
-	grafo->adjacencias[2][14] = grafo->adjacencias[14][2] = 1;
-	grafo->adjacencias[2][15] = grafo->adjacencias[15][2] = 1;
-	grafo->adjacencias[2][16] = grafo->adjacencias[16][2] = 1;
-
-	grafo->adjacencias[3][8] = grafo->adjacencias[8][3] = 1;
-	grafo->adjacencias[3][9] = grafo->adjacencias[9][3] = 1;
-	grafo->adjacencias[3][10] = grafo->adjacencias[10][3] = 1;
-
-	grafo->adjacencias[4][11] = grafo->adjacencias[11][4] = 1;
-	grafo->adjacencias[4][12] = grafo->adjacencias[12][4] = 1;
-	grafo->adjacencias[4][13] = grafo->adjacencias[13][4] = 1;
-	
-	grafo->adjacencias[5][30] = grafo->adjacencias[30][5] = 1;
-	grafo->adjacencias[5][31] = grafo->adjacencias[31][5] = 1;
-	grafo->adjacencias[5][32] = grafo->adjacencias[32][5] = 1;
-
-	grafo->adjacencias[6][33] = grafo->adjacencias[33][6] = 1;
-
-	grafo->adjacencias[7][29] = grafo->adjacencias[29][7] = 1;
-	
-	grafo->adjacencias[8][27] = grafo->adjacencias[27][8] = 1;
-
-	grafo->adjacencias[9][47] = grafo->adjacencias[47][9] = 1;
-
-	grafo->adjacencias[10][25] = grafo->adjacencias[25][10] = 1;
-	grafo->adjacencias[10][26] = grafo->adjacencias[26][10] = 1;
-	grafo->adjacencias[10][48] = grafo->adjacencias[48][10] = 1;
-
-	grafo->adjacencias[45][11] = grafo->adjacencias[11][45] = 1;
-
-	grafo->adjacencias[12][42] = grafo->adjacencias[42][12] = 1;
-	grafo->adjacencias[12][43] = grafo->adjacencias[43][12] = 1;
-	grafo->adjacencias[12][44] = grafo->adjacencias[44][12] = 1;
-
-	grafo->adjacencias[41][13] = grafo->adjacencias[13][41] = 1;
-
-	grafo->adjacencias[35][14] = grafo->adjacencias[14][35] = 1;
-
-	grafo->adjacencias[15][36] = grafo->adjacencias[36][15] = 1;
-	grafo->adjacencias[15][37] = grafo->adjacencias[37][15] = 1;
-	grafo->adjacencias[15][38] = grafo->adjacencias[38][15] = 1;
-
-	grafo->adjacencias[16][39] = grafo->adjacencias[39][16] = 1;
-
-	grafo->adjacencias[17][24] = grafo->adjacencias[24][17] = 1;	
-	
-	grafo->adjacencias[18][22] = grafo->adjacencias[22][18] = 1;
-
-	grafo->adjacencias[19][23] = grafo->adjacencias[23][19] = 1;
-
-	grafo->adjacencias[20][21] = grafo->adjacencias[21][20] = 1;
-
-	grafo->adjacencias[21][40] = grafo->adjacencias[40][21] = 1;
-
-	grafo->adjacencias[23][28] = grafo->adjacencias[28][23] = 1;
-
-	grafo->adjacencias[22][34] = grafo->adjacencias[34][22] = 1;
-
-	grafo->adjacencias[24][46] = grafo->adjacencias[46][24] = 1;
-
-	// Esq Inf
-	grafo->adjacencias[26][49] = grafo->adjacencias[49][26] = 1;
-	grafo->adjacencias[26][50] = grafo->adjacencias[50][26] = 1;
-
-	// Dir Sup
-
-	// Esq Sup
-	grafo->adjacencias[43][57] = grafo->adjacencias[57][43] = 1;
-	grafo->adjacencias[43][56] = grafo->adjacencias[56][43] = 1;
-
-
-	grafo->adjacencias[31][58] = grafo->adjacencias[58][31] = 1;
-
-
-
-
-
-	grafo->adjacencias[44][55] = grafo->adjacencias[55][44] = 1;
-	grafo->adjacencias[45][54] = grafo->adjacencias[54][45] = 1;
-	grafo->adjacencias[46][53] = grafo->adjacencias[53][46] = 1;
-	grafo->adjacencias[47][52] = grafo->adjacencias[52][47] = 1;
-	grafo->adjacencias[48][51] = grafo->adjacencias[51][48] = 1;
-
-}
-
 void set_adjacencia_grafo_3d(){
 	grafo->adjacencias[0][1] = grafo->adjacencias[1][0] = 1;
-	grafo->adjacencias[0][4] = grafo->adjacencias[4][0] = 1;
 	grafo->adjacencias[0][2] = grafo->adjacencias[2][0] = 1;
+	grafo->adjacencias[0][3] = grafo->adjacencias[3][0] = 1;
+	grafo->adjacencias[0][4] = grafo->adjacencias[4][0] = 1;
+	grafo->adjacencias[0][5] = grafo->adjacencias[5][0] = 1;
+	grafo->adjacencias[0][6] = grafo->adjacencias[6][0] = 1;
+	grafo->adjacencias[0][7] = grafo->adjacencias[7][0] = 1;
 
-	grafo->adjacencias[7][5] = grafo->adjacencias[5][7] = 1;
-	grafo->adjacencias[7][3] = grafo->adjacencias[3][7] = 1;
-	grafo->adjacencias[7][6] = grafo->adjacencias[6][7] = 1;
+	grafo->adjacencias[1][2] = grafo->adjacencias[2][1] = 1;
+	grafo->adjacencias[1][3] = grafo->adjacencias[3][1] = 1;
+	grafo->adjacencias[1][4] = grafo->adjacencias[4][1] = 1;
+	grafo->adjacencias[1][5] = grafo->adjacencias[5][1] = 1;
+	grafo->adjacencias[1][6] = grafo->adjacencias[6][1] = 1;
+	grafo->adjacencias[1][7] = grafo->adjacencias[7][1] = 1;
 
 	grafo->adjacencias[2][3] = grafo->adjacencias[3][2] = 1;
+	grafo->adjacencias[2][4] = grafo->adjacencias[4][2] = 1;
+	grafo->adjacencias[2][5] = grafo->adjacencias[5][2] = 1;
 	grafo->adjacencias[2][6] = grafo->adjacencias[6][2] = 1;
+	grafo->adjacencias[2][7] = grafo->adjacencias[7][2] = 1;
 
-	grafo->adjacencias[3][1] = grafo->adjacencias[1][3] = 1;
+	grafo->adjacencias[3][4] = grafo->adjacencias[4][3] = 1;
+	grafo->adjacencias[3][5] = grafo->adjacencias[5][3] = 1;
+	grafo->adjacencias[3][6] = grafo->adjacencias[6][3] = 1;
+	grafo->adjacencias[3][7] = grafo->adjacencias[7][3] = 1;
 
 	grafo->adjacencias[4][5] = grafo->adjacencias[5][4] = 1;
 	grafo->adjacencias[4][6] = grafo->adjacencias[6][4] = 1;
+	grafo->adjacencias[4][7] = grafo->adjacencias[7][4] = 1;
 
-	grafo->adjacencias[5][1] = grafo->adjacencias[1][5] = 1;
-	
-}
+	grafo->adjacencias[5][6] = grafo->adjacencias[6][5] = 1;
+	grafo->adjacencias[5][7] = grafo->adjacencias[7][5] = 1;
 
-void set_coord_plano_cartesiano_5p()
-{
-	//Atribuir a coordenada baseado no Grafo desenhado.
-	//O plano cartesiano possui o par ordenado de 0 a 100 no eixo das abscissa e da ordenadas
-
-	//Processo 0 --> ERB
-    
-	//processo[0].coord_x = 50;
-	//processo[0].coord_y = 10;	
-	processo[0].coord_x = 50;
-	processo[0].coord_y = 50;
-	processo[1].coord_x = 25;
-	processo[1].coord_y = 75;
-	processo[2].coord_x = 75;
-	processo[2].coord_y = 75;
-	processo[3].coord_x = 25;
-	processo[3].coord_y = 25;
-	processo[4].coord_x = 75;
-	processo[4].coord_y = 25;
-}
-
-void set_coord_plano_cartesiano_c(){
-	processo[0].coord_x = 50;
-	processo[0].coord_y = 50;
-	processo[1].coord_x = 40;
-	processo[1].coord_y = 60;
-	processo[2].coord_x = 60;
-	processo[2].coord_y = 60;
-	processo[3].coord_x = 40;
-	processo[3].coord_y = 40;
-	processo[4].coord_x = 60;
-	processo[4].coord_y = 40;
-	processo[5].coord_x = 30;
-	processo[5].coord_y = 70;
-	processo[6].coord_x = 40;
-	processo[6].coord_y = 70;
-	processo[7].coord_x = 30;
-	processo[7].coord_y = 60;
-	processo[8].coord_x = 30;
-	processo[8].coord_y = 40;
-	processo[9].coord_x = 40;
-	processo[9].coord_y = 30;
-	processo[10].coord_x = 30;
-	processo[10].coord_y = 30;
-	processo[11].coord_x = 60;
-	processo[11].coord_y = 30;
-	processo[12].coord_x = 70;
-	processo[12].coord_y = 30;
-	processo[13].coord_x = 70;
-	processo[13].coord_y = 40;
-	processo[14].coord_x = 60;
-	processo[14].coord_y = 70;
-	processo[15].coord_x = 70;
-	processo[15].coord_y = 70;
-	processo[16].coord_x = 70;
-	processo[16].coord_y = 60;
-	processo[17].coord_x = 50;
-	processo[17].coord_y = 40;
-	processo[18].coord_x = 50;
-	processo[18].coord_y = 60;
-	processo[19].coord_x = 40;
-	processo[19].coord_y = 50;
-	processo[20].coord_x = 60;
-	processo[20].coord_y = 50;
-	processo[21].coord_x = 70;
-	processo[21].coord_y = 50;
-	processo[22].coord_x = 50;
-	processo[22].coord_y = 70;
-	processo[23].coord_x = 30;
-	processo[23].coord_y = 50;
-	processo[24].coord_x = 50;
-	processo[24].coord_y = 30;
-	processo[25].coord_x = 20;
-	processo[25].coord_y = 30;
-	processo[26].coord_x = 20;
-	processo[26].coord_y = 20;
-	processo[27].coord_x = 20;
-	processo[27].coord_y = 40;
-	processo[28].coord_x = 30;
-	processo[28].coord_y = 50;
-	processo[29].coord_x = 20;
-	processo[29].coord_y = 60;
-	processo[30].coord_x = 20;
-	processo[30].coord_y = 70;
-	processo[31].coord_x = 20;
-	processo[31].coord_y = 80;
-	processo[32].coord_x = 30;
-	processo[32].coord_y = 80;
-	processo[33].coord_x = 40;
-	processo[33].coord_y = 80;
-	processo[34].coord_x = 50;
-	processo[34].coord_y = 80;
-	processo[35].coord_x = 60;
-	processo[35].coord_y = 80;
-	processo[36].coord_x = 70;
-	processo[36].coord_y = 80;
-	processo[37].coord_x = 80;
-	processo[37].coord_y = 80;
-	processo[38].coord_x = 80;
-	processo[38].coord_y = 70;
-	processo[39].coord_x = 80;
-	processo[39].coord_y = 60;
-	processo[40].coord_x = 80;
-	processo[40].coord_y = 50;
-	processo[41].coord_x = 80;
-	processo[41].coord_y = 40;
-	processo[42].coord_x = 80;
-	processo[42].coord_y = 20;
-	processo[43].coord_x = 80;
-	processo[43].coord_y = 20;
-	processo[44].coord_x = 70;
-	processo[44].coord_y = 20;
-	processo[45].coord_x = 60;
-	processo[45].coord_y = 20;
-	processo[46].coord_x = 50;
-	processo[46].coord_y = 20;
-	processo[47].coord_x = 40;
-	processo[47].coord_y = 20;
-	processo[48].coord_x = 30;
-	processo[48].coord_y = 20;
-
-}
-
-void set_coord_plano_cartesiano_d1(){
-	processo[0].coord_x = 50;
-	processo[0].coord_y = 50;
-	processo[1].coord_x = 40;
-	processo[1].coord_y = 60;
-	processo[2].coord_x = 60;
-	processo[2].coord_y = 60;
-	processo[3].coord_x = 40;
-	processo[3].coord_y = 40;
-	processo[4].coord_x = 60;
-	processo[4].coord_y = 40;
-	processo[5].coord_x = 30;
-	processo[5].coord_y = 70;
-	processo[6].coord_x = 40;
-	processo[6].coord_y = 70;
-	processo[7].coord_x = 30;
-	processo[7].coord_y = 60;
-	processo[8].coord_x = 30;
-	processo[8].coord_y = 40;
-	processo[9].coord_x = 40;
-	processo[9].coord_y = 30;
-	processo[10].coord_x = 30;
-	processo[10].coord_y = 30;
-	processo[11].coord_x = 60;
-	processo[11].coord_y = 30;
-	processo[12].coord_x = 70;
-	processo[12].coord_y = 30;
-	processo[13].coord_x = 70;
-	processo[13].coord_y = 40;
-	processo[14].coord_x = 60;
-	processo[14].coord_y = 70;
-	processo[15].coord_x = 70;
-	processo[15].coord_y = 70;
-	processo[16].coord_x = 70;
-	processo[16].coord_y = 60;
-	processo[17].coord_x = 50;
-	processo[17].coord_y = 40;
-	processo[18].coord_x = 50;
-	processo[18].coord_y = 60;
-	processo[19].coord_x = 40;
-	processo[19].coord_y = 50;
-	processo[20].coord_x = 60;
-	processo[20].coord_y = 50;
-	processo[21].coord_x = 70;
-	processo[21].coord_y = 50;
-	processo[22].coord_x = 50;
-	processo[22].coord_y = 70;
-	processo[23].coord_x = 30;
-	processo[23].coord_y = 50;
-	processo[24].coord_x = 50;
-	processo[24].coord_y = 30;
-	processo[25].coord_x = 20;
-	processo[25].coord_y = 30;
-	processo[26].coord_x = 20;
-	processo[26].coord_y = 20;
-	processo[27].coord_x = 20;
-	processo[27].coord_y = 40;
-	processo[28].coord_x = 30;
-	processo[28].coord_y = 50;
-	processo[29].coord_x = 20;
-	processo[29].coord_y = 60;
-	processo[30].coord_x = 20;
-	processo[30].coord_y = 70;
-	processo[31].coord_x = 20;
-	processo[31].coord_y = 80;
-	processo[32].coord_x = 30;
-	processo[32].coord_y = 80;
-	processo[33].coord_x = 40;
-	processo[33].coord_y = 80;
-	processo[34].coord_x = 50;
-	processo[34].coord_y = 80;
-	processo[35].coord_x = 60;
-	processo[35].coord_y = 80;
-	processo[36].coord_x = 70;
-	processo[36].coord_y = 80;
-	processo[37].coord_x = 80;
-	processo[37].coord_y = 80;
-	processo[38].coord_x = 80;
-	processo[38].coord_y = 70;
-	processo[39].coord_x = 80;
-	processo[39].coord_y = 60;
-	processo[40].coord_x = 80;
-	processo[40].coord_y = 50;
-	processo[41].coord_x = 80;
-	processo[41].coord_y = 40;
-	processo[42].coord_x = 80;
-	processo[42].coord_y = 20;
-	processo[43].coord_x = 80;
-	processo[43].coord_y = 20;
-	processo[44].coord_x = 70;
-	processo[44].coord_y = 20;
-	processo[45].coord_x = 60;
-	processo[45].coord_y = 20;
-	processo[46].coord_x = 50;
-	processo[46].coord_y = 20;
-	processo[47].coord_x = 40;
-	processo[47].coord_y = 20;
-	processo[48].coord_x = 30;
-	processo[48].coord_y = 20;
-	processo[49].coord_x = 10;
-	processo[49].coord_y = 10;
-	processo[50].coord_x = 20;
-	processo[50].coord_y = 10;
-	processo[51].coord_x = 30;
-	processo[51].coord_y = 10;	
-	processo[52].coord_x = 40;
-	processo[52].coord_y = 10;
-	processo[53].coord_x = 50;
-	processo[53].coord_y = 10;	
-	processo[54].coord_x = 60;
-	processo[54].coord_y = 10;
-	processo[55].coord_x = 70;
-	processo[55].coord_y = 10;	
-	processo[56].coord_x = 80;
-	processo[56].coord_y = 10;
-	processo[57].coord_x = 90;
-	processo[57].coord_y = 10;	
-	processo[58].coord_x = 10;
-	processo[58].coord_y = 90;
-
-}
-
-void set_coord_plano_cartesiano_d(){
-	processo[0].coord_x = 50;
-	processo[0].coord_y = 50;
-	processo[1].coord_x = 40;
-	processo[1].coord_y = 60;
-	processo[2].coord_x = 60;
-	processo[2].coord_y = 60;
-	processo[3].coord_x = 40;
-	processo[3].coord_y = 40;
-	processo[4].coord_x = 60;
-	processo[4].coord_y = 40;
-	processo[5].coord_x = 30;
-	processo[5].coord_y = 70;
-	processo[6].coord_x = 40;
-	processo[6].coord_y = 70;
-	processo[7].coord_x = 30;
-	processo[7].coord_y = 60;
-	processo[8].coord_x = 30;
-	processo[8].coord_y = 40;
-	processo[9].coord_x = 40;
-	processo[9].coord_y = 30;
-	processo[10].coord_x = 30;
-	processo[10].coord_y = 30;
-	processo[11].coord_x = 60;
-	processo[11].coord_y = 30;
-	processo[12].coord_x = 70;
-	processo[12].coord_y = 30;
-	processo[13].coord_x = 70;
-	processo[13].coord_y = 40;
-	processo[14].coord_x = 60;
-	processo[14].coord_y = 70;
-	processo[15].coord_x = 70;
-	processo[15].coord_y = 70;
-	processo[16].coord_x = 70;
-	processo[16].coord_y = 60;
-	processo[17].coord_x = 50;
-	processo[17].coord_y = 40;
-	processo[18].coord_x = 50;
-	processo[18].coord_y = 60;
-	processo[19].coord_x = 40;
-	processo[19].coord_y = 50;
-	processo[20].coord_x = 60;
-	processo[20].coord_y = 50;
-	processo[21].coord_x = 70;
-	processo[21].coord_y = 50;
-	processo[22].coord_x = 50;
-	processo[22].coord_y = 70;
-	processo[23].coord_x = 30;
-	processo[23].coord_y = 50;
-	processo[24].coord_x = 50;
-	processo[24].coord_y = 30;
-	processo[25].coord_x = 20;
-	processo[25].coord_y = 30;
-	processo[26].coord_x = 20;
-	processo[26].coord_y = 20;
-	processo[27].coord_x = 20;
-	processo[27].coord_y = 40;
-	processo[28].coord_x = 30;
-	processo[28].coord_y = 50;
-	processo[29].coord_x = 20;
-	processo[29].coord_y = 60;
-	processo[30].coord_x = 20;
-	processo[30].coord_y = 70;
-	processo[31].coord_x = 20;
-	processo[31].coord_y = 80;
-	processo[32].coord_x = 30;
-	processo[32].coord_y = 80;
-	processo[33].coord_x = 40;
-	processo[33].coord_y = 80;
-	processo[34].coord_x = 50;
-	processo[34].coord_y = 80;
-	processo[35].coord_x = 60;
-	processo[35].coord_y = 80;
-	processo[36].coord_x = 70;
-	processo[36].coord_y = 80;
-	processo[37].coord_x = 80;
-	processo[37].coord_y = 80;
-	processo[38].coord_x = 80;
-	processo[38].coord_y = 70;
-	processo[39].coord_x = 80;
-	processo[39].coord_y = 60;
-	processo[40].coord_x = 80;
-	processo[40].coord_y = 50;
-	processo[41].coord_x = 80;
-	processo[41].coord_y = 40;
-	processo[42].coord_x = 80;
-	processo[42].coord_y = 30;
-	processo[43].coord_x = 80;
-	processo[43].coord_y = 20;
-	processo[44].coord_x = 70;
-	processo[44].coord_y = 20;
-	processo[45].coord_x = 60;
-	processo[45].coord_y = 20;
-	processo[46].coord_x = 50;
-	processo[46].coord_y = 20;
-	processo[47].coord_x = 40;
-	processo[47].coord_y = 20;
-	processo[48].coord_x = 30;
-	processo[48].coord_y = 20;
-	processo[49].coord_x = 10;
-	processo[49].coord_y = 10;
-	processo[50].coord_x = 20;
-	processo[50].coord_y = 10;
-	processo[51].coord_x = 30;
-	processo[51].coord_y = 10;	
-	processo[52].coord_x = 40;
-	processo[52].coord_y = 10;
-	processo[53].coord_x = 50;
-	processo[53].coord_y = 10;	
-	processo[54].coord_x = 60;
-	processo[54].coord_y = 10;
-	processo[55].coord_x = 70;
-	processo[55].coord_y = 10;	
-	processo[56].coord_x = 80;
-	processo[56].coord_y = 10;
-	processo[57].coord_x = 90;
-	processo[57].coord_y = 10;	
-	processo[58].coord_x = 10;
-	processo[58].coord_y = 90;
-	
-	processo[59].coord_x = 20;
-	processo[59].coord_y = 90;	
-	processo[60].coord_x = 30;
-	processo[60].coord_y = 90;
-	processo[61].coord_x = 40;
-	processo[61].coord_y = 90;	
-	processo[62].coord_x = 50;
-	processo[62].coord_y = 90;
-	processo[63].coord_x = 60;
-	processo[63].coord_y = 90;	
-	processo[64].coord_x = 70;
-	processo[64].coord_y = 90;
-	processo[65].coord_x = 80;
-	processo[65].coord_y = 90;	
-	processo[66].coord_x = 90;
-	processo[66].coord_y = 90;	
-	processo[67].coord_x = 10;
-	processo[67].coord_y = 20;
-	processo[68].coord_x = 10;
-	processo[68].coord_y = 30;	
-	processo[69].coord_x = 10;
-	processo[69].coord_y = 40;
-	processo[70].coord_x = 10;
-	processo[70].coord_y = 50;	
-	processo[71].coord_x = 10;
-	processo[71].coord_y = 60;
-	processo[72].coord_x = 10;
-	processo[72].coord_y = 70;	
-	processo[73].coord_x = 10;
-	processo[73].coord_y = 80;
-	processo[74].coord_x = 90;
-	processo[74].coord_y = 20;
-	processo[75].coord_x = 90;
-	processo[75].coord_y = 30;	
-	processo[76].coord_x = 90;
-	processo[76].coord_y = 40;
-	processo[77].coord_x = 90;
-	processo[77].coord_y = 50;	
-	processo[78].coord_x = 90;
-	processo[78].coord_y = 60;
-	processo[79].coord_x = 90;
-	processo[79].coord_y = 70;	
-	processo[80].coord_x = 90;
-	processo[80].coord_y = 80;	
-
-
-}
-
-void set_coord_plano_cartesiano_b(){
-	processo[0].coord_x = 50;
-	processo[0].coord_y = 50;
-	processo[1].coord_x = 40;
-	processo[1].coord_y = 60;
-	processo[2].coord_x = 60;
-	processo[2].coord_y = 60;
-	processo[3].coord_x = 40;
-	processo[3].coord_y = 40;
-	processo[4].coord_x = 60;
-	processo[4].coord_y = 40;
-	processo[5].coord_x = 30;
-	processo[5].coord_y = 70;
-	processo[6].coord_x = 40;
-	processo[6].coord_y = 70;
-	processo[7].coord_x = 30;
-	processo[7].coord_y = 60;
-	processo[8].coord_x = 30;
-	processo[8].coord_y = 40;
-	processo[9].coord_x = 40;
-	processo[9].coord_y = 30;
-	processo[10].coord_x = 30;
-	processo[10].coord_y = 30;
-	processo[11].coord_x = 60;
-	processo[11].coord_y = 30;
-	processo[12].coord_x = 70;
-	processo[12].coord_y = 30;
-	processo[13].coord_x = 70;
-	processo[13].coord_y = 40;
-	processo[14].coord_x = 60;
-	processo[14].coord_y = 70;
-	processo[15].coord_x = 70;
-	processo[15].coord_y = 70;
-	processo[16].coord_x = 70;
-	processo[16].coord_y = 60;
-	processo[17].coord_x = 50;
-	processo[17].coord_y = 40;
-	processo[18].coord_x = 50;
-	processo[18].coord_y = 60;
-	processo[19].coord_x = 40;
-	processo[19].coord_y = 50;
-	processo[20].coord_x = 60;
-	processo[20].coord_y = 50;
-}
-
-void set_coord_plano_cartesiano_petersen(){
-	//Atribuir a coordenada baseado no Grafo desenhado.
-	//O plano cartesiano possui o par ordenado de 0 a 100 no eixo das abscissa e da ordenadas
-
-	//Processo 0 --> ERB
-    
-	//processo[0].coord_x = 50;
-	//processo[0].coord_y = 10;	
-	processo[0].coord_x = 50;
-	processo[0].coord_y = 60;
-	processo[1].coord_x = 70;
-	processo[1].coord_y = 60;
-	processo[2].coord_x = 60;
-	processo[2].coord_y = 30;
-	processo[3].coord_x = 40;
-	processo[3].coord_y = 30;
-	processo[4].coord_x = 30;
-	processo[4].coord_y = 60;
-	processo[5].coord_x = 50;
-	processo[5].coord_y = 70;
-	processo[6].coord_x = 90;
-	processo[6].coord_y = 60;
-	processo[7].coord_x = 70;
-	processo[7].coord_y = 10;
-	processo[8].coord_x = 30;
-	processo[8].coord_y = 10;
-	processo[9].coord_x = 20;
-	processo[9].coord_y = 60;
-}
-
-void set_coord_plano_cartesiano_20p(){
-	//Atribuir a coordenada baseado no Grafo desenhado.
-	//O plano cartesiano possui o par ordenado de 0 a 100 no eixo das abscissa e da ordenadas
-
-	//Processo 0 --> ERB
-    
-	//processo[0].coord_x = 50;
-	//processo[0].coord_y = 10;	
-	processo[0].coord_x = 30;
-	processo[0].coord_y = 30;
-	processo[1].coord_x = 60;
-	processo[1].coord_y = 30;
-	processo[2].coord_x = 90;
-	processo[2].coord_y = 30;
-	processo[3].coord_x = 120;
-	processo[3].coord_y = 30;
-	processo[4].coord_x = 30;
-	processo[4].coord_y = 60;
-	processo[5].coord_x = 60;
-	processo[5].coord_y = 60;
-	processo[6].coord_x = 90;
-	processo[6].coord_y = 60;
-	processo[7].coord_x = 120;
-	processo[7].coord_y = 60;
-	processo[8].coord_x = 30;
-	processo[8].coord_y = 90;
-	processo[9].coord_x = 60;
-	processo[9].coord_y = 90;
-	/*processo[10].coord_x = 90;
-	processo[10].coord_y = 90;
-	processo[11].coord_x = 120;
-	processo[11].coord_y = 90;
-	processo[12].coord_x = 30;
-	processo[12].coord_y = 120;
-	processo[13].coord_x = 60;
-	processo[13].coord_y = 120;
-	processo[14].coord_x = 90;	
-	processo[14].coord_y = 120;
-	processo[15].coord_x = 120;
-	processo[15].coord_y = 120;
-	processo[16].coord_x = 30;
-	processo[16].coord_y = 150;
-	processo[17].coord_x = 60;
-	processo[17].coord_y = 150;
-	processo[18].coord_x = 90;
-	processo[18].coord_y = 150;
-	processo[19].coord_x = 120;
-	processo[19].coord_y = 150; */
+	grafo->adjacencias[6][7] = grafo->adjacencias[7][6] = 1;
 }
 
 void set_coord_plano_cartesiano_3d(){
@@ -1566,6 +597,7 @@ void set_coord_plano_cartesiano_3d(){
 	processo[7].coord_z = 0;
 
 };
+
 void set_distancia_processos(int qtd_nos_total)
 {
 	// Atribui a distancia entre dois processos no grafo
@@ -2144,7 +1176,7 @@ int main (int argc, char* argv[]) {
 							prepara_processo(processo_evento, N);
 							//Volto todos os nós às suas posições iniciais
 							//set_coord_plano_cartesiano_5p();
-							set_coord_plano_cartesiano_c();
+							set_coord_plano_cartesiano_3d();
 							// O calculo da coordenada é refeito para o local correto.
 							printf("Event 0");
 							for (i=0; i<N;i++)
@@ -2176,7 +1208,7 @@ int main (int argc, char* argv[]) {
 							desconecta_proc_grafo(processo_evento,N);
 							esvaziar_hbt(processo[processo_evento].heartbeatp_tempo,N); /* esvazia fila de hb a receber */
 							//set_coord_plano_cartesiano_5p();
-							set_coord_plano_cartesiano_d1();
+							set_coord_plano_cartesiano_3d();
 							printf("Evento 1");
 							do_recalculo_coord(processo_evento, N);	
 							set_distancia_processos(N);	
