@@ -1,0 +1,55 @@
+# Compiled object files and debug symbols
+*.o
+*.out
+*.exe
+*.dSYM/
+
+# Compiled simulator binaries at repository root
+/df
+/vcube
+/vring
+/tempo
+/hipercubo
+/cisj
+
+# Ad-hoc simulation logs and raw test logs
+/output*.txt
+/teste.txt
+/*_resultado*.txt
+testes/*.txt
+/relat
+/saida
+*.tmp
+*.bak
+
+# Backup folders and compressed archives
+bkp/
+bkp_files/
+bkp_tmp/
+*.zip
+*.rar
+*.tar.gz
+
+# Third-party reference PDFs
+*.pdf
+
+# Earlier prototypes and course exercises kept locally
+/df_v01.c
+/df_v01.h
+/df_v02.c
+/df_v02.h
+/cisj_2.c
+/hipercubo_2.c
+/tempo_t0.c
+/tempo_t1.c
+/tempo_t2.c
+/tempo_t3.c
+/tempo_t4.c
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
